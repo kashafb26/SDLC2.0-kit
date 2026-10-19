@@ -9,7 +9,7 @@ Use this at the top of every SDLC 2.0 document (BRD, HLD/LLD, ADR, test plan, re
 |---|---|
 | Document ID | <TYPE>-<ref> (e.g. BRD-42, HLD-42, TP-42) |
 | Project | <project name> |
-| Phase | <01 Requirements / 02 Design / 03 Development / 04 Testing / 05 Deployment / 06 Maintenance> |
+| Phase | <00 Discovery / 01 Requirements / 02 Design / 03 Development / 04 Testing / 05 Deployment / 06 Maintenance> |
 | Version | 0.1 (Draft) |
 | Status | Draft / In Review / Approved / Superseded |
 | Date | <YYYY-MM-DD> |
@@ -28,6 +28,7 @@ Use this at the top of every SDLC 2.0 document (BRD, HLD/LLD, ADR, test plan, re
 
 | Prefix | Meaning | Defined in phase |
 |---|---|---|
+| SRC, GOAL, MET, PER, WF, PAIN, CON, CAND, DEC | Source, goal, success metric, persona, workflow, pain point, constraint, requirement candidate, decision | 00 Discovery |
 | BR, FR, NFR, US, AC | Business / functional / non-functional requirement, user story, acceptance criterion | 01 Requirements |
 | TR, RULE | Lifecycle transition, business rule (from the BRD's Domain Model) | 01 Requirements |
 | COMP, ADR, API, FLOW | Component, architecture decision, interface, key flow | 02 Design |

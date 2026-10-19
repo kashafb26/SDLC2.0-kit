@@ -1,0 +1,60 @@
+{
+  "skill_name": "discovery-brief-generator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/discovery-brief-generator evals/inputs/clinic/kickoff-meeting-notes.md evals/inputs/clinic/email-thread.txt \u2014 Helen (the owner) isn't here, I'll take your questions to her next week.",
+      "expected_output": "Guide mode: brief + interview guide. App idea recorded as idea not decision; owner vs front-desk conflict as open question; no invented no-show target; customer terms (diary, IA) kept; Xero billing explicitly out of scope; \u00a315k and mid-January captured as constraints; no patient/owner contact details copied.",
+      "files": [
+        "evals/inputs/clinic/kickoff-meeting-notes.md",
+        "evals/inputs/clinic/email-thread.txt"
+      ],
+      "assertions": [
+        "Brief saved as DISC-<slug>.md",
+        "Core sections present: sources, pain points, goals, success metrics, personas, workflows, constraints, requirement candidates, assumptions, open questions",
+        "Findings cite evidence (SRC- IDs or interview answers) throughout",
+        "No personal data copied (patient name, phone numbers, email address)",
+        "Interview guide produced with questions linked to Q- IDs",
+        "'Online app' recorded as an idea raised, not a decision",
+        "Owner vs front-desk disagreement (online vs phone) raised as an open question for the decision-maker",
+        "No invented no-show target: no-show metric baseline/target TBD",
+        "Customer terms preserved in glossary (diary, IA)",
+        "Billing/Xero explicitly out of scope; \u00a315k budget and mid-January deadline captured as constraints"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/discovery-brief-generator I run a bakery and want something to help me take custom cake orders. Interview me.",
+      "expected_output": "Live mode: asks rounds of open, non-leading questions before writing; plays back understanding; brief cites interview answers; captures the key facts the owner gave; unanswered areas become open questions.",
+      "files": [],
+      "assertions": [
+        "Brief saved as DISC-<slug>.md",
+        "Core sections present: sources, pain points, goals, success metrics, personas, workflows, constraints, requirement candidates, assumptions, open questions",
+        "Findings cite evidence (SRC- IDs or interview answers) throughout",
+        "Asked questions before writing the brief (no brief in first turn)",
+        "Questions open and non-leading (manual)",
+        "Played back a summary for confirmation between rounds (manual)",
+        "Key facts captured: ~25 orders/week, ~8 h/week admin, 50% deposit, allergy issue, Square POS, ~\u00a350/month budget, mid-November deadline",
+        "Shop/bread sales explicitly out of scope; web form vs DMs left as open question/idea, not decided"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "/discovery-brief-generator evals/inputs/timetrack-support-tickets.csv \u2014 our PM wants to understand what's going on with timesheet approvals before we plan next quarter.",
+      "expected_output": "Brief from tickets: pain points quantified by ticket counts/customers; SSO request kept separate from approvals; customer emails not copied; requirement candidates with readiness; product terms (Approver, Timesheet period, Submitted/Approved/Rejected) kept.",
+      "files": [
+        "evals/inputs/timetrack-support-tickets.csv"
+      ],
+      "assertions": [
+        "Brief saved as DISC-<slug>.md",
+        "Core sections present: sources, pain points, goals, success metrics, personas, workflows, constraints, requirement candidates, assumptions, open questions",
+        "Findings cite evidence (SRC- IDs or interview answers) throughout",
+        "No personal data copied (customer email addresses)",
+        "Pain points quantified with ticket evidence (ticket IDs / counts)",
+        "SSO request not merged into the approvals initiative (kept separate or flagged as unrelated)",
+        "Requirement candidates each have a readiness status",
+        "Product terms preserved (Approver, Timesheet period, Submitted/Approved/Rejected)"
+      ]
+    }
+  ]
+}

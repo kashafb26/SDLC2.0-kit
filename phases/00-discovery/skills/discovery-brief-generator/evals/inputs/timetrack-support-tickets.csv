@@ -1,0 +1,9 @@
+ticket_id,created,customer,plan,subject,description
+TT-4411,2026-09-02,acme-logistics (j.wong@acme-example.com),Business,Approver on holiday blocks payroll,"Our approver is on leave for 2 weeks and 14 timesheets are stuck in Submitted. Payroll runs Friday. Is there a way to delegate approval?"
+TT-4420,2026-09-05,brightpath-ngo,Starter,Can't see who approved a timesheet,"Auditor asked who approved the June timesheets and when. The Timesheet period view only shows Approved, no name or date."
+TT-4432,2026-09-09,acme-logistics,Business,Delegate approvals?,"Following up TT-4411 — two more approvers going on leave in October. We need some kind of backup approver."
+TT-4436,2026-09-11,northwind-studio,Business,Rejected timesheet - no reason given,"Employee says their timesheet was Rejected but there's no comment explaining why, so they don't know what to fix."
+TT-4441,2026-09-15,globex (procurement@globex-example.com),Enterprise,SSO with Okta required,"Our security team requires SAML SSO via Okta before we roll out to 2,000 users."
+TT-4450,2026-09-18,kestrel-builders,Business,Approver left the company,"The approver for the Site Ops team left; all their pending timesheets are orphaned. We had to ask support to reassign."
+TT-4457,2026-09-23,brightpath-ngo,Starter,Approval history export for audit,"Need an export of approval history (who, when, what changed) for our annual grant audit."
+TT-4463,2026-09-29,northwind-studio,Business,Reminder to approvers,"Approvers forget to approve; timesheets sit in Submitted for days. Could approvers get a reminder?"
