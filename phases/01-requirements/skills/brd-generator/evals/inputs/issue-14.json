@@ -1,0 +1,13 @@
+{
+  "number": 14,
+  "title": "Add a blog section to the portfolio",
+  "url": "https://github.com/kashafbagewadi/sample-portfolio/issues/14",
+  "author": {"login": "kashafbagewadi"},
+  "labels": [{"name": "enhancement"}],
+  "milestone": null,
+  "body": "I want to start writing technical articles and show them on my portfolio.\n\n- Blog listing page with all posts, newest first\n- Each post has its own page\n- Posts should support code snippets with syntax highlighting\n- Tags and search\n- Comments on posts\n- Add 'Blog' to the navbar\n\nShould look consistent with the rest of the site incl. dark mode.",
+  "comments": [
+    {"author": {"login": "kashafbagewadi"}, "createdAt": "2026-10-02T10:00:00Z", "body": "Update after thinking about it: let's write posts as Markdown/MDX files in the repo, no CMS. Drop comments for v1, too much moderation hassle. Search can wait too, tags are enough."},
+    {"author": {"login": "friend-dev"}, "createdAt": "2026-10-03T08:12:00Z", "body": "Make sure each post has proper OG tags so it looks good when shared on LinkedIn."}
+  ]
+}
