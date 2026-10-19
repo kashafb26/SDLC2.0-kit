@@ -1,0 +1,13 @@
+# Hidden facts for the simulated customer (eval 2) — the grader answers ONLY what is asked
+- Owner: Rosa, runs "Crumb & Co" bakery, one shop. 2 cake decorators (Jas, Leo), 1 shop assistant.
+- Custom cake orders come via Instagram DMs (most), phone, and walk-ins.
+- Volume: ~25 custom orders/week normally, up to ~40/week in Nov–Dec and wedding season (May–Sept).
+- Workflow: customer DMs → Rosa replies with price estimate → customer sends inspiration photos → Rosa sketches design → asks for 50% deposit by bank transfer → writes order in the paper "order book" → decorators check the order book each morning and plan the "decorating slots" (each decorator can do ~4 cakes/day).
+- Pain: DMs get lost/missed (Rosa guesses 2–3 lost orders a week); double-booked decorating slots in busy weeks; chasing deposits (about 1 in 3 customers don't pay the deposit without a reminder); allergy info sometimes not passed to decorators (one nut-allergy near-miss last month — very worried about this).
+- Rosa spends ~8 hours/week on order admin, mostly evenings.
+- Goals: stop losing orders; get deposits paid upfront; get allergy info to decorators reliably; get her evenings back.
+- Success: lost orders ~0; admin time under 3 h/week; deposit collected for every order before it goes in the order book.
+- Constraints: budget around £50/month, no big upfront spend; nobody technical on staff; already uses Square POS in the shop (card payments); wants it working before the Christmas rush (by mid-November).
+- Customers: mostly parents ordering kids' birthday cakes; wedding couples (bigger orders, tasting appointment first); some corporate orders.
+- Out of scope: everyday shop sales and bread — "that's all fine on Square".
+- Not decided / unknown to Rosa: whether customers would use a web form instead of DMs ("maybe? people love Instagram"); whether decorators want a tablet.

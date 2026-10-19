@@ -14,14 +14,16 @@ Common Skills and Agents to build AI applications following SDLC 2.0
 Skills and agents are grouped by the lifecycle phase they serve. Each phase consumes the previous phase's artifacts and produces the inputs for the next, and stable IDs carry traceability across phases:
 
 ```
-01 Requirements ──BRD (BR/FR/NFR/AC IDs)──▶ 02 Design ──HLD/LLD, ADRs, API spec──▶ 03 Development
-       ▲                                                                                   │
-       │                                                                                   ▼
-06 Maintenance ◀──release notes, runbooks── 05 Deployment ◀──test results── 04 Testing (cases trace to AC IDs)
+00 Discovery ──Discovery Brief (GOAL/PER/WF/CAND IDs)──▶ 01 Requirements ──BRD (BR/FR/NFR/AC IDs)──▶ 02 Design
+                                                              ▲                                          │
+                                                              │                              SDD (COMP/ADR/API IDs)
+                                                              │                                          ▼
+06 Maintenance ◀──release notes, runbooks── 05 Deployment ◀──test results── 04 Testing ◀──── 03 Development
 ```
 
 | Phase | Purpose | Typical artifacts |
 |---|---|---|
+| 00 Discovery | Understand the problem, users and goals before defining requirements | Discovery brief, interview guide, assumptions log |
 | 01 Requirements | Understand and agree what to build | BRD, user stories, acceptance criteria |
 | 02 Design | Decide how to build it | HLD/LLD, ADRs, API specs |
 | 03 Development | Build it to standard | Scaffolding, code following coding standards |
@@ -35,6 +37,7 @@ Skills and agents are grouped by the lifecycle phase they serve. Each phase cons
 
 | Phase | Skill | Invoke with | What it does | Consumes → Produces |
 |---|---|---|---|---|
+| 00 Discovery | [discovery-brief-generator](phases/00-discovery/skills/discovery-brief-generator/SKILL.md) | `/discovery-brief-generator <initiative \| notes/emails/tickets/docs \| text>` | Interviews you (live) or writes an interview guide for a customer, and analyses notes, emails, tickets and docs into a Discovery Brief: goals, personas, workflows, pain points, constraints, metrics, requirement candidates, assumptions and open questions | Raw inputs + interviews → `docs/discovery/DISC-<slug>.md` (+ `-interview-guide.md`) |
 | 01 Requirements | [brd-generator](phases/01-requirements/skills/brd-generator/SKILL.md) | `/brd-generator <issue \| ticket \| file \| text>` | Turns a GitHub issue, Jira/ADO ticket, requirement file or pasted text into a traceable Business Requirements Document grounded in the current codebase | Raw requirement + project context → `docs/requirements/brd/BRD-<ref>-<slug>.md` |
 | 02 Design | [design-doc-generator](phases/02-design/skills/design-doc-generator/SKILL.md) | `/design-doc-generator <BRD path or ref \| issue \| ticket \| file \| text>` | Turns a BRD (or raw requirement) into a Solution Design Document: architecture, ADRs, data model, states, rule enforcement, interfaces and flows, traced to every BRD ID | BRD (+ codebase) → `docs/design/SDD-<ref>-<slug>.md` |
 
@@ -42,6 +45,7 @@ Skills and agents are grouped by the lifecycle phase they serve. Each phase cons
 
 | Phase | Agent | Invoke with | Role |
 |---|---|---|---|
+| 00 Discovery | [discovery-analyst](phases/00-discovery/agents/discovery-analyst.md) | Ask for it by name, e.g. "use the discovery-analyst agent to interview me about the booking app" | Runs discovery interviews and produces Discovery Briefs following `discovery-brief-generator` |
 | 01 Requirements | [requirements-analyst](phases/01-requirements/agents/requirements-analyst.md) | Ask for it by name, e.g. "use the requirements-analyst agent to create a BRD for #14" | Analyses incoming requirements and produces BRDs following `brd-generator` |
 | 02 Design | [solution-architect](phases/02-design/agents/solution-architect.md) | Ask for it by name, e.g. "use the solution-architect agent to design BRD-42" | Designs solutions from BRDs and produces SDDs following `design-doc-generator` |
 
