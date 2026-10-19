@@ -25,7 +25,7 @@ Skills and agents are grouped by the lifecycle phase they serve. Each phase cons
 |---|---|---|
 | 00 Discovery | Understand the problem, users and goals before defining requirements | Discovery brief, interview guide, assumptions log |
 | 01 Requirements | Understand and agree what to build | BRD, user stories, acceptance criteria |
-| 02 Design | Decide how to build it | HLD/LLD, ADRs, API specs |
+| 02 Design | Decide how to build it, and estimate it | HLD/LLD, ADRs, API specs, estimate (story points, infra cost, delivery risk) |
 | 03 Development | Build it to standard | Scaffolding, code following coding standards |
 | 04 Testing | Prove it meets the requirements | Test plan, test cases |
 | 05 Deployment | Ship it safely | Release notes, deploy checklist |
@@ -40,6 +40,7 @@ Skills and agents are grouped by the lifecycle phase they serve. Each phase cons
 | 00 Discovery | [discovery-brief-generator](phases/00-discovery/skills/discovery-brief-generator/SKILL.md) | `/discovery-brief-generator <initiative \| notes/emails/tickets/docs \| text>` | Interviews you (live) or writes an interview guide for a customer, and analyses notes, emails, tickets and docs into a Discovery Brief: goals, personas, workflows, pain points, constraints, metrics, requirement candidates, assumptions and open questions | Raw inputs + interviews → `docs/discovery/DISC-<slug>.md` (+ `-interview-guide.md`) |
 | 01 Requirements | [brd-generator](phases/01-requirements/skills/brd-generator/SKILL.md) | `/brd-generator <issue \| ticket \| file \| text>` | Turns a GitHub issue, Jira/ADO ticket, requirement file or pasted text into a traceable Business Requirements Document grounded in the current codebase | Raw requirement + project context → `docs/requirements/brd/BRD-<ref>-<slug>.md` |
 | 02 Design | [design-doc-generator](phases/02-design/skills/design-doc-generator/SKILL.md) | `/design-doc-generator <BRD path or ref \| issue \| ticket \| file \| text>` | Turns a BRD (or raw requirement) into a Solution Design Document: architecture, ADRs, data model, states, rule enforcement, interfaces and flows, traced to every BRD ID | BRD (+ codebase) → `docs/design/SDD-<ref>-<slug>.md` |
+| 02 Design | [estimate-generator](phases/02-design/skills/estimate-generator/SKILL.md) | `/estimate-generator <SDD path or ref \| design doc / diagram>` | Turns an SDD into a story-point work breakdown, a velocity-based delivery forecast, an infrastructure cost estimate (cloud or on-prem) and a delivery risk assessment, covering every design element | SDD (+ BRD) → `docs/estimation/EST-<ref>-<slug>.md` |
 
 ### Agents
 
@@ -48,6 +49,7 @@ Skills and agents are grouped by the lifecycle phase they serve. Each phase cons
 | 00 Discovery | [discovery-analyst](phases/00-discovery/agents/discovery-analyst.md) | Ask for it by name, e.g. "use the discovery-analyst agent to interview me about the booking app" | Runs discovery interviews and produces Discovery Briefs following `discovery-brief-generator` |
 | 01 Requirements | [requirements-analyst](phases/01-requirements/agents/requirements-analyst.md) | Ask for it by name, e.g. "use the requirements-analyst agent to create a BRD for #14" | Analyses incoming requirements and produces BRDs following `brd-generator` |
 | 02 Design | [solution-architect](phases/02-design/agents/solution-architect.md) | Ask for it by name, e.g. "use the solution-architect agent to design BRD-42" | Designs solutions from BRDs and produces SDDs following `design-doc-generator` |
+| 02 Design | [estimation-analyst](phases/02-design/agents/estimation-analyst.md) | Ask for it by name, e.g. "use the estimation-analyst agent to estimate SDD-42" | Estimates designs (effort in story points, infra cost, delivery risk) following `estimate-generator` |
 
 ## Explicit-only usage
 
