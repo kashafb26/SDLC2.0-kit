@@ -1,0 +1,35 @@
+# Document Control Block (cross-phase)
+
+Use this at the top of every SDLC 2.0 document (BRD, HLD/LLD, ADR, test plan, release notes, RCA). Skills copy it into their own `references/` so each skill stays self-contained. When you change it here, update the copies too.
+
+```markdown
+## Document Control
+
+| Field | Value |
+|---|---|
+| Document ID | <TYPE>-<ref> (e.g. BRD-42, HLD-42, TP-42) |
+| Project | <project name> |
+| Phase | <01 Requirements / 02 Design / 03 Development / 04 Testing / 05 Deployment / 06 Maintenance> |
+| Version | 0.1 (Draft) |
+| Status | Draft / In Review / Approved / Superseded |
+| Date | <YYYY-MM-DD> |
+| Prepared by | <author / "Generated with Claude, to be reviewed"> |
+| Source | <issue URL / ticket key / file path / upstream document ID> |
+| Traces to | <upstream document IDs, e.g. BRD-42 for a design doc> |
+
+**Change log**
+
+| Version | Date | Author | Change |
+|---|---|---|---|
+| 0.1 | <date> | <author> | Initial draft from <source> |
+```
+
+## ID prefixes in use across phases
+
+| Prefix | Meaning | Defined in phase |
+|---|---|---|
+| BR, FR, NFR, US, AC | Business / functional / non-functional requirement, user story, acceptance criterion | 01 Requirements |
+| TR, RULE | Lifecycle transition, business rule (from the BRD's Domain Model) | 01 Requirements |
+| A, R, Q, D | Assumption, risk, open question, dependency | any |
+
+Add new prefixes here when a phase introduces them, e.g. `ADR-` in Design and `TC-` in Testing.

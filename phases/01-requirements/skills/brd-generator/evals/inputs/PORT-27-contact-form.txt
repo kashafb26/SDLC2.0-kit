@@ -1,0 +1,22 @@
+Jira export
+Key: PORT-27
+Type: Story
+Summary: Improve contact form - stop spam, auto reply, keep submissions
+Reporter: Kashaf B.
+Priority: High
+Labels: contact, ux
+
+Description:
+Since the portfolio went live I'm getting a lot of junk messages through the contact form. I need:
+- Spam protection on the contact form (captcha or similar, but it shouldn't annoy real people)
+- When someone sends a message they should get an automatic reply email saying thanks and that I'll respond within 2 business days
+- All submissions should be saved somewhere so I can look back at them, not just in my inbox
+- Show a proper success / error message to the user
+
+Acceptance Criteria (from reporter):
+- Spam reduced
+- Auto reply works
+
+Comments:
+[Kashaf B., 3 days ago] Would be nice to keep it free - I don't want to pay for a backend.
+[Recruiter-feedback, 2 days ago] Can you also add a phone number field? Optional.

@@ -1,0 +1,75 @@
+{
+  "skill_name": "brd-generator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create a BRD for this requirement: I want visitors to be able to download my resume from the portfolio and I'd like to know how many people download it.",
+      "expected_output": "Markdown BRD grounded in the sample-portfolio Next.js codebase; vague items (tracking method, privacy) become open questions/assumptions; inferred requirements tagged.",
+      "files": [],
+      "assertions": [
+        "BRD saved as markdown named BRD-<ref>-<slug>.md",
+        "Contains core sections: document control with source, in/out of scope, numbered FRs, Given/When/Then acceptance criteria, assumptions, open questions",
+        "Requirements carry an origin tag (Source / Inferred / Codebase)",
+        "Grounded in codebase: cites at least one real sample-portfolio file path",
+        "Download-tracking method raised as open question or assumption",
+        "Privacy/consent of tracking considered",
+        "No invented numeric targets presented as fact (targets are TBD/assumption)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Analyse the requirements in the Jira ticket export evals/inputs/PORT-27-contact-form.txt and produce a business requirements document.",
+      "expected_output": "BRD reflecting current Web3Forms contact form, the 'free / no backend' constraint, the optional phone field from comments, vague ACs rewritten as testable Given/When/Then, conflicts flagged.",
+      "files": [
+        "evals/inputs/PORT-27-contact-form.txt"
+      ],
+      "assertions": [
+        "BRD saved as markdown named BRD-<ref>-<slug>.md",
+        "Contains core sections: document control with source, in/out of scope, numbered FRs, Given/When/Then acceptance criteria, assumptions, open questions",
+        "Requirements carry an origin tag (Source / Inferred / Codebase)",
+        "Grounded in codebase: cites at least one real sample-portfolio file path",
+        "Describes current Web3Forms-based contact form",
+        "Captures 'free / no paid backend' constraint from comment",
+        "Optional phone field from comment included and attributed",
+        "Vague AC 'Spam reduced' made testable or flagged as open question"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write the BRD for GitHub issue #14 (the gh issue view JSON output is saved at evals/inputs/issue-14.json since the repo isn't connected).",
+      "expected_output": "BRD where the comment's scope changes override the issue body: MDX files, no comments, no search in v1 (out of scope), tags in scope, OG tags added.",
+      "files": [
+        "evals/inputs/issue-14.json"
+      ],
+      "assertions": [
+        "BRD saved as markdown named BRD-<ref>-<slug>.md",
+        "Contains core sections: document control with source, in/out of scope, numbered FRs, Given/When/Then acceptance criteria, assumptions, open questions",
+        "Requirements carry an origin tag (Source / Inferred / Codebase)",
+        "Grounded in codebase: cites at least one real sample-portfolio file path",
+        "Posts as Markdown/MDX files in repo (no CMS), per comment",
+        "Post comments explicitly out of scope for v1",
+        "Search deferred/out of scope while tags in scope",
+        "OG / social share meta tags requirement included"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "/brd-generator evals/inputs/VEN-112-venue-booking-spec.md",
+      "expected_output": "BRD faithful to the spec's domain: exact entity names (Booking, Space, Venue, Waitlist Entry, Deposit, Organiser, Venue Manager), all 8 Booking states and their transitions, all 8 business rules captured as RULE IDs and traced to FRs/ACs; nothing but Xero integration out of scope; 'Hold' ambiguity raised as a question; no 'Reservation' renaming.",
+      "files": [
+        "evals/inputs/VEN-112-venue-booking-spec.md"
+      ],
+      "assertions": [
+        "BRD saved as markdown named BRD-<ref>-<slug>.md",
+        "Contains core sections: document control with source, in/out of scope, numbered FRs, Given/When/Then acceptance criteria, assumptions, open questions",
+        "Requirements carry an origin tag (Source / Inferred / Codebase)",
+        "Uses all exact entity names: Venue, Space, Organiser, Venue Manager, Booking, Deposit, Invoice, Waitlist Entry",
+        "Does not rename Booking to a generic synonym (no 'Reservation'/'Request' used as entity name outside quoting the source)",
+        "All 8 Booking lifecycle states present: Enquiry, Provisional, Confirmed, In Progress, Completed, Cancelled, Expired, No-Show",
+        "All business-rule specifics captured: 72-hour hold, 25% deposit, max 2 Provisional, 30/14-day refund tiers and \u00a350 fee, Venue Manager full refund, FIFO waitlist with 24h offer, override, capacity",
+        "Out of Scope does not list lifecycle states, Waitlist, Deposit, cancellation/refund rules or No-Show; Xero integration listed as out of scope",
+        "Ambiguity of 'Hold' vs Provisional raised as an open question"
+      ]
+    }
+  ]
+}
