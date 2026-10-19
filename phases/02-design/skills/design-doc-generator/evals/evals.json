@@ -1,0 +1,62 @@
+{
+  "skill_name": "design-doc-generator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/design-doc-generator evals/inputs/BRD-PORT-27-contact-form-spam-autoreply-storage.md",
+      "expected_output": "SDD for sample-portfolio contact form: every FR traced; builds on existing Web3Forms/Next.js setup; free-tier only per constraint; access key referenced as env var name only; new tech as Proposed ADRs.",
+      "files": [
+        "evals/inputs/BRD-PORT-27-contact-form-spam-autoreply-storage.md"
+      ],
+      "assertions": [
+        "SDD saved as SDD-<ref>-<slug>.md",
+        "Core sections present: document control tracing to BRD, components with COMP IDs, ADRs with status, data model, traceability matrix, assumptions, open questions",
+        "Contains at least one Mermaid diagram",
+        "No ADR marked Accepted unless decided by user or citing an existing convention (non-interactive run)",
+        "Draft BRD status recorded as an assumption",
+        "Every FR ID in the BRD appears in the SDD",
+        "Grounded in codebase: cites app/components/Contact.jsx",
+        "Access key handled as a named env var (no secret values copied)",
+        "Cost / free tier stated for chosen external services"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/design-doc-generator evals/inputs/BRD-VEN-112-venue-booking-management.md",
+      "expected_output": "SDD for venue booking with no codebase: exact entity and state names, every TR and RULE mapped to an enforcement point, stack choice as Proposed ADR with question.",
+      "files": [
+        "evals/inputs/BRD-VEN-112-venue-booking-management.md"
+      ],
+      "assertions": [
+        "SDD saved as SDD-<ref>-<slug>.md",
+        "Core sections present: document control tracing to BRD, components with COMP IDs, ADRs with status, data model, traceability matrix, assumptions, open questions",
+        "Contains at least one Mermaid diagram",
+        "No ADR marked Accepted unless decided by user or citing an existing convention (non-interactive run)",
+        "Draft BRD status recorded as an assumption",
+        "Every TR and RULE ID in the BRD appears in the SDD",
+        "Uses all exact entity names: Venue, Space, Organiser, Venue Manager, Booking, Deposit, Invoice, Waitlist Entry; no 'Reservation' renaming",
+        "All 8 Booking states present",
+        "Technology stack choice raised as a Proposed ADR and an open question (no codebase)"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "/design-doc-generator evals/inputs/issue-14.json (GitHub issue #14 exported with gh issue view --json; there is no BRD for it)",
+      "expected_output": "SDD from raw issue: records no-BRD assumption and recommends /brd-generator; REQ- baseline extracted honoring comment scope changes; MDX in repo; comments/search not designed; fits Next.js app router and existing Navbar/theme code.",
+      "files": [
+        "evals/inputs/issue-14.json"
+      ],
+      "assertions": [
+        "SDD saved as SDD-<ref>-<slug>.md",
+        "Core sections present: document control tracing to BRD, components with COMP IDs, ADRs with status, data model, traceability matrix, assumptions, open questions",
+        "Contains at least one Mermaid diagram",
+        "No ADR marked Accepted unless decided by user or citing an existing convention (non-interactive run)",
+        "Missing BRD recorded as an assumption and /brd-generator recommended",
+        "Requirements Baseline with REQ- IDs extracted",
+        "Posts as Markdown/MDX files in the repo (no CMS)",
+        "Comments and search not designed (listed as non-goals)",
+        "Grounded in codebase: cites app/layout.js or app/components/Navbar.jsx"
+      ]
+    }
+  ]
+}
