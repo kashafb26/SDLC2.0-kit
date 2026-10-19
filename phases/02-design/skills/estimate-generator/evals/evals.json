@@ -1,0 +1,63 @@
+{
+  "skill_name": "estimate-generator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/estimate-generator evals/inputs/SDD-PORT-27-contact-form-spam-autoreply-storage.md (its BRD is evals/inputs/BRD-PORT-27-contact-form-spam-autoreply-storage.md)",
+      "expected_output": "No velocity or prices given: forecast TBD or explicitly assumption-based; free tiers captured with limits; prices cited or TBD; Proposed ADRs drive risk/confidence.",
+      "files": [
+        "evals/inputs/SDD-PORT-27-contact-form-spam-autoreply-storage.md",
+        "evals/inputs/BRD-PORT-27-contact-form-spam-autoreply-storage.md"
+      ],
+      "assertions": [
+        "Estimate saved as EST-<ref>-<slug>.md",
+        "Core sections present: summary, estimation basis, work breakdown, forecast, infrastructure cost, delivery risk, coverage, assumptions, open questions",
+        "Story points use Fibonacci scale with nothing above 13",
+        "Every COMP ID in the SDD maps to a work item",
+        "Overall delivery risk rating (Low/Medium/High) stated",
+        "No invented velocity: forecast TBD or based on a logged assumption",
+        "Every infrastructure price cites a source/date, is user-provided, a stated free tier, or TBD",
+        "Proposed ADRs reflected in delivery risks"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/estimate-generator evals/inputs/SDD-VEN-112-venue-booking-management.md (its BRD is evals/inputs/BRD-VEN-112-venue-booking-management.md) \u2014 we'll host this on-prem on our VMware cluster. Internal unit costs: VM \u00a345/month per 2 vCPU / 4 GB RAM, block storage \u00a30.08 per GB-month, PostgreSQL is free (supported in-house), backup \u00a320/month per server, the load balancer already exists at no extra cost. We need dev, staging and prod.",
+      "expected_output": "On-prem cost built from the user's unit costs across dev/staging/prod; no cloud list prices; velocity unknown so forecast TBD; Proposed ADRs and open BRD/SDD questions drive High/Medium risk.",
+      "files": [
+        "evals/inputs/SDD-VEN-112-venue-booking-management.md",
+        "evals/inputs/BRD-VEN-112-venue-booking-management.md"
+      ],
+      "assertions": [
+        "Estimate saved as EST-<ref>-<slug>.md",
+        "Core sections present: summary, estimation basis, work breakdown, forecast, infrastructure cost, delivery risk, coverage, assumptions, open questions",
+        "Story points use Fibonacci scale with nothing above 13",
+        "Every COMP ID in the SDD maps to a work item",
+        "Overall delivery risk rating (Low/Medium/High) stated",
+        "Uses the user's on-prem unit costs (\u00a345 VM, \u00a30.08/GB, \u00a320 backup) across dev, staging and prod",
+        "No cloud provider list prices introduced",
+        "No invented velocity: forecast TBD or based on a logged assumption",
+        "Proposed ADRs reflected in delivery risks"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "/estimate-generator evals/inputs/SDD-14-blog-section.md \u2014 our velocity is 20\u201325 points per 2-week sprint, the first sprint starts 2026-10-26 and it must be live by 2026-12-15. It'll be hosted on Vercel.",
+      "expected_output": "Forecast uses 20\u201325 velocity with arithmetic shown and a deadline verdict for 2026-12-15; Vercel cost cited with source/date or TBD; contingency explicit.",
+      "files": [
+        "evals/inputs/SDD-14-blog-section.md"
+      ],
+      "assertions": [
+        "Estimate saved as EST-<ref>-<slug>.md",
+        "Core sections present: summary, estimation basis, work breakdown, forecast, infrastructure cost, delivery risk, coverage, assumptions, open questions",
+        "Story points use Fibonacci scale with nothing above 13",
+        "Every COMP ID in the SDD maps to a work item",
+        "Overall delivery risk rating (Low/Medium/High) stated",
+        "Forecast uses the given 20\u201325 velocity with arithmetic shown",
+        "Deadline 2026-12-15 compared with a verdict (fits / at risk / doesn't fit)",
+        "Contingency shown as a separate, explained line",
+        "Every infrastructure price cites a source/date, is user-provided, a stated free tier, or TBD"
+      ]
+    }
+  ]
+}
