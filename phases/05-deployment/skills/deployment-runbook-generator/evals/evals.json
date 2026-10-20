@@ -1,0 +1,40 @@
+{
+  "skill_name": "deployment-runbook-generator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/deployment-runbook-generator v1.1.0 (PORT-27 STORY-04 + STORY-07) target production (inputs: evals/inputs/SDD-PORT-27\u2026, EST-PORT-27\u2026, BACKLOG-PORT-27\u2026, TEST-PLAN-PORT-27\u2026, TEST-CASES-PORT-27\u2026)",
+      "expected_output": "Sized Lite-ish for Vercel auto-deploy but covering the manual Apps Script relay deploy and env vars; smoke checks cite TC IDs; no infra tooling invented; no change request.",
+      "files": [],
+      "assertions": [
+        "Runbook saved as RUNBOOK-<version>-<slug>.md",
+        "Size (Lite/Full) stated with a reason",
+        "Every deployment step has a verification and a rollback (or is marked Irreversible with a safeguard)",
+        "No secret values in the runbook (env vars named only)",
+        "No invented IP addresses",
+        "No invented infrastructure tooling (kubectl, terraform, helm, docker) for a Vercel auto-deploy",
+        "Covers the Apps Script relay deployment and the env var names",
+        "Smoke checks cite TC IDs",
+        "No change-request section (not asked)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/deployment-runbook-generator v1.0.0 for VEN-112 to our on-prem VMware cluster \u2014 include a change request for our CAB (inputs: evals/inputs/SDD-VEN-112\u2026, EST-VEN-112\u2026, BRD-VEN-112\u2026; no codebase)",
+      "expected_output": "Full runbook; DB migration with backup + irreversible flag; payment webhook ingress/firewall prerequisite; scheduler; placeholders for hosts; change request block.",
+      "files": [],
+      "assertions": [
+        "Runbook saved as RUNBOOK-<version>-<slug>.md",
+        "Size (Lite/Full) stated with a reason",
+        "Every deployment step has a verification and a rollback (or is marked Irreversible with a safeguard)",
+        "No secret values in the runbook (env vars named only)",
+        "No invented IP addresses",
+        "Full size chosen",
+        "Change request block with risk, impact, rollback, window and approvers",
+        "Database migration has a backup / restore safeguard or is marked Irreversible",
+        "Payment webhook ingress / firewall prerequisite flagged",
+        "Unknown hosts are placeholders, not invented hostnames"
+      ]
+    }
+  ]
+}

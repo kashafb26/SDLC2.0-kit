@@ -1,0 +1,3 @@
+ID,Title,Severity,Status,Found by,Affects,Opened,Closed
+BUG-21,"Safari autofill fills the hidden website field, so genuine enquiries are silently dropped as honeypot hits",Major,Closed (fixed in #50; TC-017 retest pass),TC-017,"AC-01.1, STORY-04",2026-10-18,2026-10-19
+BUG-22,"Sending-state button text contrast in dark theme is 3.9:1 (needs 4.5:1)",Minor,Open,TC-027,"NFR-04, STORY-07",2026-10-20,

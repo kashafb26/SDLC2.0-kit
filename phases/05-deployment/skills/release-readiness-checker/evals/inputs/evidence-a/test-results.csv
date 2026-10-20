@@ -1,0 +1,47 @@
+TC ID,Title,Priority,Result,Run,Date,Notes
+TC-001,Honeypot-filled request to the deployed route is accepted silently and produces no row or email,P1,Pass,CI #812,2026-10-20,
+TC-002,Honeypot hit makes no siteverify or relay call,P1,Pass,CI #812,2026-10-20,
+TC-003,Single-character honeypot value is treated as filled,P2,Pass,CI #812,2026-10-20,
+TC-004,Honeypot check wins over a missing Turnstile token,P1,Pass,CI #812,2026-10-20,
+TC-005,Empty honeypot lets a valid submission continue to the bot check and relay,P1,Pass,CI #812,2026-10-20,
+TC-006,Whitespace-only honeypot value,P2,Blocked,,,Blocked (Q-01)
+TC-007,Request with no `website` property at all,P2,Blocked,,,Blocked (Q-02)
+TC-008,Honeypot filled and fields invalid at the same time,P2,Blocked,,,Blocked (Q-03)
+TC-009,Honeypot hit writes one `rejected:honeypot` log line without PII,P2,Pass,CI #812,2026-10-20,
+TC-010,Visitor whose honeypot is filled sees the normal success state,P2,Pass,CI #812,2026-10-20,
+TC-011,Genuine form submission sends an empty `website` field in the payload,P1,Pass,CI #812,2026-10-20,
+TC-012,Honeypot field is not visible at mobile or desktop widths in either theme,P1,Pass,CI #812,2026-10-20,
+TC-013,Keyboard Tab order never focuses the honeypot,P1,Pass,CI #812,2026-10-20,
+TC-014,Honeypot input carries the agreed hiding attributes,P2,Pass,CI #812,2026-10-20,
+TC-015,Screen reader does not announce the honeypot,P2,Not run,,,Screen reader session not scheduled
+TC-016,Chrome autofill leaves the honeypot empty and the genuine submission is stored,P1,Pass,Manual (QA: Priya),2026-10-20,
+TC-017,Safari autofill leaves the honeypot empty and the genuine submission is stored,P1,Fail,Manual (QA: Priya),2026-10-20,BUG-21: Safari autofill fills the website field
+TC-018,Firefox autofill leaves the honeypot empty and the genuine submission is stored,P1,Pass,Manual (QA: Priya),2026-10-20,
+TC-019,Relay call without a secret is rejected and nothing is stored or sent,P1,Pass,CI #812,2026-10-20,
+TC-020,Relay call with a wrong secret sends no email and stores nothing,P1,Pass,CI #812,2026-10-20,
+TC-021,Relay call with an empty-string secret is rejected,P2,Pass,CI #812,2026-10-20,
+TC-022,Relay call with the correct secret is processed,P1,Pass,CI #812,2026-10-20,
+TC-023,Relay rejection is logged without the secret or the payload,P2,Pass,Manual (QA: Priya),2026-10-20,
+TC-024,Second click while sending does not send a second request,P2,Pass,CI #812,2026-10-20,
+TC-025,Pressing Enter while sending does not send a second request,P2,Pass,CI #812,2026-10-20,
+TC-026,"Submit button is disabled, busy and labelled ""Sending…"" while sending",P2,Pass,CI #812,2026-10-20,
+TC-027,Sending-state styling in light and dark themes,P3,Fail,Manual (QA: Priya),2026-10-20,BUG-22: dark-theme contrast 3.9:1
+TC-028,Submit button is re-enabled after a successful send,P2,Pass,CI #812,2026-10-20,
+TC-029,Submit button is re-enabled after an error and the input is kept,P2,Pass,CI #812,2026-10-20,
+TC-030,Retry after an error reuses the same submissionId,P2,Pass,CI #812,2026-10-20,
+TC-031,A new form fill after success gets a new UUID v4 submissionId,P2,Pass,CI #812,2026-10-20,
+TC-032,Retry after the visitor edits a field following an error,P2,Blocked,,,Blocked (Q-06)
+TC-033,"Double click on Preview produces one row, one owner email and one auto-reply",P2,Pass,CI #812,2026-10-20,
+TC-034,Relay treats a repeated submissionId as already processed,P2,Pass,CI #812,2026-10-20,
+TC-035,Route returns 200 to the visitor when the relay reports a duplicate,P2,Pass,CI #812,2026-10-20,
+TC-036,"Retry after a client timeout, where the first request reached the relay, ends in success with one row",P2,Pass,CI #812,2026-10-20,
+TC-037,Repeat of a submissionId 9 minutes later is still a duplicate,P3,Pass,CI #812,2026-10-20,
+TC-038,Repeat of a submissionId exactly 10 minutes later,P3,Blocked,,,Blocked (Q-05)
+TC-039,Repeat of a submissionId 11 minutes later is processed as a new Submission,P3,Pass,CI #812,2026-10-20,
+TC-040,Two concurrent requests with the same submissionId produce one row,P2,Pass,CI #812,2026-10-20,
+TC-041,Two different submissions at the same moment are both stored intact,P2,Pass,CI #812,2026-10-20,
+TC-042,Relay lock timeout returns ok:false and stores and sends nothing,P3,Pass,CI #812,2026-10-20,
+TC-043,"Retry after a store failure is processed, not treated as a duplicate",P2,Pass,CI #812,2026-10-20,
+TC-044,Duplicate check runs only after the secret check,P3,Pass,CI #812,2026-10-20,
+TC-045,Same content with a new submissionId after success is stored as a new Submission,P3,Pass,CI #812,2026-10-20,
+TC-046,Request with a missing or malformed submissionId,P2,Blocked,,,Blocked (Q-07)

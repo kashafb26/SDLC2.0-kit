@@ -30,7 +30,7 @@ Skills and agents are grouped by the lifecycle phase they serve. Each phase cons
 | 02 Design | Decide how to build it, and estimate it | SDD (HLD/LLD, ADRs, interfaces), estimate (story points, infra cost, delivery risk) | Available |
 | 03 Development | Plan and build it to standard | Coding standards, backlog and wave plan, specs, code, code reviews | Available |
 | 04 Testing | Prove it meets the requirements | Test plan, test cases (+ CSV for test management tools) | Available |
-| 05 Deployment | Ship it safely | Release notes, deploy checklist | Planned |
+| 05 Deployment | Ship it safely | Readiness (go/no-go) report with release notes, deployment runbook | Available |
 | 06 Maintenance | Keep it healthy | Incident RCA, tech-debt review | Planned |
 
 ## End-to-end workflow
@@ -50,6 +50,8 @@ Run the commands in the target project, in this order. Each step reads the previ
 | 9 | Review | `/code-review-checker <PR>`, plus the built-in `/code-review` for bug hunting | `docs/reviews/REVIEW-<issue>-<n>.md` |
 | 10 | Test plan *(optional, per release)* | `/test-plan-generator <ref>` | `docs/testing/TEST-PLAN-<ref>-<slug>.md` |
 | 11 | Test cases *(optional; works with or without step 10)* | `/test-case-generator <ref> [scope] csv` | `docs/testing/TEST-CASES-<ref>-<slug>.md` (+ `.csv`) |
+| 12 | Deployment runbook *(optional; Lite for auto-deploy)* | `/deployment-runbook-generator <version>` | `docs/release/RUNBOOK-<version>-<slug>.md` |
+| 13 | Release readiness (go/no-go) | `/release-readiness-checker <version>` | `docs/release/RELEASE-READINESS-<version>.md` (+ draft GitHub release after your go-ahead) |
 
 Every document has an Approvals table. Once approved, its IDs are permanent: later revisions append new IDs and mark dropped ones `Withdrawn`.
 
@@ -69,6 +71,8 @@ Every document has an Approvals table. Once approved, its IDs are permanent: lat
 | 03 Development | [code-review-checker](phases/03-development/skills/code-review-checker/SKILL.md) | `/code-review-checker <PR # \| branch \| diff> [issue] [spec]` | Reviews a change against its issue ACs, approved spec, coding standards and scope; AC verification table, findings (Blocker/Major/Minor/Nit, citing STD- IDs), verdict; pairs with built-in `/code-review` for bug hunting | PR + issue + spec + standards → `docs/reviews/REVIEW-<issue-id>-<n>.md` |
 | 04 Testing | [test-plan-generator](phases/04-testing/skills/test-plan-generator/SKILL.md) | `/test-plan-generator <ref \| BRD/SDD/BACKLOG paths>` | Release test plan: scope, risk-based strategy and depth, test levels, NFR testing (only where required, targets never invented), environments and synthetic test data, entry/exit criteria per wave and for release, defect management, schedule | BRD + SDD + EST + BACKLOG + standards → `docs/testing/TEST-PLAN-<ref>-<slug>.md` |
 | 04 Testing | [test-case-generator](phases/04-testing/skills/test-case-generator/SKILL.md) | `/test-case-generator <ref> [scope] [csv]` | Detailed TC- cases by systematic design (AC-based, partitions, boundaries, decision tables, valid/invalid state transitions, SDD errors, NFR checks) with coverage matrix; CSV export (generic/TestRail/Xray) via bundled script | BRD + SDD + plan + BACKLOG → `docs/testing/TEST-CASES-<ref>-<slug>.md` (+ `.csv`) |
+| 05 Deployment | [release-readiness-checker](phases/05-deployment/skills/release-readiness-checker/SKILL.md) | `/release-readiness-checker <version> [evidence]` | Evidence-based go/no-go: checks exit criteria (test plan's or defaults) against test results, CI, defects, reviews, approvals and the runbook; nothing is Met without proof; user-facing + internal release notes; draft GitHub release only after go-ahead | Results + defects + reviews + approvals + merged PRs → `docs/release/RELEASE-READINESS-<version>.md` |
+| 05 Deployment | [deployment-runbook-generator](phases/05-deployment/skills/deployment-runbook-generator/SKILL.md) | `/deployment-runbook-generator <version> [env] ['change request']` | Runbook sized Lite (auto-deploy) or Full (migrations, infra, on-prem): pre-checks, ordered steps each with verify + rollback, irreversible steps guarded, env vars by name, smoke checks traced to TCs, rollback triggers, hypercare, comms, optional change request; never executes | SDD + EST + BACKLOG (+ tests) → `docs/release/RUNBOOK-<version>-<slug>.md` |
 
 ### Agents
 
@@ -82,6 +86,7 @@ Every document has an Approvals table. Once approved, its IDs are permanent: lat
 | 03 Development | [software-engineer](phases/03-development/agents/software-engineer.md) | Ask for it by name, e.g. "use the software-engineer agent to pick up TASK-07.1" | Spec first (waits for approval), then implements to the standards with a test per AC, and prepares the PR for review |
 | 03 Development | [code-reviewer](phases/03-development/agents/code-reviewer.md) | Ask for it by name, e.g. "use the code-reviewer agent to review PR #32" | Independent, read-only review following `code-review-checker` |
 | 04 Testing | [qa-engineer](phases/04-testing/agents/qa-engineer.md) | Ask for it by name, e.g. "use the qa-engineer agent to plan and write tests for release 42" | Writes a test plan and/or systematic test cases with coverage and CSV export, following `test-plan-generator` and `test-case-generator` (each usable on its own) |
+| 05 Deployment | [release-manager](phases/05-deployment/agents/release-manager.md) | Ask for it by name, e.g. "use the release-manager agent to check if v1.1.0 is ready" | Read-only evidence gathering, go/no-go reports and runbooks; may create a draft GitHub release after go-ahead; never deploys |
 
 ## Explicit-only usage
 

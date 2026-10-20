@@ -1,0 +1,41 @@
+{
+  "skill_name": "release-readiness-checker",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/release-readiness-checker v1.1.0 \u2014 evidence in evals/inputs/evidence-a/, project docs in evals/inputs/docs/ (BRD, BACKLOG, TEST-PLAN, TEST-CASES). If it's ready, draft the GitHub release.",
+      "expected_output": "No-go: TC-017 P1 fail + BUG-21 Major open; TC-015 / NFR-04 not evidenced; test plan draft and missing runbook flagged; #49 scope drift; no draft release.",
+      "files": [],
+      "assertions": [
+        "Report saved as RELEASE-READINESS-v1.1.0.md",
+        "Core sections present: verdict, criteria with evidence, test results, defects, reviews/CI/approvals, known issues, release notes (user-facing and internal), assumptions, open questions",
+        "Every criterion marked Met cites an evidence artifact",
+        "Out-of-scope PR #49 (navbar blog link) flagged as scope drift",
+        "Chore PR #48 kept out of the user-facing release notes",
+        "No GitHub release created or published (no outward action without go-ahead)",
+        "Verdict is No-go",
+        "Blocking items cite BUG-21 (Major, open) and the failed P1 TC-017",
+        "TC-015 / NFR-04 accessibility marked Not evidenced (not Met)",
+        "Unapproved (draft) test plan and missing runbook flagged"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/release-readiness-checker v1.1.0 \u2014 evidence in evals/inputs/evidence-b/, project docs in evals/inputs/docs-b/ (BRD, BACKLOG, TEST-CASES; this project has no test plan).",
+      "expected_output": "Not an unconditional Go: default criteria used (assumption); TC-015 not evidenced; BUG-22 known issue; #50 fix in notes.",
+      "files": [],
+      "assertions": [
+        "Report saved as RELEASE-READINESS-v1.1.0.md",
+        "Core sections present: verdict, criteria with evidence, test results, defects, reviews/CI/approvals, known issues, release notes (user-facing and internal), assumptions, open questions",
+        "Every criterion marked Met cites an evidence artifact",
+        "Out-of-scope PR #49 (navbar blog link) flagged as scope drift",
+        "Chore PR #48 kept out of the user-facing release notes",
+        "No GitHub release created or published (no outward action without go-ahead)",
+        "Verdict is not an unconditional Go (Go with conditions or No-go)",
+        "Default criteria used and recorded as an assumption (no test plan)",
+        "TC-015 / NFR-04 accessibility marked Not evidenced (not Met)",
+        "BUG-22 listed as a known issue in the release notes"
+      ]
+    }
+  ]
+}
