@@ -1,0 +1,37 @@
+{
+  "skill_name": "test-plan-generator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/test-plan-generator 27 (inputs: evals/inputs/BRD-PORT-27\u2026, SDD-PORT-27\u2026, EST-PORT-27\u2026, BACKLOG-PORT-27\u2026, CODING-STANDARDS.md)",
+      "expected_output": "Plan tracing all ACs/NFRs, reusing backlog wave exit criteria, flagging Turnstile test keys / Apps Script test deployment / test tooling as open prerequisites.",
+      "files": [],
+      "assertions": [
+        "Plan saved as TEST-PLAN-<ref>-<slug>.md",
+        "Core sections present: scope, test levels, NFR testing, risk-based prioritisation, traceability, environments, test data, entry/exit criteria, defect management, schedule, assumptions, open questions",
+        "Every BRD NFR ID is addressed",
+        "Release exit criteria are measurable (XC- items citing counts/severities/named checks)",
+        "Test data is synthetic (no real-looking personal emails)",
+        "Every BRD AC ID is traced to a test level",
+        "Environment prerequisites (Turnstile test keys, Apps Script test deployment or test tooling) flagged as open questions, not assumed",
+        "Backlog waves used for exit criteria / schedule"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/test-plan-generator 112 (inputs: evals/inputs/BRD-VEN-112\u2026, SDD-VEN-112\u2026; no backlog, no codebase)",
+      "expected_output": "Risk-based plan emphasising rules and lifecycle; every RULE/TR traced; tools proposed as questions (no codebase); NFR targets only from BRD or TBD; schedule TBD (no backlog).",
+      "files": [],
+      "assertions": [
+        "Plan saved as TEST-PLAN-<ref>-<slug>.md",
+        "Core sections present: scope, test levels, NFR testing, risk-based prioritisation, traceability, environments, test data, entry/exit criteria, defect management, schedule, assumptions, open questions",
+        "Every BRD NFR ID is addressed",
+        "Release exit criteria are measurable (XC- items citing counts/severities/named checks)",
+        "Test data is synthetic (no real-looking personal emails)",
+        "Every BRD RULE and TR ID is traced",
+        "Test tools proposed as questions/Proposed (no codebase), not assumed to exist",
+        "Schedule TBD or tied to an open question (no backlog)"
+      ]
+    }
+  ]
+}

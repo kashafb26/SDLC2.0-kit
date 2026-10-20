@@ -29,7 +29,7 @@ Skills and agents are grouped by the lifecycle phase they serve. Each phase cons
 | 01 Requirements | Understand and agree what to build | BRD, user stories, acceptance criteria | Available |
 | 02 Design | Decide how to build it, and estimate it | SDD (HLD/LLD, ADRs, interfaces), estimate (story points, infra cost, delivery risk) | Available |
 | 03 Development | Plan and build it to standard | Coding standards, backlog and wave plan, specs, code, code reviews | Available |
-| 04 Testing | Prove it meets the requirements | Test plan, test cases | Planned |
+| 04 Testing | Prove it meets the requirements | Test plan, test cases (+ CSV for test management tools) | Available |
 | 05 Deployment | Ship it safely | Release notes, deploy checklist | Planned |
 | 06 Maintenance | Keep it healthy | Incident RCA, tech-debt review | Planned |
 
@@ -48,6 +48,8 @@ Run the commands in the target project, in this order. Each step reads the previ
 | 7 | Spec, per issue, before coding | `/spec-generator TASK-NN.M` | `docs/specs/SPEC-<issue>-<slug>.md` (approve it before coding) |
 | 8 | Implement | Use the `software-engineer` agent, or code it yourself, following the spec and standards | Branch `feat/<issue>-<slug>`, tests per AC |
 | 9 | Review | `/code-review-checker <PR>`, plus the built-in `/code-review` for bug hunting | `docs/reviews/REVIEW-<issue>-<n>.md` |
+| 10 | Test plan *(optional, per release)* | `/test-plan-generator <ref>` | `docs/testing/TEST-PLAN-<ref>-<slug>.md` |
+| 11 | Test cases *(optional; works with or without step 10)* | `/test-case-generator <ref> [scope] csv` | `docs/testing/TEST-CASES-<ref>-<slug>.md` (+ `.csv`) |
 
 Every document has an Approvals table. Once approved, its IDs are permanent: later revisions append new IDs and mark dropped ones `Withdrawn`.
 
@@ -65,6 +67,8 @@ Every document has an Approvals table. Once approved, its IDs are permanent: lat
 | 03 Development | [backlog-generator](phases/03-development/skills/backlog-generator/SKILL.md) | `/backlog-generator <ref or BRD/SDD/EST paths> [github]` | Turns BRD + SDD + estimate into INVEST stories with typed half-day tasks (FE/BE/DB/E2E/INFRA/SPIKE), 2–4 ACs each, and a wave plan (dependencies, parallel lanes, critical path, exit criteria); optional GitHub Issues after preview + go-ahead | BRD + SDD + EST → `docs/backlog/BACKLOG-<ref>-<slug>.md` |
 | 03 Development | [spec-generator](phases/03-development/skills/spec-generator/SKILL.md) | `/spec-generator <issue ID \| GitHub #>` | Writes a short technical spec for one issue before coding — files to change, interfaces, edge cases, applicable STD- rules, a test per AC — checked against the real code and SDD; coding starts only once it's Approved | Issue + SDD + standards + code → `docs/specs/SPEC-<issue-id>-<slug>.md` |
 | 03 Development | [code-review-checker](phases/03-development/skills/code-review-checker/SKILL.md) | `/code-review-checker <PR # \| branch \| diff> [issue] [spec]` | Reviews a change against its issue ACs, approved spec, coding standards and scope; AC verification table, findings (Blocker/Major/Minor/Nit, citing STD- IDs), verdict; pairs with built-in `/code-review` for bug hunting | PR + issue + spec + standards → `docs/reviews/REVIEW-<issue-id>-<n>.md` |
+| 04 Testing | [test-plan-generator](phases/04-testing/skills/test-plan-generator/SKILL.md) | `/test-plan-generator <ref \| BRD/SDD/BACKLOG paths>` | Release test plan: scope, risk-based strategy and depth, test levels, NFR testing (only where required, targets never invented), environments and synthetic test data, entry/exit criteria per wave and for release, defect management, schedule | BRD + SDD + EST + BACKLOG + standards → `docs/testing/TEST-PLAN-<ref>-<slug>.md` |
+| 04 Testing | [test-case-generator](phases/04-testing/skills/test-case-generator/SKILL.md) | `/test-case-generator <ref> [scope] [csv]` | Detailed TC- cases by systematic design (AC-based, partitions, boundaries, decision tables, valid/invalid state transitions, SDD errors, NFR checks) with coverage matrix; CSV export (generic/TestRail/Xray) via bundled script | BRD + SDD + plan + BACKLOG → `docs/testing/TEST-CASES-<ref>-<slug>.md` (+ `.csv`) |
 
 ### Agents
 
@@ -77,6 +81,7 @@ Every document has an Approvals table. Once approved, its IDs are permanent: lat
 | 03 Development | [delivery-planner](phases/03-development/agents/delivery-planner.md) | Ask for it by name, e.g. "use the delivery-planner agent to plan the backlog for BRD-42" | Sets up coding standards and plans INVEST backlogs and waves following `coding-standards-generator` and `backlog-generator` |
 | 03 Development | [software-engineer](phases/03-development/agents/software-engineer.md) | Ask for it by name, e.g. "use the software-engineer agent to pick up TASK-07.1" | Spec first (waits for approval), then implements to the standards with a test per AC, and prepares the PR for review |
 | 03 Development | [code-reviewer](phases/03-development/agents/code-reviewer.md) | Ask for it by name, e.g. "use the code-reviewer agent to review PR #32" | Independent, read-only review following `code-review-checker` |
+| 04 Testing | [qa-engineer](phases/04-testing/agents/qa-engineer.md) | Ask for it by name, e.g. "use the qa-engineer agent to plan and write tests for release 42" | Writes a test plan and/or systematic test cases with coverage and CSV export, following `test-plan-generator` and `test-case-generator` (each usable on its own) |
 
 ## Explicit-only usage
 

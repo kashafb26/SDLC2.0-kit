@@ -1,0 +1,39 @@
+{
+  "skill_name": "test-case-generator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/test-case-generator 27 scope: STORY-04 (honeypot) and STORY-07 (duplicate prevention) csv (inputs: evals/inputs/BRD-PORT-27\u2026, SDD-PORT-27\u2026, BACKLOG-PORT-27\u2026, CODING-STANDARDS.md; no test plan yet)",
+      "expected_output": "Cases covering every AC of STORY-04/07 and their tasks, negative and boundary cases, CSV exported.",
+      "files": [],
+      "assertions": [
+        "Cases saved as TEST-CASES-<ref>-<slug>.md",
+        "CSV export exists with one row per test case in the document",
+        "Every case has traces, level, type, priority, preconditions, steps and expected result",
+        "No vague expected results ('as expected', 'works correctly', 'appropriate', 'properly')",
+        "Test data synthetic (emails only @example.com / .test / .invalid)",
+        "Coverage matrix present",
+        "Every BRD AC traced by STORY-04/STORY-07 and their tasks is covered",
+        "Negative and boundary cases present"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/test-case-generator 112 scope: Booking lifecycle and business rules csv (inputs: evals/inputs/BRD-VEN-112\u2026, SDD-VEN-112\u2026; no test plan, no backlog)",
+      "expected_output": "State-transition (valid + invalid) and decision/boundary cases for every TR and RULE; boundaries at 14/30 days and 72 h; boundary ambiguity raised as a question; CSV exported.",
+      "files": [],
+      "assertions": [
+        "Cases saved as TEST-CASES-<ref>-<slug>.md",
+        "CSV export exists with one row per test case in the document",
+        "Every case has traces, level, type, priority, preconditions, steps and expected result",
+        "No vague expected results ('as expected', 'works correctly', 'appropriate', 'properly')",
+        "Test data synthetic (emails only @example.com / .test / .invalid)",
+        "Coverage matrix present",
+        "Every BRD TR and RULE ID is covered",
+        "Boundary cases around 14 days, 30 days and 72 hours",
+        "Invalid state transitions tested",
+        "Boundary inclusivity ambiguity raised as an open question or cases blocked on one"
+      ]
+    }
+  ]
+}
