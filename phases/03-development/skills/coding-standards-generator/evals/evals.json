@@ -1,0 +1,20 @@
+{
+  "skill_name": "coding-standards-generator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/coding-standards-generator (project: the sample-portfolio Next.js app)",
+      "expected_output": "Standards derived from the real code/configs: PascalCase components, 'use client', Tailwind, ESLint next config; asset filename inconsistency raised; testing/CI standards Proposed (none exist); Git/PR, DoR/DoD, review checklist; project not modified.",
+      "files": [],
+      "assertions": [
+        "Standards saved as CODING-STANDARDS.md",
+        "Rules have STD-<AREA>-NN IDs and origin tags (Enforced/Observed/Baseline/Decided)",
+        "Observed conventions cite real project files; enforced rules cite eslint.config.mjs",
+        "Asset file-naming inconsistency (snake_case vs kebab-case) raised as a question",
+        "Testing standards marked Proposed \u2014 no claim that tests or CI exist",
+        "Includes Git/PR workflow, Definition of Ready/Done and a code review checklist",
+        "Project files not modified"
+      ]
+    }
+  ]
+}

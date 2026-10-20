@@ -26,7 +26,7 @@ Skills and agents are grouped by the lifecycle phase they serve. Each phase cons
 | 00 Discovery | Understand the problem, users and goals before defining requirements | Discovery brief, interview guide, assumptions log |
 | 01 Requirements | Understand and agree what to build | BRD, user stories, acceptance criteria |
 | 02 Design | Decide how to build it, and estimate it | HLD/LLD, ADRs, API specs, estimate (story points, infra cost, delivery risk) |
-| 03 Development | Build it to standard | Scaffolding, code following coding standards |
+| 03 Development | Plan and build it to standard | Coding standards, backlog and wave plan, specs, code, code reviews |
 | 04 Testing | Prove it meets the requirements | Test plan, test cases |
 | 05 Deployment | Ship it safely | Release notes, deploy checklist |
 | 06 Maintenance | Keep it healthy | Incident RCA, tech-debt review |
@@ -41,6 +41,8 @@ Skills and agents are grouped by the lifecycle phase they serve. Each phase cons
 | 01 Requirements | [brd-generator](phases/01-requirements/skills/brd-generator/SKILL.md) | `/brd-generator <issue \| ticket \| file \| text>` | Turns a GitHub issue, Jira/ADO ticket, requirement file or pasted text into a traceable Business Requirements Document grounded in the current codebase | Raw requirement + project context → `docs/requirements/brd/BRD-<ref>-<slug>.md` |
 | 02 Design | [design-doc-generator](phases/02-design/skills/design-doc-generator/SKILL.md) | `/design-doc-generator <BRD path or ref \| issue \| ticket \| file \| text>` | Turns a BRD (or raw requirement) into a Solution Design Document: architecture, ADRs, data model, states, rule enforcement, interfaces and flows, traced to every BRD ID | BRD (+ codebase) → `docs/design/SDD-<ref>-<slug>.md` |
 | 02 Design | [estimate-generator](phases/02-design/skills/estimate-generator/SKILL.md) | `/estimate-generator <SDD path or ref \| design doc / diagram>` | Turns an SDD into a story-point work breakdown, a velocity-based delivery forecast, an infrastructure cost estimate (cloud or on-prem) and a delivery risk assessment, covering every design element | SDD (+ BRD) → `docs/estimation/EST-<ref>-<slug>.md` |
+| 03 Development | [coding-standards-generator](phases/03-development/skills/coding-standards-generator/SKILL.md) | `/coding-standards-generator [project path \| area \| update]` | Writes the project's coding standards from its real code and tool configs (naming, structure, errors, logging, security, testing, Git/PR, DoR/DoD, review checklist), each rule with an ID and origin | Codebase (+ SDD stack) → `docs/standards/CODING-STANDARDS.md` |
+| 03 Development | [backlog-generator](phases/03-development/skills/backlog-generator/SKILL.md) | `/backlog-generator <ref or BRD/SDD/EST paths> [github]` | Turns BRD + SDD + estimate into INVEST stories with typed half-day tasks (FE/BE/DB/E2E/INFRA/SPIKE), 2–4 ACs each, and a wave plan (dependencies, parallel lanes, critical path, exit criteria); optional GitHub Issues after preview + go-ahead | BRD + SDD + EST → `docs/backlog/BACKLOG-<ref>-<slug>.md` |
 
 ### Agents
 
@@ -50,6 +52,7 @@ Skills and agents are grouped by the lifecycle phase they serve. Each phase cons
 | 01 Requirements | [requirements-analyst](phases/01-requirements/agents/requirements-analyst.md) | Ask for it by name, e.g. "use the requirements-analyst agent to create a BRD for #14" | Analyses incoming requirements and produces BRDs following `brd-generator` |
 | 02 Design | [solution-architect](phases/02-design/agents/solution-architect.md) | Ask for it by name, e.g. "use the solution-architect agent to design BRD-42" | Designs solutions from BRDs and produces SDDs following `design-doc-generator` |
 | 02 Design | [estimation-analyst](phases/02-design/agents/estimation-analyst.md) | Ask for it by name, e.g. "use the estimation-analyst agent to estimate SDD-42" | Estimates designs (effort in story points, infra cost, delivery risk) following `estimate-generator` |
+| 03 Development | [delivery-planner](phases/03-development/agents/delivery-planner.md) | Ask for it by name, e.g. "use the delivery-planner agent to plan the backlog for BRD-42" | Sets up coding standards and plans INVEST backlogs and waves following `coding-standards-generator` and `backlog-generator` |
 
 ## Explicit-only usage
 
