@@ -14,22 +14,42 @@ Common Skills and Agents to build AI applications following SDLC 2.0
 Skills and agents are grouped by the lifecycle phase they serve. Each phase consumes the previous phase's artifacts and produces the inputs for the next, and stable IDs carry traceability across phases:
 
 ```
-00 Discovery ──Discovery Brief (GOAL/PER/WF/CAND IDs)──▶ 01 Requirements ──BRD (BR/FR/NFR/AC IDs)──▶ 02 Design
-                                                              ▲                                          │
-                                                              │                              SDD (COMP/ADR/API IDs)
-                                                              │                                          ▼
-06 Maintenance ◀──release notes, runbooks── 05 Deployment ◀──test results── 04 Testing ◀──── 03 Development
+00 Discovery ──DISC (GOAL/PER/WF/CAND)──▶ 01 Requirements ──BRD (BR/FR/NFR/AC/RULE/TR)──▶ 02 Design ──SDD (COMP/API/ADR)──┐
+                                                                                                │                         │
+                                                                                      EST (WI/INF, risk)◀─────────────────┘
+                                                                                                │
+         STD (coding standards) ──▶ 03 Development: BACKLOG (STORY/TASK/W) ──▶ SPEC ──▶ code ──▶ REVIEW ──▶ merge
+                                                                                                │
+06 Maintenance ◀── release notes, runbooks ── 05 Deployment ◀── test results ── 04 Testing ◀────┘
 ```
 
-| Phase | Purpose | Typical artifacts |
-|---|---|---|
-| 00 Discovery | Understand the problem, users and goals before defining requirements | Discovery brief, interview guide, assumptions log |
-| 01 Requirements | Understand and agree what to build | BRD, user stories, acceptance criteria |
-| 02 Design | Decide how to build it, and estimate it | HLD/LLD, ADRs, API specs, estimate (story points, infra cost, delivery risk) |
-| 03 Development | Plan and build it to standard | Coding standards, backlog and wave plan, specs, code, code reviews |
-| 04 Testing | Prove it meets the requirements | Test plan, test cases |
-| 05 Deployment | Ship it safely | Release notes, deploy checklist |
-| 06 Maintenance | Keep it healthy | Incident RCA, tech-debt review |
+| Phase | Purpose | Artifacts | Status |
+|---|---|---|---|
+| 00 Discovery | Understand the problem, users and goals before defining requirements | Discovery brief, interview guide, assumptions log | Available |
+| 01 Requirements | Understand and agree what to build | BRD, user stories, acceptance criteria | Available |
+| 02 Design | Decide how to build it, and estimate it | SDD (HLD/LLD, ADRs, interfaces), estimate (story points, infra cost, delivery risk) | Available |
+| 03 Development | Plan and build it to standard | Coding standards, backlog and wave plan, specs, code, code reviews | Available |
+| 04 Testing | Prove it meets the requirements | Test plan, test cases | Planned |
+| 05 Deployment | Ship it safely | Release notes, deploy checklist | Planned |
+| 06 Maintenance | Keep it healthy | Incident RCA, tech-debt review | Planned |
+
+## End-to-end workflow
+
+Run the commands in the target project, in this order. Each step reads the previous step's document, so the IDs stay traceable from a discovery goal down to a reviewed line of code. Steps are optional where noted. Each skill says when its input is missing and asks before continuing.
+
+| # | Step | Command | Writes (in the target project) |
+|---|---|---|---|
+| 1 | Discovery *(optional, for new initiatives)* | `/discovery-brief-generator <notes/emails/tickets>` | `docs/discovery/DISC-<slug>.md` |
+| 2 | Requirements | `/brd-generator <issue \| DISC candidate \| file>` | `docs/requirements/brd/BRD-<ref>-<slug>.md` |
+| 3 | Design | `/design-doc-generator BRD-<ref>` | `docs/design/SDD-<ref>-<slug>.md` |
+| 4 | Estimate | `/estimate-generator SDD-<ref>` | `docs/estimation/EST-<ref>-<slug>.md` |
+| 5 | Coding standards *(once per project)* | `/coding-standards-generator` | `docs/standards/CODING-STANDARDS.md` |
+| 6 | Backlog and waves | `/backlog-generator <ref> [github]` | `docs/backlog/BACKLOG-<ref>-<slug>.md` (+ GitHub Issues after your go-ahead) |
+| 7 | Spec, per issue, before coding | `/spec-generator TASK-NN.M` | `docs/specs/SPEC-<issue>-<slug>.md` (approve it before coding) |
+| 8 | Implement | Use the `software-engineer` agent, or code it yourself, following the spec and standards | Branch `feat/<issue>-<slug>`, tests per AC |
+| 9 | Review | `/code-review-checker <PR>`, plus the built-in `/code-review` for bug hunting | `docs/reviews/REVIEW-<issue>-<n>.md` |
+
+Every document has an Approvals table. Once approved, its IDs are permanent: later revisions append new IDs and mark dropped ones `Withdrawn`.
 
 ## Index
 
@@ -43,6 +63,8 @@ Skills and agents are grouped by the lifecycle phase they serve. Each phase cons
 | 02 Design | [estimate-generator](phases/02-design/skills/estimate-generator/SKILL.md) | `/estimate-generator <SDD path or ref \| design doc / diagram>` | Turns an SDD into a story-point work breakdown, a velocity-based delivery forecast, an infrastructure cost estimate (cloud or on-prem) and a delivery risk assessment, covering every design element | SDD (+ BRD) → `docs/estimation/EST-<ref>-<slug>.md` |
 | 03 Development | [coding-standards-generator](phases/03-development/skills/coding-standards-generator/SKILL.md) | `/coding-standards-generator [project path \| area \| update]` | Writes the project's coding standards from its real code and tool configs (naming, structure, errors, logging, security, testing, Git/PR, DoR/DoD, review checklist), each rule with an ID and origin | Codebase (+ SDD stack) → `docs/standards/CODING-STANDARDS.md` |
 | 03 Development | [backlog-generator](phases/03-development/skills/backlog-generator/SKILL.md) | `/backlog-generator <ref or BRD/SDD/EST paths> [github]` | Turns BRD + SDD + estimate into INVEST stories with typed half-day tasks (FE/BE/DB/E2E/INFRA/SPIKE), 2–4 ACs each, and a wave plan (dependencies, parallel lanes, critical path, exit criteria); optional GitHub Issues after preview + go-ahead | BRD + SDD + EST → `docs/backlog/BACKLOG-<ref>-<slug>.md` |
+| 03 Development | [spec-generator](phases/03-development/skills/spec-generator/SKILL.md) | `/spec-generator <issue ID \| GitHub #>` | Writes a short technical spec for one issue before coding — files to change, interfaces, edge cases, applicable STD- rules, a test per AC — checked against the real code and SDD; coding starts only once it's Approved | Issue + SDD + standards + code → `docs/specs/SPEC-<issue-id>-<slug>.md` |
+| 03 Development | [code-review-checker](phases/03-development/skills/code-review-checker/SKILL.md) | `/code-review-checker <PR # \| branch \| diff> [issue] [spec]` | Reviews a change against its issue ACs, approved spec, coding standards and scope; AC verification table, findings (Blocker/Major/Minor/Nit, citing STD- IDs), verdict; pairs with built-in `/code-review` for bug hunting | PR + issue + spec + standards → `docs/reviews/REVIEW-<issue-id>-<n>.md` |
 
 ### Agents
 
@@ -53,16 +75,19 @@ Skills and agents are grouped by the lifecycle phase they serve. Each phase cons
 | 02 Design | [solution-architect](phases/02-design/agents/solution-architect.md) | Ask for it by name, e.g. "use the solution-architect agent to design BRD-42" | Designs solutions from BRDs and produces SDDs following `design-doc-generator` |
 | 02 Design | [estimation-analyst](phases/02-design/agents/estimation-analyst.md) | Ask for it by name, e.g. "use the estimation-analyst agent to estimate SDD-42" | Estimates designs (effort in story points, infra cost, delivery risk) following `estimate-generator` |
 | 03 Development | [delivery-planner](phases/03-development/agents/delivery-planner.md) | Ask for it by name, e.g. "use the delivery-planner agent to plan the backlog for BRD-42" | Sets up coding standards and plans INVEST backlogs and waves following `coding-standards-generator` and `backlog-generator` |
+| 03 Development | [software-engineer](phases/03-development/agents/software-engineer.md) | Ask for it by name, e.g. "use the software-engineer agent to pick up TASK-07.1" | Spec first (waits for approval), then implements to the standards with a test per AC, and prepares the PR for review |
+| 03 Development | [code-reviewer](phases/03-development/agents/code-reviewer.md) | Ask for it by name, e.g. "use the code-reviewer agent to review PR #32" | Independent, read-only review following `code-review-checker` |
 
 ## Explicit-only usage
 
 These skills and agents are **opt-in**. They never run in the background of normal work:
 
 - **Skills are manual-only.** Each `SKILL.md` sets `disable-model-invocation: true`, so Claude cannot start a skill on its own. It runs only when you type its slash command, e.g. `/brd-generator #14`. A request like "write the requirements for issue 14" won't start it unless you use the command.
+- **Nothing goes outward without your go-ahead.** Creating GitHub Issues, posting review comments, pushing or committing all need your explicit confirmation, after a preview.
 - **Agents run only when asked for.** Their descriptions tell Claude to delegate only when you name the agent or explicitly ask for its output, never on its own initiative.
 - **Install them only in the projects that need them** (see below). A skill or agent that isn't installed in a project isn't available there at all.
 
-Examples, from inside the target project:
+For example, the requirements step accepts several kinds of input. Run these from inside the target project:
 
 ```
 /brd-generator #14                                  # GitHub issue (fetched with gh)

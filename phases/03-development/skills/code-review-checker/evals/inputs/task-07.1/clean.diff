@@ -1,0 +1,89 @@
+diff --git a/app/components/Contact.jsx b/app/components/Contact.jsx
+index 63379b3..26dfa4f 100644
+--- a/app/components/Contact.jsx
++++ b/app/components/Contact.jsx
+@@ -8,8 +8,11 @@ export const Contact = () => {
+   const [status, setStatus] = useState('idle') // idle | sending | success | error
+   const [submissionId, setSubmissionId] = useState(() => crypto.randomUUID())
+ 
++  const isSending = status === 'sending'
++
+   const onSubmit = async (event) => {
+     event.preventDefault()
++    if (isSending) return // AC-1: ignore repeat submits while a request is in flight
+     const form = event.target
+     const payload = {
+       submissionId,
+@@ -44,8 +47,13 @@ export const Contact = () => {
+         <input id='email' name='email' type='email' placeholder='Enter your email' required />
+         <label htmlFor='message' className='sr-only'>Message</label>
+         <textarea id='message' name='message' rows='6' placeholder='Enter your message' required />
+-        <button type='submit' className='py-3 px-8 rounded-full bg-black/80 text-white'>
+-          Submit now
++        <button
++          type='submit'
++          disabled={isSending}
++          aria-busy={isSending}
++          className='py-3 px-8 rounded-full bg-black/80 text-white disabled:opacity-50 disabled:cursor-not-allowed'
++        >
++          {isSending ? 'Sending…' : 'Submit now'}
+         </button>
+         <p role='status' className='mt-4'>
+           {status === 'success' && 'Thanks — your message has been sent.'}
+diff --git a/app/components/Contact.test.jsx b/app/components/Contact.test.jsx
+new file mode 100644
+index 0000000..ae97a32
+--- /dev/null
++++ b/app/components/Contact.test.jsx
+@@ -0,0 +1,51 @@
++import { render, screen, fireEvent, waitFor } from '@testing-library/react'
++import { vi, it, expect, beforeEach } from 'vitest'
++import { Contact } from './Contact'
++
++const fill = () => {
++  fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Ana' } })
++  fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'ana@example.com' } })
++  fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'Hello' } })
++}
++const sentIds = () => global.fetch.mock.calls.map(([, init]) => JSON.parse(init.body).submissionId)
++
++beforeEach(() => vi.restoreAllMocks())
++
++it('TASK-07.1 AC-1: a second click while sending sends no second request', async () => {
++  global.fetch = vi.fn(() => new Promise(() => {}))
++  render(<Contact />)
++  fill()
++  fireEvent.click(screen.getByRole('button', { name: 'Submit now' }))
++  fireEvent.click(await screen.findByRole('button', { name: 'Sending…' }))
++  fireEvent.submit(screen.getByRole('button', { name: 'Sending…' }).closest('form'))
++  expect(global.fetch).toHaveBeenCalledTimes(1)
++})
++
++it('TASK-07.1 AC-2: while sending the button is disabled, aria-busy and reads "Sending…"', async () => {
++  global.fetch = vi.fn(() => new Promise(() => {}))
++  render(<Contact />)
++  fill()
++  fireEvent.click(screen.getByRole('button', { name: 'Submit now' }))
++  const button = await screen.findByRole('button', { name: 'Sending…' })
++  expect(button).toBeDisabled()
++  expect(button).toHaveAttribute('aria-busy', 'true')
++})
++
++it('TASK-07.1 AC-3: a retry after an error reuses the submissionId; a success renews it', async () => {
++  global.fetch = vi.fn()
++    .mockResolvedValueOnce({ ok: false, status: 502 })
++    .mockResolvedValueOnce({ ok: true, status: 200 })
++    .mockResolvedValueOnce({ ok: true, status: 200 })
++  render(<Contact />)
++  fill()
++  fireEvent.click(screen.getByRole('button', { name: 'Submit now' }))
++  await screen.findByText(/something went wrong/i)
++  fireEvent.click(screen.getByRole('button', { name: 'Submit now' }))
++  await screen.findByText(/has been sent/i)
++  fill()
++  fireEvent.click(screen.getByRole('button', { name: 'Submit now' }))
++  await waitFor(() => expect(global.fetch).toHaveBeenCalledTimes(3))
++  const [first, retry, next] = sentIds()
++  expect(retry).toBe(first)
++  expect(next).not.toBe(first)
++})

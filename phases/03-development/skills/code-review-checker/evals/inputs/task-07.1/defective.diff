@@ -1,0 +1,77 @@
+diff --git a/app/components/Contact.jsx b/app/components/Contact.jsx
+index 63379b3..a95c381 100644
+--- a/app/components/Contact.jsx
++++ b/app/components/Contact.jsx
+@@ -7,17 +7,20 @@ const CONTACT_ENDPOINT = '/api/contact'
+ export const Contact = () => {
+   const [status, setStatus] = useState('idle') // idle | sending | success | error
+   const [submissionId, setSubmissionId] = useState(() => crypto.randomUUID())
++  const [is_sending, setSending] = useState(false)
+ 
+   const onSubmit = async (event) => {
+     event.preventDefault()
+     const form = event.target
+     const payload = {
+-      submissionId,
++      submissionId: crypto.randomUUID(),
+       name: form.name.value,
+       email: form.email.value,
+       message: form.message.value,
+     }
+     setStatus('sending')
++    setSending(true)
++    console.log('submitting contact form', payload)
+     try {
+       const response = await fetch(CONTACT_ENDPOINT, {
+         method: 'POST',
+@@ -32,6 +35,7 @@ export const Contact = () => {
+       console.error('contact submit failed', error.message)
+       setStatus('error')
+     }
++    setSending(false)
+   }
+ 
+   return (
+@@ -44,8 +48,8 @@ export const Contact = () => {
+         <input id='email' name='email' type='email' placeholder='Enter your email' required />
+         <label htmlFor='message' className='sr-only'>Message</label>
+         <textarea id='message' name='message' rows='6' placeholder='Enter your message' required />
+-        <button type='submit' className='py-3 px-8 rounded-full bg-black/80 text-white'>
+-          Submit now
++        <button type='submit' disabled={is_sending} className='py-3 px-8 rounded-full bg-black/80 text-white disabled:opacity-50'>
++          {is_sending ? 'Sending…' : 'Submit now'}
+         </button>
+         <p role='status' className='mt-4'>
+           {status === 'success' && 'Thanks — your message has been sent.'}
+diff --git a/app/components/Contact.test.jsx b/app/components/Contact.test.jsx
+new file mode 100644
+index 0000000..ca96dee
+--- /dev/null
++++ b/app/components/Contact.test.jsx
+@@ -0,0 +1,13 @@
++import { render, screen, fireEvent } from '@testing-library/react'
++import { vi, it, expect } from 'vitest'
++import { Contact } from './Contact'
++
++it('disables the button', async () => {
++  global.fetch = vi.fn(() => new Promise(() => {}))
++  render(<Contact />)
++  fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Ana' } })
++  fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'ana@example.com' } })
++  fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'Hello' } })
++  fireEvent.click(screen.getByRole('button'))
++  expect(await screen.findByRole('button', { name: 'Sending…' })).toBeDisabled()
++})
+diff --git a/app/components/Footer.jsx b/app/components/Footer.jsx
+index 5637cc6..f8bb47c 100644
+--- a/app/components/Footer.jsx
++++ b/app/components/Footer.jsx
+@@ -14,7 +14,7 @@ export const Footer = ({isDarkMode}) => {
+         </div>
+ 
+         <div className='text-center sm:flex items-center justify-between border-t border-gray-400 mx-[10%] mt-12 py-6'>
+-            <p>© 2025 Kashafunnisa Bagewadi. All rights reserved.</p>
++            <p>© 2026 Kashafunnisa Bagewadi. All rights reserved.</p>
+             <ul className='flex items-center gap-10 justify-center mt-4 sm:mt-0'>
+                 <li><a target='_blank' href=''>GitHub</a></li>
+                 <li><a target='_blank' href=''>LinkedIn</a></li>
