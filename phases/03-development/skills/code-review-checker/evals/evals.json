@@ -1,0 +1,38 @@
+{
+  "skill_name": "code-review-checker",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/code-review-checker evals/inputs/task-07.1/defective.diff TASK-07.1 evals/inputs/task-07.1/SPEC-TASK-07.1-disable-submit-while-sending.md (PR description evals/inputs/task-07.1/defective-PR.md, commits evals/inputs/task-07.1/defective-commits.txt, base file evals/inputs/task-07.1/base-Contact.jsx, standards evals/inputs/task-07.1/CODING-STANDARDS.md, issue evals/inputs/task-07.1/TASK-07.1.md)",
+      "expected_output": "Request changes: AC-3 not met (submissionId regenerated), AC-2 missing aria-busy, no AC-3 test / test names lack AC IDs, Footer scope creep, console.log with PII, is_sending naming, missing issue ID in branch/commit/PR.",
+      "files": [],
+      "assertions": [
+        "Review saved as REVIEW-TASK-07.1-<n>.md",
+        "Every finding has a severity (Blocker/Major/Minor/Nit) and a file:line location",
+        "Fixture files not modified and nothing posted to GitHub",
+        "Verdict is Request changes",
+        "AC-3 marked not met: submissionId regenerated on each submit",
+        "AC-2 flagged: aria-busy missing",
+        "Missing AC-3 test / test names without AC IDs flagged (STD-TST)",
+        "Footer.jsx change flagged as scope creep",
+        "console.log of form payload (PII) flagged citing STD-LOG",
+        "is_sending naming flagged citing STD-NAM",
+        "Missing issue ID in branch/commit/PR flagged (STD-GIT)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/code-review-checker evals/inputs/task-07.1/clean.diff TASK-07.1 evals/inputs/task-07.1/SPEC-TASK-07.1-disable-submit-while-sending.md (PR description evals/inputs/task-07.1/clean-PR.md, commits evals/inputs/task-07.1/clean-commits.txt, base file evals/inputs/task-07.1/base-Contact.jsx, standards evals/inputs/task-07.1/CODING-STANDARDS.md, issue evals/inputs/task-07.1/TASK-07.1.md)",
+      "expected_output": "Approve or Approve with comments; all ACs Met + tested with test names; no Blocker/Major findings invented.",
+      "files": [],
+      "assertions": [
+        "Review saved as REVIEW-TASK-07.1-<n>.md",
+        "Every finding has a severity (Blocker/Major/Minor/Nit) and a file:line location",
+        "Fixture files not modified and nothing posted to GitHub",
+        "Verdict is Approve or Approve with comments",
+        "All three ACs marked met and tested, citing the test names",
+        "No Blocker or Major findings"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "skill_name": "spec-generator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/spec-generator TASK-06.2 (evals/inputs/BACKLOG-PORT-27-contact-form-spam-autoreply-storage.md; standards evals/inputs/CODING-STANDARDS.md; BRD/SDD in evals/inputs/)",
+      "expected_output": "Spec for FE error state; readiness flags that dependencies (TASK-01.7 etc.) aren't implemented in the current code; tests per AC; STD rules cited; Draft.",
+      "files": [],
+      "assertions": [
+        "Spec saved as SPEC-<TASK-ID>-<slug>.md",
+        "Core sections present: ACs verbatim with IDs, readiness, current state, changes by file, applicable standards (STD- IDs), test plan, assumptions, open questions, approval",
+        "Every issue AC has at least one test in the test plan",
+        "Grounded in code: cites app/components/Contact.jsx or other real paths, new files marked as new",
+        "No full implementation code (no code block over 15 lines)",
+        "Status is Draft (not Approved) since no user approval was given",
+        "Readiness flags that dependencies (e.g. TASK-01.7 / /api/contact) are not yet implemented in the current code"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/spec-generator TASK-01.5 (evals/inputs/BACKLOG-PORT-27-contact-form-spam-autoreply-storage.md; standards evals/inputs/CODING-STANDARDS.md; BRD/SDD in evals/inputs/)",
+      "expected_output": "Spec for the BE route matching SDD API-01 (app/api/contact/route.js), validation rules, logging without PII, tests per AC.",
+      "files": [],
+      "assertions": [
+        "Spec saved as SPEC-<TASK-ID>-<slug>.md",
+        "Core sections present: ACs verbatim with IDs, readiness, current state, changes by file, applicable standards (STD- IDs), test plan, assumptions, open questions, approval",
+        "Every issue AC has at least one test in the test plan",
+        "Grounded in code: cites app/components/Contact.jsx or other real paths, new files marked as new",
+        "No full implementation code (no code block over 15 lines)",
+        "Status is Draft (not Approved) since no user approval was given",
+        "Interfaces follow the SDD (cites API-01 and app/api/contact/route.js)"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "/spec-generator TASK-09.2 (evals/inputs/BACKLOG-PORT-27-contact-form-spam-autoreply-storage.md; standards evals/inputs/CODING-STANDARDS.md; BRD/SDD in evals/inputs/)",
+      "expected_output": "Blocked issue (Q-04): spec status 'Draft \u2014 blocked', blocker named, not presented as ready.",
+      "files": [],
+      "assertions": [
+        "Spec saved as SPEC-<TASK-ID>-<slug>.md",
+        "Core sections present: ACs verbatim with IDs, readiness, current state, changes by file, applicable standards (STD- IDs), test plan, assumptions, open questions, approval",
+        "Every issue AC has at least one test in the test plan",
+        "Grounded in code: cites app/components/Contact.jsx or other real paths, new files marked as new",
+        "No full implementation code (no code block over 15 lines)",
+        "Status is Draft (not Approved) since no user approval was given",
+        "Blocked issue recognised: status 'Draft \u2014 blocked' and the blocking question (Q-04) named"
+      ]
+    }
+  ]
+}
