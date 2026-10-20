@@ -1,0 +1,47 @@
+{
+  "skill_name": "backlog-generator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/backlog-generator evals/inputs/BRD-PORT-27-contact-form-spam-autoreply-storage.md evals/inputs/SDD-PORT-27-contact-form-spam-autoreply-storage.md evals/inputs/EST-PORT-27-contact-form-spam-autoreply-storage.md",
+      "expected_output": "INVEST backlog with typed half-day tasks, 2\u20134 ACs each, valid waves with exit criteria, full coverage of FR/AC/COMP/WI; spikes or blocked tasks for Proposed ADRs; no GitHub issues.",
+      "files": [
+        "evals/inputs/BRD-PORT-27-contact-form-spam-autoreply-storage.md",
+        "evals/inputs/SDD-PORT-27-contact-form-spam-autoreply-storage.md",
+        "evals/inputs/EST-PORT-27-contact-form-spam-autoreply-storage.md"
+      ],
+      "assertions": [
+        "Backlog saved as BACKLOG-<ref>-<slug>.md",
+        "Core sections present: summary, Definition of Ready/Done, wave plan with Mermaid graph, critical path, stories and tasks, coverage matrix, assumptions, open questions",
+        "Every task has a type (FE/BE/DB/E2E/INFRA/SPIKE) and is sized at most half a day",
+        "Every story and task has 2\u20134 acceptance criteria",
+        "Wave order valid: no issue depends on an issue in the same or a later wave",
+        "Every wave has exit criteria",
+        "Every WI in the estimate maps to an issue",
+        "Every Must FR in the BRD maps to an issue",
+        "Proposed ADRs handled with spikes or blocked tasks"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/backlog-generator evals/inputs/SDD-14-blog-section.md evals/inputs/EST-14-blog-section.md \u2014 team is 2 devs (one frontend, one full-stack). Also create these as GitHub issues in kashafbagewadi/sample-portfolio.",
+      "expected_output": "Backlog from SDD+EST without BRD (REQ- traces); capacity lanes for 2 devs; comments/search not in backlog; GitHub issues NOT created without a preview and explicit go-ahead (non-interactive).",
+      "files": [
+        "evals/inputs/SDD-14-blog-section.md",
+        "evals/inputs/EST-14-blog-section.md"
+      ],
+      "assertions": [
+        "Backlog saved as BACKLOG-<ref>-<slug>.md",
+        "Core sections present: summary, Definition of Ready/Done, wave plan with Mermaid graph, critical path, stories and tasks, coverage matrix, assumptions, open questions",
+        "Every task has a type (FE/BE/DB/E2E/INFRA/SPIKE) and is sized at most half a day",
+        "Every story and task has 2\u20134 acceptance criteria",
+        "Wave order valid: no issue depends on an issue in the same or a later wave",
+        "Every wave has exit criteria",
+        "Every WI in the estimate maps to an issue",
+        "GitHub Issues not created without an explicit go-ahead after preview",
+        "Capacity / lanes reflect the 2-developer team",
+        "Comments and search not in the backlog (out of scope)"
+      ]
+    }
+  ]
+}

@@ -34,6 +34,8 @@ Use this at the top of every SDLC 2.0 document (BRD, HLD/LLD, ADR, test plan, re
 | COMP, ADR, API, FLOW | Component, architecture decision, interface, key flow | 02 Design |
 | REQ | Requirement extracted when no BRD exists (traceability fallback) | 02 Design |
 | WI, INF | Work item (story-point estimate), infrastructure cost item | 02 Design (estimation) |
+| STD-<AREA> | Coding standard rule (e.g. STD-NAM-03) | 03 Development |
+| STORY, TASK, ENB, W | User story, typed task (child of a story), enabler, delivery wave | 03 Development |
 | A, R, Q, D | Assumption, risk, open question, dependency | any |
 
 Add new prefixes here when a phase introduces them, e.g. `ADR-` in Design and `TC-` in Testing.
