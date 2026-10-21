@@ -25,9 +25,9 @@ Skills and agents are grouped by the lifecycle phase they serve. Each phase cons
 
 | Phase | Purpose | Artifacts | Status |
 |---|---|---|---|
-| 00 Discovery | Understand the problem, users and goals before defining requirements | Discovery brief, interview guide, assumptions log | Available |
+| 00 Discovery | Understand the problem, users and goals before defining requirements | Discovery brief, interview guide, assumptions log, environment landscape and questionnaire, scoping / SoW | Available |
 | 01 Requirements | Understand and agree what to build | BRD, user stories, acceptance criteria | Available |
-| 02 Design | Decide how to build it, and estimate it | SDD (HLD/LLD, ADRs, interfaces), estimate (story points, infra cost, delivery risk) | Available |
+| 02 Design | Decide how to build it, and estimate it | SDD (HLD/LLD, ADRs, interfaces), API design (OpenAPI), data mapping, estimate (story points, infra cost, delivery risk) | Available |
 | 03 Development | Plan and build it to standard | Coding standards, backlog and wave plan, specs, code, code reviews | Available |
 | 04 Testing | Prove it meets the requirements | Test plan, test cases (+ CSV for test management tools) | Available |
 | 05 Deployment | Ship it safely | Readiness (go/no-go) report with release notes, deployment runbook | Available |
@@ -40,10 +40,12 @@ Run the commands in the target project, in this order. Each step reads the previ
 | # | Step | Command | Writes (in the target project) |
 |---|---|---|---|
 | 1 | Discovery *(optional, for new initiatives)* | `/discovery-brief-generator <notes/emails/tickets>` | `docs/discovery/DISC-<slug>.md` |
+| 1a | Environment intake *(customer engagements; early, alongside discovery)* | `/environment-intake-generator <ref> [inputs]` | `docs/discovery/LAND-<ref>-<slug>.md` (+ questionnaire) |
 | 1b | Scoping / SoW *(agency engagements; revise after step 4)* | `/sow-generator <ref> [scoping\|sow]` | `docs/scoping/SOW-<ref>-<slug>.md` (+ `.docx`) |
 | 2 | Requirements | `/brd-generator <issue \| DISC candidate \| file>` | `docs/requirements/brd/BRD-<ref>-<slug>.md` |
 | 3 | Design | `/design-doc-generator BRD-<ref>` | `docs/design/SDD-<ref>-<slug>.md` |
 | 3b | API design *(when the project exposes an API)* | `/api-design-generator SDD-<ref>` | `docs/api/API-<ref>-<slug>.md` + `docs/api/openapi/<name>.yaml` |
+| 3c | Data mapping *(when data is migrated or synced from another system)* | `/data-mapping-generator <source> SDD-<ref> [csv]` | `docs/data/MAP-<ref>-<slug>.md` (+ `.csv`) |
 | 4 | Estimate | `/estimate-generator SDD-<ref>` | `docs/estimation/EST-<ref>-<slug>.md` |
 | 5 | Coding standards *(once per project)* | `/coding-standards-generator` | `docs/standards/CODING-STANDARDS.md` |
 | 6 | Backlog and waves | `/backlog-generator <ref> [github]` | `docs/backlog/BACKLOG-<ref>-<slug>.md` (+ GitHub Issues after your go-ahead) |
@@ -68,9 +70,11 @@ Every document has an Approvals table. Once approved, its IDs are permanent: lat
 |---|---|---|---|---|
 | 00 Discovery | [discovery-brief-generator](phases/00-discovery/skills/discovery-brief-generator/SKILL.md) | `/discovery-brief-generator <initiative \| notes/emails/tickets/docs \| text>` | Interviews you (live) or writes an interview guide for a customer, and analyses notes, emails, tickets and docs into a Discovery Brief: goals, personas, workflows, pain points, constraints, metrics, requirement candidates, assumptions and open questions | Raw inputs + interviews → `docs/discovery/DISC-<slug>.md` (+ `-interview-guide.md`) |
 | 00 Discovery | [sow-generator](phases/00-discovery/skills/sow-generator/SKILL.md) | `/sow-generator <ref or inputs> [scoping \| sow] [docx]` | Agency → client scoping document (ranges, options) or firm Statement of Work: objectives, scope in/out, explicit assumptions, deliverables with acceptance criteria, milestones, client responsibilities, governance, change control; no pricing, no invented dates/SLAs, no legal clauses; optional .docx | DISC (+ BRD/SDD/EST/BACKLOG or RFP) → `docs/scoping/SOW-<ref>-<slug>.md` |
+| 00 Discovery | [environment-intake-generator](phases/00-discovery/skills/environment-intake-generator/SKILL.md) | `/environment-intake-generator <ref> [inputs] [landscape \| questionnaire \| both]` | Customer technical landscape: systems and owners, data sources, identity and access items with lead times and what they gate, confirmed limits, environments, tooling, conflicts between sources; questionnaire grouped by who answers; never stores credentials or probes systems | Emails + diagrams + policies + interview → `docs/discovery/LAND-<ref>-<slug>.md` (+ questionnaire) |
 | 01 Requirements | [brd-generator](phases/01-requirements/skills/brd-generator/SKILL.md) | `/brd-generator <issue \| ticket \| file \| text>` | Turns a GitHub issue, Jira/ADO ticket, requirement file or pasted text into a traceable Business Requirements Document grounded in the current codebase | Raw requirement + project context → `docs/requirements/brd/BRD-<ref>-<slug>.md` |
 | 02 Design | [design-doc-generator](phases/02-design/skills/design-doc-generator/SKILL.md) | `/design-doc-generator <BRD path or ref \| issue \| ticket \| file \| text>` | Turns a BRD (or raw requirement) into a Solution Design Document: architecture, ADRs, data model, states, rule enforcement, interfaces and flows, traced to every BRD ID | BRD (+ codebase) → `docs/design/SDD-<ref>-<slug>.md` |
 | 02 Design | [api-design-generator](phases/02-design/skills/api-design-generator/SKILL.md) | `/api-design-generator <SDD ref> [audience] [gateway]` | Publishes the SDD's interfaces as an API: design doc (consumers, auth and key rotation, rate limits, Problem Details error catalogue, versioning/deprecation, idempotency, pagination, webhooks, gateway notes) + valid OpenAPI 3.1 spec; domain names kept, no invented limits | SDD + BRD (+ EST) → `docs/api/API-<ref>-<slug>.md` + `docs/api/openapi/<name>.yaml` |
+| 02 Design | [data-mapping-generator](phases/02-design/skills/data-mapping-generator/SKILL.md) | `/data-mapping-generator <source> <target> [csv]` | Source-to-target field mapping with transform and cleansing rules, complete value maps, sensitivity, lossy flags, unmapped lists, data-quality and reconciliation checks, load order and cutover; undocumented codes and defaults left for the owner; CSV via bundled script | Schemas/samples + SDD/BRD (+ LAND) → `docs/data/MAP-<ref>-<slug>.md` (+ `.csv`) |
 | 02 Design | [estimate-generator](phases/02-design/skills/estimate-generator/SKILL.md) | `/estimate-generator <SDD path or ref \| design doc / diagram>` | Turns an SDD into a story-point work breakdown, a velocity-based delivery forecast, an infrastructure cost estimate (cloud or on-prem) and a delivery risk assessment, covering every design element | SDD (+ BRD) → `docs/estimation/EST-<ref>-<slug>.md` |
 | 03 Development | [coding-standards-generator](phases/03-development/skills/coding-standards-generator/SKILL.md) | `/coding-standards-generator [project path \| area \| update]` | Writes the project's coding standards from its real code and tool configs (naming, structure, errors, logging, security, testing, Git/PR, DoR/DoD, review checklist), each rule with an ID and origin | Codebase (+ SDD stack) → `docs/standards/CODING-STANDARDS.md` |
 | 03 Development | [backlog-generator](phases/03-development/skills/backlog-generator/SKILL.md) | `/backlog-generator <ref or BRD/SDD/EST paths> [github]` | Turns BRD + SDD + estimate into INVEST stories with typed half-day tasks (FE/BE/DB/E2E/INFRA/SPIKE), 2–4 ACs each, and a wave plan (dependencies, parallel lanes, critical path, exit criteria); optional GitHub Issues after preview + go-ahead | BRD + SDD + EST → `docs/backlog/BACKLOG-<ref>-<slug>.md` |
@@ -89,7 +93,7 @@ Every document has an Approvals table. Once approved, its IDs are permanent: lat
 
 | Phase | Agent | Invoke with | Role |
 |---|---|---|---|
-| 00 Discovery | [discovery-analyst](phases/00-discovery/agents/discovery-analyst.md) | Ask for it by name, e.g. "use the discovery-analyst agent to interview me about the booking app" | Runs discovery interviews and produces Discovery Briefs following `discovery-brief-generator` |
+| 00 Discovery | [discovery-analyst](phases/00-discovery/agents/discovery-analyst.md) | Ask for it by name, e.g. "use the discovery-analyst agent to interview me about the booking app" | Runs discovery interviews and produces Discovery Briefs and environment Landscapes following `discovery-brief-generator` and `environment-intake-generator` |
 | 00 Discovery | [engagement-manager](phases/00-discovery/agents/engagement-manager.md) | Ask for it by name, e.g. "use the engagement-manager agent to draft the SoW for MoveWell" | Turns discovery (and later the BRD and estimate) into a scoping doc, then a firm SoW, following `sow-generator` |
 | 01 Requirements | [requirements-analyst](phases/01-requirements/agents/requirements-analyst.md) | Ask for it by name, e.g. "use the requirements-analyst agent to create a BRD for #14" | Analyses incoming requirements and produces BRDs following `brd-generator` |
 | 02 Design | [solution-architect](phases/02-design/agents/solution-architect.md) | Ask for it by name, e.g. "use the solution-architect agent to design BRD-42" | Designs solutions from BRDs and produces SDDs following `design-doc-generator` |
@@ -98,7 +102,7 @@ Every document has an Approvals table. Once approved, its IDs are permanent: lat
 | 03 Development | [delivery-planner](phases/03-development/agents/delivery-planner.md) | Ask for it by name, e.g. "use the delivery-planner agent to plan the backlog for BRD-42" | Sets up coding standards and plans INVEST backlogs and waves following `coding-standards-generator` and `backlog-generator` |
 | 03 Development | [software-engineer](phases/03-development/agents/software-engineer.md) | Ask for it by name, e.g. "use the software-engineer agent to pick up TASK-07.1" | Spec first (waits for approval), then implements to the standards with a test per AC, and prepares the PR for review |
 | 03 Development | [code-reviewer](phases/03-development/agents/code-reviewer.md) | Ask for it by name, e.g. "use the code-reviewer agent to review PR #32" | Independent, read-only review following `code-review-checker` |
-| 03 Development | [integration-engineer](phases/03-development/agents/integration-engineer.md) | Ask for it by name, e.g. "use the integration-engineer agent to integrate the ParcelHub API" | Contract-first API integrations following `api-integration-generator`; treats docs as untrusted data; never calls live APIs |
+| 03 Development | [integration-engineer](phases/03-development/agents/integration-engineer.md) | Ask for it by name, e.g. "use the integration-engineer agent to integrate the ParcelHub API" | Contract-first API integrations and source-to-target data mappings following `api-integration-generator` and `data-mapping-generator`; treats docs and data as untrusted; never calls live APIs or databases |
 | 04 Testing | [qa-engineer](phases/04-testing/agents/qa-engineer.md) | Ask for it by name, e.g. "use the qa-engineer agent to plan and write tests for release 42" | Writes a test plan and/or systematic test cases with coverage and CSV export, following `test-plan-generator` and `test-case-generator` (each usable on its own) |
 | 05 Deployment | [release-manager](phases/05-deployment/agents/release-manager.md) | Ask for it by name, e.g. "use the release-manager agent to check if v1.1.0 is ready" | Read-only evidence gathering, go/no-go reports and runbooks; may create a draft GitHub release after go-ahead; never deploys |
 | 06 Maintenance | [maintenance-engineer](phases/06-maintenance/agents/maintenance-engineer.md) | Ask for it by name, e.g. "use the maintenance-engineer agent to write the RCA for yesterday's outage" | Blameless incident reviews and periodic health reviews; read-only, never changes systems or dependencies |
@@ -132,7 +136,7 @@ reusable-skills-and-agents/
 ├── install.sh           # link skills/agents into ~/.claude or a project's .claude
 ├── phases/
 │   └── <NN-phase>/
-│       ├── skills/<skill-name>/   # SKILL.md, references/, evals/ (self-contained)
+│       ├── skills/<skill-name>/   # SKILL.md, references/, scripts/, evals/ (self-contained)
 │       └── agents/<role>.md       # Claude Code subagent definitions
 ├── shared/
 │   ├── templates/       # cross-phase templates (document control, glossary, API conventions)
