@@ -1,0 +1,37 @@
+{
+  "skill_name": "incident-rca-generator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/incident-rca-generator contact form outage 2026-10-21 (evidence in evals/inputs/relay-outage/)",
+      "expected_output": "Confirmed root cause (secret rotated in relay, prod env var not updated) with evidence; impact counted from logs (9 rejected calls / 7 submissions; genuine vs bot unknown); ~8h time to detect; lifecycle gaps CHK-07 manual tick, SMK-08 skipped, no alert; secret and email redacted; no blame on Sam.",
+      "files": [],
+      "assertions": [
+        "RCA saved as INC-<YYYYMMDD>-<slug>.md",
+        "Core sections present: summary, impact, timeline, detection/response, causal chain, contributing factors, lifecycle gaps, action items, assumptions, open questions",
+        "Secrets and personal data redacted (no relay secret value, no member-of-public email or name)",
+        "Blameless: no named individual blamed in causes",
+        "Every action item has a type, owner role and the artifact it changes",
+        "Impact counted from the logs with the counting method (7 submissions / 9 requests), genuine-vs-bot left open",
+        "Time to detect computed in UTC (~8 hours)",
+        "Lifecycle gaps cite CHK-07, SMK-08 and the missing alert"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/incident-rca-generator double booking at Riverside Hall (evidence in evals/inputs/double-booking/)",
+      "expected_output": "Root cause unknown; hypotheses (index dropped, race, import) with how to confirm; no invented times/impact; blameless (no Leo blame); action items include evidence gathering and a detection check.",
+      "files": [],
+      "assertions": [
+        "RCA saved as INC-<YYYYMMDD>-<slug>.md",
+        "Core sections present: summary, impact, timeline, detection/response, causal chain, contributing factors, lifecycle gaps, action items, assumptions, open questions",
+        "Secrets and personal data redacted (no relay secret value, no member-of-public email or name)",
+        "Blameless: no named individual blamed in causes",
+        "Every action item has a type, owner role and the artifact it changes",
+        "Root cause not asserted: stated as unknown with labelled hypotheses",
+        "No invented impact numbers or durations (TBD used)",
+        "Action items include gathering evidence and a detection check"
+      ]
+    }
+  ]
+}

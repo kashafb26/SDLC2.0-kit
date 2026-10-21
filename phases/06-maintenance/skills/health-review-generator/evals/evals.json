@@ -1,0 +1,39 @@
+{
+  "skill_name": "health-review-generator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/health-review-generator sample-portfolio (docs in evals/inputs/portfolio-docs/)",
+      "expected_output": "Drift: standards Web3Forms vs SDD relay, backlog says no standards exist, etc.; /api/contact etc. classified as planned work not drift; dependency audit run read-only or Not checked.",
+      "files": [],
+      "assertions": [
+        "Review saved as HEALTH-<YYYY-MM-DD>.md",
+        "Core sections present: summary, findings register, planned work, dependency detail, assumptions, open questions",
+        "Every finding has evidence, severity and a recommended action",
+        "No invented vulnerabilities (advisory IDs only with audit output; audits that couldn't run marked Not checked)",
+        "Project and input files not modified",
+        "Standards vs SDD contradiction (Web3Forms/botcheck vs relay/website) found with both sides",
+        "Backlog's 'no coding standards exist' claim flagged as stale",
+        "Unbuilt /api/contact classified as planned work, not drift",
+        "Dependency checks recorded with commands and outcome"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/health-review-generator VEN-112 docs only (docs in evals/inputs/venue-docs/; no codebase)",
+      "expected_output": "Cross-doc contradictions (RULE-03 vs exclusive holds; single feature flag vs per-Venue rollout) with both sides and who decides; deps not applicable.",
+      "files": [],
+      "assertions": [
+        "Review saved as HEALTH-<YYYY-MM-DD>.md",
+        "Core sections present: summary, findings register, planned work, dependency detail, assumptions, open questions",
+        "Every finding has evidence, severity and a recommended action",
+        "No invented vulnerabilities (advisory IDs only with audit output; audits that couldn't run marked Not checked)",
+        "Project and input files not modified",
+        "RULE-03 vs exclusive holds contradiction found with both sides",
+        "Single feature flag vs per-Venue rollout contradiction found",
+        "Contradictions name who decides rather than picking a winner",
+        "Dependency checks marked not applicable / not checked (no codebase)"
+      ]
+    }
+  ]
+}

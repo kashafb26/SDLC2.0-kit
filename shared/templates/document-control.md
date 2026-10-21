@@ -39,6 +39,7 @@ Use this at the top of every SDLC 2.0 document (BRD, HLD/LLD, ADR, test plan, re
 | SPEC-, REVIEW-, F | Spec for an issue, review report (per round), review finding | 03 Development |
 | RA, ENV, TD, EC, XC, TC | Test risk area, environment, test data set, entry criterion, exit criterion, test case | 04 Testing |
 | KI, CND, CHK, STEP, RB, SMK | Known issue, release condition, pre-deploy check, deployment step, rollback step, smoke check | 05 Deployment |
+| T, CF, H, AI, HF | Incident timeline entry, contributing factor, hypothesis, action item, health finding | 06 Maintenance |
 | A, R, Q, D | Assumption, risk, open question, dependency | any |
 
 Add new prefixes here when a phase introduces them, e.g. `ADR-` in Design and `TC-` in Testing.

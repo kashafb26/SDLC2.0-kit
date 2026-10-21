@@ -1,0 +1,12 @@
+# Apps Script relay — executions (Google, UTC)
+08:20:11Z deployment v14 (new Script Properties: RELAY_SECRET rotated)
+08:31:02Z doPost rejected: bad secret
+10:12:40Z doPost rejected: bad secret
+10:13:05Z doPost rejected: bad secret
+11:58:31Z doPost rejected: bad secret
+12:40:09Z doPost rejected: bad secret
+13:22:51Z doPost rejected: bad secret
+15:16:12Z doPost rejected: bad secret
+15:16:40Z doPost rejected: bad secret
+16:44:27Z doPost rejected: bad secret
+17:38:20Z doPost ok: stored row 212, owner email sent, auto-reply sent
