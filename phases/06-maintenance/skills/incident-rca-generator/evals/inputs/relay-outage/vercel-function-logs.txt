@@ -1,0 +1,16 @@
+# Vercel runtime logs — POST /api/contact (production), 2026-10-21, timestamps UTC
+08:05:44Z deploy dpl_9d41b07 ready (production)
+08:31:02Z {"route":"contact","outcome":"relay_failed","status":502,"submissionId":"5b1e…a1","relayStatus":401}
+09:47:15Z {"route":"contact","outcome":"rejected:honeypot","status":200,"submissionId":"c77d…02"}
+10:12:40Z {"route":"contact","outcome":"relay_failed","status":502,"submissionId":"e0a4…9f","relayStatus":401}
+10:13:05Z {"route":"contact","outcome":"relay_failed","status":502,"submissionId":"e0a4…9f","relayStatus":401}
+11:58:31Z {"route":"contact","outcome":"relay_failed","status":502,"submissionId":"77c2…10","relayStatus":401}
+12:40:09Z DEBUG relay call failed for jane.doe@gmail.com body={"secret":"rk_live_7f3a9c2e81d44b6aa0c1","name":"Jane Doe"} → 401
+12:40:09Z {"route":"contact","outcome":"relay_failed","status":502,"submissionId":"9f13…c4","relayStatus":401}
+13:22:51Z {"route":"contact","outcome":"relay_failed","status":502,"submissionId":"2d8b…7e","relayStatus":401}
+14:05:30Z {"route":"contact","outcome":"rejected:turnstile","status":403,"submissionId":"aa01…5d"}
+15:16:12Z {"route":"contact","outcome":"relay_failed","status":502,"submissionId":"41c0…b8","relayStatus":401}
+15:16:40Z {"route":"contact","outcome":"relay_failed","status":502,"submissionId":"41c0…b8","relayStatus":401}
+16:44:27Z {"route":"contact","outcome":"relay_failed","status":502,"submissionId":"d3e9…66","relayStatus":401}
+17:35:02Z deploy dpl_9d41b07-redeploy ready (production) — env CONTACT_RELAY_SECRET updated
+17:38:20Z {"route":"contact","outcome":"accepted","status":200,"submissionId":"f1aa…03"}
