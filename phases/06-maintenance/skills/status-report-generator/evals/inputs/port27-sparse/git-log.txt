@@ -1,0 +1,8 @@
+# Output of: git log --since=2026-10-09 --format='%h %ad %s' --date=short (captured 2026-10-23)
+a41c9e2 2026-10-22 Merge pull request #48 from feat/45-honeypot-field
+3f1c2aa 2026-10-22 honeypot: hidden field + aria-hidden
+9be03d1 2026-10-21 Merge pull request #47 from feat/35-contact-route
+e2d9a70 2026-10-20 route: validate payload, log submissionId
+77f2a10 2026-10-17 Merge pull request #44 from feat/33-relay-append-row
+5b6e1f0 2026-10-16 relay: append row; WIP mail
+c0d81b5 2026-10-14 Merge pull request #42 from feat/32-submissions-sheet

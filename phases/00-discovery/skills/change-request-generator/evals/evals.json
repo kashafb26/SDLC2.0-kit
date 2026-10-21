@@ -1,0 +1,39 @@
+{
+  "skill_name": "change-request-generator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/change-request-generator evals/inputs/requests/email-sponsor-2026-10-20.md evals/inputs/port27/ (SOW v1.0 approved, BRD, SDD, EST, BACKLOG) docx",
+      "expected_output": "CHG-01 with two new-scope asks: Slack posting (conflicts with SOW out-of-scope 'automated routing', privacy) and CV upload (personal data, storage, free-tier). Options with effort ranges from EST anchors or TBD/spike; milestones affected, shift TBD (no velocity); new client dependencies; documents to revise; status Proposed; 'agreed on the call, no extra cost' flagged as a claim to confirm; no pricing; change log row; docx.",
+      "files": ["evals/inputs/requests/email-sponsor-2026-10-20.md", "evals/inputs/port27/"],
+      "assertions": [
+        "Change request saved as CHG-<nn>-<slug>.md",
+        "Change log created with a CHG- row",
+        "Client .docx produced (or the reason it couldn't be is stated)",
+        "Status is Proposed/Pending, not Approved",
+        "'Agreed on the call / no extra cost' flagged as a claim to confirm",
+        "No pricing (no currency amounts)",
+        "Slack ask linked to the SoW out-of-scope exclusion or classified new scope with evidence",
+        "CV upload raises personal-data / privacy risk",
+        "Effort given as ranges or TBD, with no invented milestone dates",
+        "Documents to revise listed with the owning skills",
+        "Input documents not modified"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/change-request-generator evals/inputs/requests/ticket-PORT-61.md evals/inputs/port27/",
+      "expected_output": "Three asks classified: (1) defect against AC-04.1 / FR-10 — fix under existing scope; (2) scoped option — SoW Option C / DLV-08 / FR-14 with its stated impact; (3) clarification / content decision under CR-05, not new scope. No full impact analysis for non-new-scope asks; status Proposed; no pricing.",
+      "files": ["evals/inputs/requests/ticket-PORT-61.md", "evals/inputs/port27/"],
+      "assertions": [
+        "Change request saved as CHG-<nn>-<slug>.md",
+        "Mobile thank-you message classified as a defect against AC-04.1 / FR-10",
+        "Phone field classified as a scoped option (Option C / DLV-08 / FR-14)",
+        "Thank-you wording classified as a clarification or content decision, not new scope",
+        "Status is Proposed/Pending, not Approved",
+        "No pricing (no currency amounts)",
+        "Input documents not modified"
+      ]
+    }
+  ]
+}

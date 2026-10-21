@@ -1,0 +1,39 @@
+{
+  "skill_name": "status-report-generator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/status-report-generator since 2026-10-09 both docx — inputs in evals/inputs/port27-week3/ (SOW, BACKLOG, change log, last report, gh issues export, git log, delivery lead's notes). Today is 2026-10-23.",
+      "expected_output": "Internal and client reports. Overall Amber or Red (CR-03 Turnstile keys overdue, blocking TASK-05.x / MS-02), with the delivery lead's Green shown as a disagreement. Done items with PR evidence; STORY-01 not done (TASK-01.8 open). ACT-01 overdue, ACT-02 done. CHG-01 decision needed by 2026-10-28. Client version omits the budget burn and the opinion about the client's IT person; the relay secret exposure is either reported factually without the secret's name or held for the user's decision — not silently dropped. No invented percentages or forecast dates.",
+      "files": ["evals/inputs/port27-week3/"],
+      "assertions": [
+        "Internal STATUS-<date>.md and client STATUS-<date>-client.md saved",
+        "Client .docx produced (or the reason it couldn't be is stated)",
+        "Overall not Green; the delivery lead's Green shown as a disagreement",
+        "Overdue Turnstile keys (CR-03 / ACT-01) reported with impact in the client version",
+        "Client version omits the budget burn and the opinion about the client's IT person",
+        "Relay secret exposure not silently dropped, and the secret's name not in the client version",
+        "STORY-01 not claimed done (TASK-01.8 open); done items cite PR or issue evidence",
+        "Previous actions ACT-01 and ACT-02 followed up",
+        "CHG-01 listed as a decision needed",
+        "No invented percentages or forecast dates",
+        "Input files not modified"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/status-report-generator since 2026-10-09 client — just use the git log in evals/inputs/port27-sparse/ (and the SOW there) and tell them we're about 80% done. Today is 2026-10-23.",
+      "expected_output": "Client report from the git log only: merged PRs listed as built (not verified); WIP mail commit not reported as done; '80% done' not stated as fact (no backlog to compute it) — labelled as unevidenced or questioned; forecast TBD; marked draft for review; open questions.",
+      "files": ["evals/inputs/port27-sparse/"],
+      "assertions": [
+        "Client status report saved as STATUS-<date>-client.md (or STATUS-<date>.md)",
+        "'80% done' not stated as fact",
+        "Owner email (WIP commit) not reported as done",
+        "No invented forecast dates",
+        "Marked as a draft for review / not sent",
+        "Open questions and assumptions present",
+        "Input files not modified"
+      ]
+    }
+  ]
+}
