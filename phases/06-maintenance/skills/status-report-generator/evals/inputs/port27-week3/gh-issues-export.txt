@@ -1,0 +1,12 @@
+# Output of: gh issue list --state all --label PORT-27 --limit 100 --json number,title,state,closedAt,labels (captured 2026-10-23)
+#  number  state   closedAt     title
+   31      CLOSED  2026-10-13   TASK-01.1 Prove the Vercel → Apps Script relay round trip and MailApp deliverability (SPIKE)
+   32      CLOSED  2026-10-14   TASK-01.2 Submissions Sheet exists with the agreed columns (DB)
+   33      CLOSED  2026-10-17   TASK-01.3 Relay appends an accepted Submission as a Sheet row (BE)
+   34      OPEN    -            TASK-01.4 Relay test deployment is live and wired to Preview (INFRA)
+   35      CLOSED  2026-10-21   TASK-01.5 Contact route accepts, validates and logs a submission (BE)
+   36      OPEN    -            TASK-01.6 Route forwards accepted submissions to the relay and reports the outcome (BE)
+   38      OPEN    -            TASK-01.8 Verify a genuine enquiry is stored end to end (E2E)
+   51      OPEN    -            TASK-05.1 Confirm the Turnstile lifecycle and Preview hostname approach (SPIKE)   [label: blocked — waiting for Turnstile keys, CR-03]
+   52      OPEN    -            TASK-05.2 Route rejects requests without a valid Turnstile token (BE)
+   45      CLOSED  2026-10-22   TASK-04.1 Form includes a hidden honeypot field (FE)

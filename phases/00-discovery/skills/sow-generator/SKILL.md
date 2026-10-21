@@ -28,7 +28,7 @@ This skill makes those explicit, and refuses to fill gaps with plausible-soundin
   - `DLV-` deliverables
   - `MS-` milestones
   - `CR-` client responsibilities
-  - `CHG-` approved scope changes
+  - `CHG-` approved scope changes (assessed with `/change-request-generator`, which keeps the change log)
   - `A-`, `R-`, `Q-` for assumptions, risks and open questions
 - **Modes:**
   - **Scoping**: early. Effort and timeline are ranges (or TBD), there may be scope options (e.g. MVP / Full), and there are many open questions.

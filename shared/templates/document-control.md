@@ -29,7 +29,8 @@ Use this at the top of every SDLC 2.0 document (BRD, HLD/LLD, ADR, test plan, re
 | Prefix | Meaning | Defined in phase |
 |---|---|---|
 | SRC, GOAL, MET, PER, WF, PAIN, CON, CAND, DEC | Source, goal, success metric, persona, workflow, pain point, constraint, requirement candidate, decision | 00 Discovery |
-| DLV, MS, CR, CHG | Deliverable, milestone, client responsibility, approved scope change (scoping / SoW) | 00 Discovery |
+| DLV, MS, CR, CHG | Deliverable, milestone, client responsibility, scope change (change request; approved changes are recorded in the SoW) | 00 Discovery |
+| ASK | One ask within a change request (CHG-nn ASK-1) | 00 Discovery (change requests) |
 | LAND- (doc), SYS, ACS, LIM | Landscape document, customer system, access item, confirmed environment limit or rule | 00 Discovery (environment intake) |
 | BR, FR, NFR, US, AC | Business / functional / non-functional requirement, user story, acceptance criterion | 01 Requirements |
 | TR, RULE | Lifecycle transition, business rule (from the BRD's Domain Model) | 01 Requirements |
@@ -45,6 +46,7 @@ Use this at the top of every SDLC 2.0 document (BRD, HLD/LLD, ADR, test plan, re
 | RA, ENV, TD, EC, XC, TC | Test risk area, environment, test data set, entry criterion, exit criterion, test case | 04 Testing |
 | KI, CND, CHK, STEP, RB, SMK | Known issue, release condition, pre-deploy check, deployment step, rollback step, smoke check | 05 Deployment |
 | T, CF, H, AI, HF, COST | Incident timeline entry, contributing factor, hypothesis, action item, health finding, cost finding | 06 Maintenance |
+| STATUS- (doc), ISS, ACT, DN | Status report, current issue, action, decision needed | 06 Maintenance (status reports) |
 | A, R, Q, D | Assumption, risk, open question, dependency | any |
 
 Add new prefixes here when a phase introduces them, e.g. `ADR-` in Design and `TC-` in Testing.
