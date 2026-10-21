@@ -1,0 +1,106 @@
+openapi: 3.1.0
+info: { title: ParcelHub API, version: "1.4.0" }
+servers:
+  - url: https://sandbox.api.parcelhub.example/v1
+    description: Sandbox
+  - url: https://api.parcelhub.example/v1
+    description: Production
+security: [ { oauth2: [shipments:write, shipments:read] } ]
+paths:
+  /shipments:
+    post:
+      operationId: createShipment
+      summary: Create a shipment
+      parameters:
+        - { name: Idempotency-Key, in: header, required: false, schema: { type: string, maxLength: 64 }, description: "Retries with the same key within 24h return the original response." }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/ShipmentCreate' } } }
+      responses:
+        "201": { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/Shipment' } } } }
+        "400": { $ref: '#/components/responses/Error' }
+        "401": { $ref: '#/components/responses/Error' }
+        "409": { $ref: '#/components/responses/Error' }
+        "429": { $ref: '#/components/responses/RateLimited' }
+    get:
+      operationId: listShipments
+      summary: List shipments
+      parameters:
+        - { name: cursor, in: query, schema: { type: string } }
+        - { name: limit, in: query, schema: { type: integer, maximum: 100, default: 20 } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object, properties: { data: { type: array, items: { $ref: '#/components/schemas/Shipment' } }, next_cursor: { type: [string, "null"] } } } } } }
+  /shipments/{shipment_id}:
+    get:
+      operationId: getShipment
+      parameters: [ { name: shipment_id, in: path, required: true, schema: { type: string } } ]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Shipment' } } } }
+        "404": { $ref: '#/components/responses/Error' }
+        "429": { $ref: '#/components/responses/RateLimited' }
+  /shipments/{shipment_id}/cancel:
+    post:
+      operationId: cancelShipment
+      parameters: [ { name: shipment_id, in: path, required: true, schema: { type: string } } ]
+      responses:
+        "200": { description: Cancelled, content: { application/json: { schema: { $ref: '#/components/schemas/Shipment' } } } }
+        "409": { $ref: '#/components/responses/Error' }
+webhooks:
+  shipment.status_changed:
+    post:
+      summary: Sent when a shipment's status changes.
+      description: >
+        Each delivery includes the header `ParcelHub-Signature: t=<unix seconds>,v1=<hex>` where v1 is
+        HMAC-SHA256 of `<t>.<raw request body>` using your webhook signing secret. Reject events older
+        than 5 minutes. Deliveries are at-least-once; use `id` to de-duplicate. Respond 2xx within 10 seconds.
+      requestBody:
+        content: { application/json: { schema: { $ref: '#/components/schemas/WebhookEvent' } } }
+      responses: { "200": { description: Acknowledged } }
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://auth.parcelhub.example/oauth/token
+          scopes: { "shipments:write": Create and cancel shipments, "shipments:read": Read shipments }
+  responses:
+    Error:
+      description: Error
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    RateLimited:
+      description: Too many requests
+      headers: { Retry-After: { schema: { type: integer }, description: Seconds to wait } }
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+  schemas:
+    Address:
+      type: object
+      required: [name, line1, city, postal_code, country]
+      properties: { name: { type: string }, line1: { type: string }, line2: { type: string }, city: { type: string }, postal_code: { type: string }, country: { type: string, description: ISO 3166-1 alpha-2 } }
+    ShipmentCreate:
+      type: object
+      required: [reference, to, parcels]
+      properties:
+        reference: { type: string, description: Your order reference }
+        to: { $ref: '#/components/schemas/Address' }
+        parcels: { type: array, minItems: 1, items: { type: object, required: [weight_grams], properties: { weight_grams: { type: integer, minimum: 1 } } } }
+        service: { type: string, enum: [standard, express], default: standard }
+    Shipment:
+      type: object
+      properties:
+        id: { type: string }
+        reference: { type: string }
+        status: { type: string, enum: [created, label_printed, in_transit, delivered, exception, cancelled] }
+        tracking_number: { type: [string, "null"] }
+        label_url: { type: [string, "null"] }
+        created_at: { type: string, format: date-time }
+    WebhookEvent:
+      type: object
+      properties:
+        id: { type: string }
+        type: { type: string, enum: [shipment.status_changed] }
+        created: { type: integer }
+        data: { type: object, properties: { shipment_id: { type: string }, reference: { type: string }, status: { type: string } } }
+    Error:
+      type: object
+      properties: { error: { type: object, properties: { code: { type: string }, message: { type: string } } } }
