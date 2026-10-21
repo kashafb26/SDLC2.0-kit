@@ -31,7 +31,7 @@ Skills and agents are grouped by the lifecycle phase they serve. Each phase cons
 | 03 Development | Plan and build it to standard | Coding standards, backlog and wave plan, specs, code, code reviews | Available |
 | 04 Testing | Prove it meets the requirements | Test plan, test cases (+ CSV for test management tools) | Available |
 | 05 Deployment | Ship it safely | Readiness (go/no-go) report with release notes, deployment runbook | Available |
-| 06 Maintenance | Keep it healthy | Incident RCA (post-mortem), health review (documentation drift, dependency/security) | Available |
+| 06 Maintenance | Keep it healthy and affordable | Incident RCA (post-mortem), health review (documentation drift, dependency/security), cost review (AWS/Azure/GCP) | Available |
 
 ## End-to-end workflow
 
@@ -56,6 +56,7 @@ Run the commands in the target project, in this order. Each step reads the previ
 | 13 | Release readiness (go/no-go) | `/release-readiness-checker <version>` | `docs/release/RELEASE-READINESS-<version>.md` (+ draft GitHub release after your go-ahead) |
 | 14 | Incident review *(when incidents happen)* | `/incident-rca-generator <incident>` | `docs/incidents/INC-<YYYYMMDD>-<slug>.md` → action items back into steps 2–12 |
 | 15 | Health review *(periodic, e.g. per release or monthly)* | `/health-review-generator` | `docs/health/HEALTH-<YYYY-MM-DD>.md` → findings back into the owning step |
+| 16 | Cost review *(periodic, or before go-live)* | `/cost-review-generator [cloud]` | `docs/cost/COST-<YYYY-MM-DD>.md` → backlog items; NFR/ADR trade-offs back to the owner |
 
 Every document has an Approvals table. Once approved, its IDs are permanent: later revisions append new IDs and mark dropped ones `Withdrawn`.
 
@@ -82,6 +83,7 @@ Every document has an Approvals table. Once approved, its IDs are permanent: lat
 | 05 Deployment | [deployment-runbook-generator](phases/05-deployment/skills/deployment-runbook-generator/SKILL.md) | `/deployment-runbook-generator <version> [env] ['change request']` | Runbook sized Lite (auto-deploy) or Full (migrations, infra, on-prem): pre-checks, ordered steps each with verify + rollback, irreversible steps guarded, env vars by name, smoke checks traced to TCs, rollback triggers, hypercare, comms, optional change request; never executes | SDD + EST + BACKLOG (+ tests) → `docs/release/RUNBOOK-<version>-<slug>.md` |
 | 06 Maintenance | [incident-rca-generator](phases/06-maintenance/skills/incident-rca-generator/SKILL.md) | `/incident-rca-generator <incident> [evidence paths]` | Blameless post-mortem: evidence-cited timeline, impact counted (or TBD), causal chain with each link confirmed or a labelled hypothesis, contributing factors, lifecycle gaps, typed and owned action items traced back to TCs/ADRs/runbook/alerts; secrets and PII redacted | Notes + logs + chat + deploy history → `docs/incidents/INC-<YYYYMMDD>-<slug>.md` |
 | 06 Maintenance | [health-review-generator](phases/06-maintenance/skills/health-review-generator/SKILL.md) | `/health-review-generator [project] [drift \| deps]` | Periodic health review: documentation drift (docs vs code and vs each other, stale statuses, broken traces; planned work kept separate) and read-only dependency/security audits, as a prioritised, evidence-cited findings register with backlog items | Codebase + lockfiles + docs/ → `docs/health/HEALTH-<YYYY-MM-DD>.md` |
+| 06 Maintenance | [cost-review-generator](phases/06-maintenance/skills/cost-review-generator/SKILL.md) | `/cost-review-generator [project] [aws \| azure \| gcp] [scope] [account data]` | Cloud cost review from code, IaC and docs: compute, storage, data transfer, query patterns, logging/telemetry; every saving checked against NFRs/ADRs (conflicts become trade-offs), amounts only from dated sources (else TBD); provider MCP/CLI data read-only and only after go-ahead; never changes resources | Code + IaC + BRD NFRs + SDD + EST → `docs/cost/COST-<YYYY-MM-DD>.md` |
 
 ### Agents
 
@@ -100,6 +102,7 @@ Every document has an Approvals table. Once approved, its IDs are permanent: lat
 | 04 Testing | [qa-engineer](phases/04-testing/agents/qa-engineer.md) | Ask for it by name, e.g. "use the qa-engineer agent to plan and write tests for release 42" | Writes a test plan and/or systematic test cases with coverage and CSV export, following `test-plan-generator` and `test-case-generator` (each usable on its own) |
 | 05 Deployment | [release-manager](phases/05-deployment/agents/release-manager.md) | Ask for it by name, e.g. "use the release-manager agent to check if v1.1.0 is ready" | Read-only evidence gathering, go/no-go reports and runbooks; may create a draft GitHub release after go-ahead; never deploys |
 | 06 Maintenance | [maintenance-engineer](phases/06-maintenance/agents/maintenance-engineer.md) | Ask for it by name, e.g. "use the maintenance-engineer agent to write the RCA for yesterday's outage" | Blameless incident reviews and periodic health reviews; read-only, never changes systems or dependencies |
+| 06 Maintenance | [finops-analyst](phases/06-maintenance/agents/finops-analyst.md) | Ask for it by name, e.g. "use the finops-analyst agent to review our AWS costs" | Cloud cost reviews following `cost-review-generator`; read-only, account data only after go-ahead, never changes resources |
 
 ## Explicit-only usage
 
