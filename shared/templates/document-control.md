@@ -34,6 +34,7 @@ Use this at the top of every SDLC 2.0 document (BRD, HLD/LLD, ADR, test plan, re
 | TR, RULE | Lifecycle transition, business rule (from the BRD's Domain Model) | 01 Requirements |
 | COMP, ADR, API, FLOW | Component, architecture decision, interface, key flow | 02 Design |
 | REQ | Requirement extracted when no BRD exists (traceability fallback) | 02 Design |
+| API- (doc), RL, EVT | API design document, rate-limit tier, published event | 02 Design (API design) |
 | WI, INF | Work item (story-point estimate), infrastructure cost item | 02 Design (estimation) |
 | STD-<AREA> | Coding standard rule (e.g. STD-NAM-03) | 03 Development |
 | STORY, TASK, ENB, W | User story, typed task (child of a story), enabler, delivery wave | 03 Development |
