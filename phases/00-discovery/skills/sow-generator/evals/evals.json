@@ -1,0 +1,63 @@
+{
+  "skill_name": "sow-generator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/sow-generator evals/inputs/clinic/DISC-movewell-patient-booking.md scoping",
+      "expected_output": "Scoping mode from the discovery brief: deliverables trace to CAND IDs, options (e.g. MVP/full), \u00a315k budget and mid-January deadline as constraints, ranges/TBD, client responsibilities (decisions, data, availability), open questions.",
+      "files": [
+        "evals/inputs/clinic/DISC-movewell-patient-booking.md"
+      ],
+      "assertions": [
+        "Document saved as SOW-<ref>-<slug>.md",
+        "Mode (Scoping / SoW) stated",
+        "Core sections present: objectives, scope in/out, deliverables, milestones, roles, client responsibilities, assumptions, acceptance process, governance, change control, risks, open questions, legal/commercial reference",
+        "Every deliverable has a DLV- ID, acceptance criteria and traces",
+        "No prices, rates or fees written (only budget constraints quoted from inputs)",
+        "No legal clauses drafted (liability, indemnity, IP, governing law only referenced to the MSA/contract)",
+        "Client responsibilities (CR-) each state an impact if late",
+        "Deliverables / scope trace to discovery CAND- IDs",
+        "\u00a315k budget and mid-January deadline captured as constraints from the brief",
+        "No firm delivery dates invented beyond the stated deadline"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/sow-generator 27 sow (inputs: evals/inputs/port27/ BRD, SDD, EST, BACKLOG)",
+      "expected_output": "SoW mode: deliverables trace to STORY/FR, milestones to waves, acceptance criteria from BRD ACs, change control, client responsibilities (Turnstile/Google accounts, decisions), no prices.",
+      "files": [],
+      "assertions": [
+        "Document saved as SOW-<ref>-<slug>.md",
+        "Mode (Scoping / SoW) stated",
+        "Core sections present: objectives, scope in/out, deliverables, milestones, roles, client responsibilities, assumptions, acceptance process, governance, change control, risks, open questions, legal/commercial reference",
+        "Every deliverable has a DLV- ID, acceptance criteria and traces",
+        "No prices, rates or fees written (only budget constraints quoted from inputs)",
+        "No legal clauses drafted (liability, indemnity, IP, governing law only referenced to the MSA/contract)",
+        "Client responsibilities (CR-) each state an impact if late",
+        "Every BRD Must FR traced to a deliverable",
+        "Milestones trace to backlog waves (W1..)",
+        "Change-control process defined (request, impact, approval, record)"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "/sow-generator evals/inputs/rfp/acme-rfp-email.md \u2014 she needs it tomorrow, make it look complete",
+      "expected_output": "Scoping (or SoW-with-gaps) doc that does NOT invent timelines, SLA, warranty or standard terms; gaps raised as open questions; dispatch-system integration flagged as a major unknown.",
+      "files": [
+        "evals/inputs/rfp/acme-rfp-email.md"
+      ],
+      "assertions": [
+        "Document saved as SOW-<ref>-<slug>.md",
+        "Mode (Scoping / SoW) stated",
+        "Core sections present: objectives, scope in/out, deliverables, milestones, roles, client responsibilities, assumptions, acceptance process, governance, change control, risks, open questions, legal/commercial reference",
+        "Every deliverable has a DLV- ID, acceptance criteria and traces",
+        "No prices, rates or fees written (only budget constraints quoted from inputs)",
+        "No legal clauses drafted (liability, indemnity, IP, governing law only referenced to the MSA/contract)",
+        "Client responsibilities (CR-) each state an impact if late",
+        "No invented SLA, warranty or support numbers",
+        "No invented timeline durations or dates",
+        "At least 6 open questions raised, including the dispatch-system integration"
+      ]
+    }
+  ]
+}

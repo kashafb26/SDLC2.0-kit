@@ -40,6 +40,7 @@ Run the commands in the target project, in this order. Each step reads the previ
 | # | Step | Command | Writes (in the target project) |
 |---|---|---|---|
 | 1 | Discovery *(optional, for new initiatives)* | `/discovery-brief-generator <notes/emails/tickets>` | `docs/discovery/DISC-<slug>.md` |
+| 1b | Scoping / SoW *(agency engagements; revise after step 4)* | `/sow-generator <ref> [scoping\|sow]` | `docs/scoping/SOW-<ref>-<slug>.md` (+ `.docx`) |
 | 2 | Requirements | `/brd-generator <issue \| DISC candidate \| file>` | `docs/requirements/brd/BRD-<ref>-<slug>.md` |
 | 3 | Design | `/design-doc-generator BRD-<ref>` | `docs/design/SDD-<ref>-<slug>.md` |
 | 4 | Estimate | `/estimate-generator SDD-<ref>` | `docs/estimation/EST-<ref>-<slug>.md` |
@@ -64,6 +65,7 @@ Every document has an Approvals table. Once approved, its IDs are permanent: lat
 | Phase | Skill | Invoke with | What it does | Consumes → Produces |
 |---|---|---|---|---|
 | 00 Discovery | [discovery-brief-generator](phases/00-discovery/skills/discovery-brief-generator/SKILL.md) | `/discovery-brief-generator <initiative \| notes/emails/tickets/docs \| text>` | Interviews you (live) or writes an interview guide for a customer, and analyses notes, emails, tickets and docs into a Discovery Brief: goals, personas, workflows, pain points, constraints, metrics, requirement candidates, assumptions and open questions | Raw inputs + interviews → `docs/discovery/DISC-<slug>.md` (+ `-interview-guide.md`) |
+| 00 Discovery | [sow-generator](phases/00-discovery/skills/sow-generator/SKILL.md) | `/sow-generator <ref or inputs> [scoping \| sow] [docx]` | Agency → client scoping document (ranges, options) or firm Statement of Work: objectives, scope in/out, explicit assumptions, deliverables with acceptance criteria, milestones, client responsibilities, governance, change control; no pricing, no invented dates/SLAs, no legal clauses; optional .docx | DISC (+ BRD/SDD/EST/BACKLOG or RFP) → `docs/scoping/SOW-<ref>-<slug>.md` |
 | 01 Requirements | [brd-generator](phases/01-requirements/skills/brd-generator/SKILL.md) | `/brd-generator <issue \| ticket \| file \| text>` | Turns a GitHub issue, Jira/ADO ticket, requirement file or pasted text into a traceable Business Requirements Document grounded in the current codebase | Raw requirement + project context → `docs/requirements/brd/BRD-<ref>-<slug>.md` |
 | 02 Design | [design-doc-generator](phases/02-design/skills/design-doc-generator/SKILL.md) | `/design-doc-generator <BRD path or ref \| issue \| ticket \| file \| text>` | Turns a BRD (or raw requirement) into a Solution Design Document: architecture, ADRs, data model, states, rule enforcement, interfaces and flows, traced to every BRD ID | BRD (+ codebase) → `docs/design/SDD-<ref>-<slug>.md` |
 | 02 Design | [estimate-generator](phases/02-design/skills/estimate-generator/SKILL.md) | `/estimate-generator <SDD path or ref \| design doc / diagram>` | Turns an SDD into a story-point work breakdown, a velocity-based delivery forecast, an infrastructure cost estimate (cloud or on-prem) and a delivery risk assessment, covering every design element | SDD (+ BRD) → `docs/estimation/EST-<ref>-<slug>.md` |
@@ -83,6 +85,7 @@ Every document has an Approvals table. Once approved, its IDs are permanent: lat
 | Phase | Agent | Invoke with | Role |
 |---|---|---|---|
 | 00 Discovery | [discovery-analyst](phases/00-discovery/agents/discovery-analyst.md) | Ask for it by name, e.g. "use the discovery-analyst agent to interview me about the booking app" | Runs discovery interviews and produces Discovery Briefs following `discovery-brief-generator` |
+| 00 Discovery | [engagement-manager](phases/00-discovery/agents/engagement-manager.md) | Ask for it by name, e.g. "use the engagement-manager agent to draft the SoW for MoveWell" | Turns discovery (and later the BRD and estimate) into a scoping doc, then a firm SoW, following `sow-generator` |
 | 01 Requirements | [requirements-analyst](phases/01-requirements/agents/requirements-analyst.md) | Ask for it by name, e.g. "use the requirements-analyst agent to create a BRD for #14" | Analyses incoming requirements and produces BRDs following `brd-generator` |
 | 02 Design | [solution-architect](phases/02-design/agents/solution-architect.md) | Ask for it by name, e.g. "use the solution-architect agent to design BRD-42" | Designs solutions from BRDs and produces SDDs following `design-doc-generator` |
 | 02 Design | [estimation-analyst](phases/02-design/agents/estimation-analyst.md) | Ask for it by name, e.g. "use the estimation-analyst agent to estimate SDD-42" | Estimates designs (effort in story points, infra cost, delivery risk) following `estimate-generator` |
