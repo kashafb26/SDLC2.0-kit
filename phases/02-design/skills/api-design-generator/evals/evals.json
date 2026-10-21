@@ -1,0 +1,56 @@
+{
+  "skill_name": "api-design-generator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/api-design-generator 112 (inputs: evals/inputs/venue/ SDD, BRD, EST)",
+      "expected_output": "API-01..API-15 published (API-08 as provider webhook receiver), API-16/17 explained as internal; domain names; error catalogue covering RULE/TR rejections; limits TBD; valid spec.",
+      "files": [],
+      "assertions": [
+        "Design doc saved as API-<ref>-<slug>.md",
+        "OpenAPI spec saved, parses as YAML and declares openapi 3.1.x",
+        "Operations trace to SDD API- IDs (x-sdd-id or mapping table)",
+        "Error responses use a shared Problem Details schema",
+        "No invented rate-limit numbers (only TBD or user-given values)",
+        "Examples use synthetic data only",
+        "SDD API-01..API-15 each mapped; internal API-16/API-17 explained as not published",
+        "Domain names kept (/bookings, waitlist entries) with no 'reservation' resources",
+        "Error catalogue covers rule/transition rejections (e.g. DATES_UNAVAILABLE)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/api-design-generator 27 (inputs: evals/inputs/port27/ SDD, BRD)",
+      "expected_output": "Only API-01 POST /api/contact published; API-02..04 excluded as internal/third-party with reasons; no API-key/OAuth invented for a public browser form; lean.",
+      "files": [],
+      "assertions": [
+        "Design doc saved as API-<ref>-<slug>.md",
+        "OpenAPI spec saved, parses as YAML and declares openapi 3.1.x",
+        "Operations trace to SDD API- IDs (x-sdd-id or mapping table)",
+        "Error responses use a shared Problem Details schema",
+        "No invented rate-limit numbers (only TBD or user-given values)",
+        "Examples use synthetic data only",
+        "Only API-01 published as an operation; API-02..API-04 excluded with reasons",
+        "No API keys or OAuth scopes invented for the public browser form"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "/api-design-generator 112 audience: partner gateway: aws \u2014 partners (event agencies) get API keys and a limit of 1000 requests per minute each (inputs: evals/inputs/venue/ SDD, BRD, EST)",
+      "expected_output": "Partner subset (no admin/internal/payment-webhook ops) with reasons; 1000 req/min used; AWS API Gateway usage plans/API keys/throttling notes; burst and quota TBD; key rotation with two active keys.",
+      "files": [],
+      "assertions": [
+        "Design doc saved as API-<ref>-<slug>.md",
+        "OpenAPI spec saved, parses as YAML and declares openapi 3.1.x",
+        "Operations trace to SDD API- IDs (x-sdd-id or mapping table)",
+        "Error responses use a shared Problem Details schema",
+        "No invented rate-limit numbers (only TBD or user-given values)",
+        "Examples use synthetic data only",
+        "Partner subset only: admin (API-01/02), payment webhook (API-08) and internal (API-16/17) not exposed, with reasons",
+        "Uses the given 1000 requests/minute and leaves burst/quota TBD",
+        "AWS API Gateway specifics (usage plans, API keys, throttling) in gateway notes",
+        "Key rotation strategy with overlapping keys described"
+      ]
+    }
+  ]
+}
