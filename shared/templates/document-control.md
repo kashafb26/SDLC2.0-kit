@@ -30,11 +30,13 @@ Use this at the top of every SDLC 2.0 document (BRD, HLD/LLD, ADR, test plan, re
 |---|---|---|
 | SRC, GOAL, MET, PER, WF, PAIN, CON, CAND, DEC | Source, goal, success metric, persona, workflow, pain point, constraint, requirement candidate, decision | 00 Discovery |
 | DLV, MS, CR, CHG | Deliverable, milestone, client responsibility, approved scope change (scoping / SoW) | 00 Discovery |
+| LAND- (doc), SYS, ACS, LIM | Landscape document, customer system, access item, confirmed environment limit or rule | 00 Discovery (environment intake) |
 | BR, FR, NFR, US, AC | Business / functional / non-functional requirement, user story, acceptance criterion | 01 Requirements |
 | TR, RULE | Lifecycle transition, business rule (from the BRD's Domain Model) | 01 Requirements |
 | COMP, ADR, API, FLOW | Component, architecture decision, interface, key flow | 02 Design |
 | REQ | Requirement extracted when no BRD exists (traceability fallback) | 02 Design |
 | API- (doc), RL, EVT | API design document, rate-limit tier, published event | 02 Design (API design) |
+| MAP- (doc), FM, DQ, REC | Data mapping document, field mapping, data-quality check, reconciliation check | 02 Design (data mapping) |
 | WI, INF | Work item (story-point estimate), infrastructure cost item | 02 Design (estimation) |
 | STD-<AREA> | Coding standard rule (e.g. STD-NAM-03) | 03 Development |
 | STORY, TASK, ENB, W | User story, typed task (child of a story), enabler, delivery wave | 03 Development |
