@@ -10,7 +10,7 @@
 | Scope | Compute / Storage / Data transfer / Query patterns / Logging & telemetry |
 | Inputs | Code at <commit> · IaC paths · BRD-<ref> vX · SDD-<ref> vX · EST-<ref> vX |
 | Account data | <MCP server / CLI, account or subscription, date range — or Not checked (reason)> |
-| Price sources | <pricing page / API / calculator, region, retrieved YYYY-MM-DD> |
+| Price sources | <URL of pricing page / API / calculator, region, retrieved YYYY-MM-DD> — or **Price lookup: Not checked** (reason; savings stay TBD) |
 | Previous review | COST-<date> / none |
 
 ## 1. Summary

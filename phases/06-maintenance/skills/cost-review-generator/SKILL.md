@@ -43,6 +43,7 @@ It also checks every saving against what the project promised. A cheaper option 
 1. **Ask before assuming:**
    - **Cloud and environments:** which provider, which environments are in scope (production only, or all).
    - **Account data:** whether to use read-only billing and recommendation data, and through what (the provider's MCP server or CLI), with which profile, subscription or project.
+   - **Price lookups:** whether you may fetch current prices from the provider's public pricing page, pricing API or calculator (web access).
    - **Usage:** traffic, data volumes and growth, if they aren't in the documents.
    - **Constraints:** commitments already bought (Savings Plans, reservations, committed-use discounts), data residency, compliance retention.
    - **Priorities:** accepted risks and anything off-limits.
@@ -52,7 +53,7 @@ It also checks every saving against what the project promised. A cheaper option 
 
 ## Do not do this
 
-- **Don't invent prices or savings.** Prices come from the provider's pricing page, pricing API or calculator, or from billing data, with the date retrieved and the region. Usage comes from the documents, the user or metrics. If either is missing, the saving is `TBD` with a question, and you can still rank by *direction* (e.g. "scales with every request").
+- **Don't invent prices or savings.** Prices come from the provider's pricing page, pricing API or calculator, or from billing data, with the date retrieved and the region. Never from memory: a remembered list price is not a source, even when labelled "approximate". Usage comes from the documents, the user or metrics. If either is missing, the saving is `TBD` with a question, and you can still rank by *direction* (e.g. "scales with every request"). The unit-price lookup is the one thing worth fetching (see step 3); when it isn't allowed or fails, fall back to TBD plus the usage arithmetic.
 - **Don't break what the project promised.** Before recommending a cut, check the BRD's NFRs and the SDD's ADRs. If a saving conflicts with one (Multi-AZ against an availability target, shorter retention against a compliance rule, smaller instances against a latency target), report it as a **trade-off** naming the NFR or ADR and who decides. Don't recommend it outright.
 - **Don't change anything.** No resizing, deleting, stopping, tagging, buying commitments or editing IaC. Run read-only commands only, and only after the go-ahead for account data.
 - **Don't touch account data without a go-ahead.** Don't call billing or recommendation APIs, CLIs or MCP servers until the user has agreed and named the account, subscription or project. If it isn't available, review the repository and documents, and mark the account checks **Not checked**.
@@ -91,7 +92,13 @@ If the user agreed, use the provider's official MCP server if it's configured, o
 
 ### 3. Run the checks
 
-Work through `references/checks.md` for each in-scope area. For each candidate, collect the evidence, check it against the NFRs and ADRs, and find a dated price source if you'll put a number on it.
+Work through `references/checks.md` for each in-scope area. For each candidate, collect the evidence and check it against the NFRs and ADRs.
+
+**Price lookups (only with the user's go-ahead):** once you have the candidate findings, fetch the unit prices they depend on (instance type, RU/s, per-TB scan, per-GB log ingestion and so on) from the provider's public pricing page, pricing API or calculator, for the right region. Fetch only what the findings need. Record each price with its URL, region and retrieval date in the review's **Price sources**.
+
+Then size each saving as usage × price, showing the arithmetic. Confidence is **Estimated** when usage comes from documents and the price from a fetched source; **Confirmed** only with billing data.
+
+**Fallback:** if the user hasn't agreed, web access is unavailable, or a lookup fails, don't estimate from memory. Leave those savings `TBD`, show the usage arithmetic (e.g. "~2,880 TB scanned per month"), mark **Price lookup: Not checked (reason)** in the header, and ask in Open Questions.
 
 ### 4. Turn issues into findings
 
@@ -118,7 +125,7 @@ Follow `references/cost-template.md`.
 ### 7. Check before saving
 
 - **Evidence:** every finding has it.
-- **Numbers:** no invented prices, usage or savings. Every amount has a dated source.
+- **Numbers:** no invented prices, usage or savings, and none from memory. Every amount has a dated source, or is TBD with its arithmetic.
 - **NFRs and ADRs:** no recommendation breaks one; conflicts are trade-offs with a decider.
 - **Account data:** used only with the go-ahead; checks that didn't run are marked Not checked.
 - **Changes:** nothing was modified.
