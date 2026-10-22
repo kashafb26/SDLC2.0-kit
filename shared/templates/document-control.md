@@ -43,6 +43,7 @@ Use this at the top of every SDLC 2.0 document (BRD, HLD/LLD, ADR, test plan, re
 | STORY, TASK, ENB, W | User story, typed task (child of a story), enabler, delivery wave | 03 Development |
 | SPEC-, REVIEW-, F | Spec for an issue, review report (per round), review finding | 03 Development |
 | INT-, EP, WH, ERR, U | Integration contract, endpoint, webhook, error mapping, unknown | 03 Development (integrations) |
+| SBX- (environment note) | Sandbox or local environment note | 03 Development (environments) |
 | RA, ENV, TD, EC, XC, TC | Test risk area, environment, test data set, entry criterion, exit criterion, test case | 04 Testing |
 | KI, CND, CHK, STEP, RB, SMK | Known issue, release condition, pre-deploy check, deployment step, rollback step, smoke check | 05 Deployment |
 | HANDOVER- (pack), HOC, OP, TRN | Handover pack, handover checklist item, operations procedure, training session | 05 Deployment (handover) |
