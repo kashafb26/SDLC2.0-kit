@@ -1,6 +1,8 @@
 # SDLC2.0-kit
 Common Skills and Agents to build AI applications following SDLC 2.0
 
+**In the kit:** 24 skills and 15 agents across 7 lifecycle phases (00 Discovery → 06 Maintenance). Skills are slash commands you type; agents are specialists you ask for by name. Jump to [Installing and using the kit](#installing-and-using-the-kit) to set it up in a project, or to the [Index](#index) for the full list.
+
 > [!IMPORTANT]
 > **Core rule for every skill and agent: don't assume anything; ask for clarification.**
 > - When something is unclear, the skill or agent **asks you a clarifying question** instead of guessing.
@@ -124,7 +126,7 @@ These skills and agents are **opt-in**. They never run in the background of norm
 - **Skills are manual-only.** Each `SKILL.md` sets `disable-model-invocation: true`, so Claude cannot start a skill on its own. It runs only when you type its slash command, e.g. `/brd-generator #14`. A request like "write the requirements for issue 14" won't start it unless you use the command.
 - **Nothing goes outward without your go-ahead.** Creating GitHub Issues, posting review comments, pushing or committing all need your explicit confirmation, after a preview.
 - **Agents run only when asked for.** Their descriptions tell Claude to delegate only when you name the agent or explicitly ask for its output, never on its own initiative.
-- **Install them only in the projects that need them** (see below). A skill or agent that isn't installed in a project isn't available there at all.
+- **Install them only in the projects that need them** (see [Installing and using the kit](#installing-and-using-the-kit)). A skill or agent that isn't installed in a project isn't available there at all.
 
 For example, the requirements step accepts several kinds of input. Run these from inside the target project:
 
@@ -153,27 +155,101 @@ SDLC2.0-kit/
 └── workspaces/          # eval run outputs (gitignored)
 ```
 
-## Installing
+## Installing and using the kit
 
-Claude Code loads skills from `<project>/.claude/skills/` (that project only) or `~/.claude/skills/` (every project), and agents from the matching `agents/` folders.
+Claude Code loads skills from `<project>/.claude/skills/` and agents from `<project>/.claude/agents/` (or from `~/.claude/` for every project). It only reads those folders on your machine, so this kit can live in its own private GitHub repo while the projects you use it in belong to any other account or organisation.
 
-**Recommended: install per project.** That way the commands only exist where you need them:
+### 1. Get the kit (once)
+
+Clone it somewhere permanent. The installed links point to this folder, so don't move it (if you do, re-run the install step):
 
 ```bash
-./install.sh --project /path/to/my-app            # symlink into /path/to/my-app/.claude
-./install.sh --project /path/to/my-app --copy     # copy instead (pins a snapshot; can be committed with the project)
-./install.sh --project /path/to/my-app --uninstall
+git clone https://github.com/kashafb26/SDLC2.0-kit.git
 ```
 
-Then open Claude Code in that project and run `/brd-generator …`. In any other project the command doesn't exist.
+### 2. Install it into a project
 
-**Optional: install for every project.** Only do this if you want the commands available everywhere. They still run only when you type them:
+Run this from the kit folder. It links all 24 skills and 15 agents into the project's `.claude/`:
 
 ```bash
-./install.sh               # symlink into ~/.claude
+cd /path/to/SDLC2.0-kit
+./install.sh --project /path/to/client-project --hide            # symlinks + keep them out of the project's git (recommended)
+./install.sh --project /path/to/client-project --copy --hide     # copies instead (a snapshot; re-run to update)
+./install.sh --project /path/to/client-project                   # install only, without hiding (see step 3)
+```
+
+`--hide` is what keeps the kit out of a client's repository; see step 3 for what it does. Start a new Claude Code session in the project, then run a command such as `/discovery-brief-generator`. In any project where you haven't installed the kit, the commands don't exist.
+
+### 3. Keep the kit out of the client's repository
+
+Installed skills and agents appear in the project as new, untracked files, so `git add -A` or `git add .` would commit them. With `--copy` that publishes their full text; with symlinks it publishes their names. If the project's repository belongs to a client or is shared, add **`--hide`** when you install. It adds the two folders to the project's **local exclude file** (`.git/info/exclude`), which is never committed or pushed. The script:
+- is safe to run repeatedly (it never adds an entry twice) and leaves any other lines in the file alone;
+- works for a project that lives in a subfolder of a bigger repository, and for git worktrees;
+- warns, without failing, if the folder isn't a git repository;
+- warns if kit files in `.claude/skills` or `.claude/agents` were already committed (hiding can't untrack them; the warning shows the fix).
+
+`--hide` needs `--project`; a user-level install writes nothing inside any project, so there is nothing to hide.
+
+To hide an existing install, or to do it by hand, run `./install.sh --project /path/to/client-project --hide` again, or:
+
+```bash
+cd /path/to/client-project
+printf '.claude/skills/\n.claude/agents/\n' >> "$(git rev-parse --git-path info/exclude)"
+```
+
+Check it worked:
+
+```bash
+git status --short                                     # nothing listed for .claude/skills or .claude/agents
+git check-ignore -v .claude/skills/brd-generator       # prints the exclude rule that matches
+```
+
+Good to know:
+- The exclude file lives in your local copy of the project (`.git/info/exclude`). Run `--hide` again in every fresh clone of the project, and on every machine you use.
+- It only hides the two kit folders. The project's own files, including its own `.claude/settings.json`, stay tracked as usual.
+- Hiding doesn't remove files that were **already committed**. If that happened, run `git rm -r --cached .claude/skills .claude/agents` in the project and commit. The files stay in the git history, so ask for the history to be cleaned if the content is sensitive.
+- The documents the skills write (under `docs/`) are normal project files, meant to be reviewed and committed. They can mention skill command names, for example "run `/sow-generator` next". Check them before sharing with a client if that matters.
+
+### Alternative: install once for every project
+
+```bash
+./install.sh               # symlinks into ~/.claude, outside every project repository
 ./install.sh --uninstall   # remove those links
 ```
 
-Symlinks mean a `git pull` here updates every project that uses them. With `--copy`, the project keeps its own snapshot until you re-run the script. Start a new Claude Code session after installing.
+Because nothing is written inside any project, nothing can be committed by accident. This is the safest choice if you work across many client repositories. The commands then exist in every project, but they still run only when you type them.
+
+### Updating
+
+- **Symlink installs:** run `git pull` in the kit folder. Every project and your user-level install pick up the change; start a new Claude Code session.
+- **`--copy` installs:** `git pull` in the kit folder, then re-run `./install.sh --project <dir> --copy`.
+
+### Uninstalling
+
+```bash
+./install.sh --project /path/to/client-project --uninstall           # removes links that point into this kit
+./install.sh --project /path/to/client-project --uninstall --hide    # also removes the two exclude entries
+./install.sh --uninstall                                             # the same, for the user-level install
+```
+
+`--uninstall` only removes symlinks. For a `--copy` install, delete the kit's folders by name (run from the kit folder; this leaves any skills or agents of your own in place):
+
+```bash
+PROJECT=/path/to/client-project
+for s in phases/*/skills/*/; do rm -rf "${PROJECT:?}/.claude/skills/$(basename "$s")"; done
+for a in phases/*/agents/*.md; do rm -f "${PROJECT:?}/.claude/agents/$(basename "$a")"; done
+```
+
+Add `--hide` to the uninstall command (before or after deleting the copies) to remove the two exclude entries, or delete those two lines from `.git/info/exclude` yourself.
+
+### Troubleshooting
+
+| What you see | Cause and fix |
+|---|---|
+| `/some-command` isn't found | Start a new Claude Code session after installing, and check the project has `.claude/skills/<name>` |
+| `skip … (exists and is not a symlink)` | A real folder or file with that name is already in the project's `.claude/`. Remove or rename it, then re-run the install |
+| Commands stopped working after moving the kit folder | The links pointed to the old path. Re-run `./install.sh --project <dir>` from the new location |
+| A project still shows the kit in `git status` | The exclude entries are missing in that clone. Run `./install.sh --project <dir> --hide` again |
+| `--hide needs --project <dir>` | `--hide` only applies to a project install. Add `--project <dir>` |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) to add a new skill or agent.
