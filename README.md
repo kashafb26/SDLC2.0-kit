@@ -1,4 +1,4 @@
-# reusable-skills-and-agents
+# SDLC2.0-kit
 Common Skills and Agents to build AI applications following SDLC 2.0
 
 > [!IMPORTANT]
@@ -139,7 +139,7 @@ For example, the requirements step accepts several kinds of input. Run these fro
 ## Repository layout
 
 ```
-reusable-skills-and-agents/
+SDLC2.0-kit/
 ├── README.md            # this file: overview + index
 ├── CONTRIBUTING.md      # how to add a skill/agent, naming rules, eval expectations
 ├── install.sh           # link skills/agents into ~/.claude or a project's .claude
