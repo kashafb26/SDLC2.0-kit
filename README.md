@@ -173,15 +173,24 @@ Run this from the kit folder. It links all 24 skills and 15 agents into the proj
 
 ```bash
 cd /path/to/SDLC2.0-kit
-./install.sh --project /path/to/client-project            # symlinks (recommended: `git pull` here updates every project)
-./install.sh --project /path/to/client-project --copy     # copies instead (a snapshot; re-run to update)
+./install.sh --project /path/to/client-project --hide            # symlinks + keep them out of the project's git (recommended)
+./install.sh --project /path/to/client-project --copy --hide     # copies instead (a snapshot; re-run to update)
+./install.sh --project /path/to/client-project                   # install only, without hiding (see step 3)
 ```
 
-Start a new Claude Code session in the project, then run a command such as `/discovery-brief-generator`. In any project where you haven't installed the kit, the commands don't exist.
+`--hide` is what keeps the kit out of a client's repository; see step 3 for what it does. Start a new Claude Code session in the project, then run a command such as `/discovery-brief-generator`. In any project where you haven't installed the kit, the commands don't exist.
 
 ### 3. Keep the kit out of the client's repository
 
-Installed skills and agents appear in the project as new, untracked files, so `git add -A` or `git add .` would commit them. With `--copy` that publishes their full text; with symlinks it publishes their names. If the project's repository belongs to a client or is shared, hide them with the project's **local exclude file**. It is never committed or pushed:
+Installed skills and agents appear in the project as new, untracked files, so `git add -A` or `git add .` would commit them. With `--copy` that publishes their full text; with symlinks it publishes their names. If the project's repository belongs to a client or is shared, add **`--hide`** when you install. It adds the two folders to the project's **local exclude file** (`.git/info/exclude`), which is never committed or pushed. The script:
+- is safe to run repeatedly (it never adds an entry twice) and leaves any other lines in the file alone;
+- works for a project that lives in a subfolder of a bigger repository, and for git worktrees;
+- warns, without failing, if the folder isn't a git repository;
+- warns if kit files in `.claude/skills` or `.claude/agents` were already committed (hiding can't untrack them; the warning shows the fix).
+
+`--hide` needs `--project`; a user-level install writes nothing inside any project, so there is nothing to hide.
+
+To hide an existing install, or to do it by hand, run `./install.sh --project /path/to/client-project --hide` again, or:
 
 ```bash
 cd /path/to/client-project
@@ -196,9 +205,9 @@ git check-ignore -v .claude/skills/brd-generator       # prints the exclude rule
 ```
 
 Good to know:
-- The exclude file lives in your local copy of the project (`.git/info/exclude`). Repeat these two lines in every fresh clone of the project, and on every machine you use.
+- The exclude file lives in your local copy of the project (`.git/info/exclude`). Run `--hide` again in every fresh clone of the project, and on every machine you use.
 - It only hides the two kit folders. The project's own files, including its own `.claude/settings.json`, stay tracked as usual.
-- Hiding doesn't remove files that were **already committed**. If that happened, run `git rm -r --cached .claude/skills .claude/agents` and commit. The files stay in the git history, so ask for the history to be cleaned if the content is sensitive.
+- Hiding doesn't remove files that were **already committed**. If that happened, run `git rm -r --cached .claude/skills .claude/agents` in the project and commit. The files stay in the git history, so ask for the history to be cleaned if the content is sensitive.
 - The documents the skills write (under `docs/`) are normal project files, meant to be reviewed and committed. They can mention skill command names, for example "run `/sow-generator` next". Check them before sharing with a client if that matters.
 
 ### Alternative: install once for every project
@@ -218,8 +227,9 @@ Because nothing is written inside any project, nothing can be committed by accid
 ### Uninstalling
 
 ```bash
-./install.sh --project /path/to/client-project --uninstall     # removes links that point into this kit
-./install.sh --uninstall                                       # same, for the user-level install
+./install.sh --project /path/to/client-project --uninstall           # removes links that point into this kit
+./install.sh --project /path/to/client-project --uninstall --hide    # also removes the two exclude entries
+./install.sh --uninstall                                             # the same, for the user-level install
 ```
 
 `--uninstall` only removes symlinks. For a `--copy` install, delete the kit's folders by name (run from the kit folder; this leaves any skills or agents of your own in place):
@@ -230,7 +240,7 @@ for s in phases/*/skills/*/; do rm -rf "${PROJECT:?}/.claude/skills/$(basename "
 for a in phases/*/agents/*.md; do rm -f "${PROJECT:?}/.claude/agents/$(basename "$a")"; done
 ```
 
-Then remove the two lines from `.git/info/exclude` if you no longer need them.
+Add `--hide` to the uninstall command (before or after deleting the copies) to remove the two exclude entries, or delete those two lines from `.git/info/exclude` yourself.
 
 ### Troubleshooting
 
@@ -239,6 +249,7 @@ Then remove the two lines from `.git/info/exclude` if you no longer need them.
 | `/some-command` isn't found | Start a new Claude Code session after installing, and check the project has `.claude/skills/<name>` |
 | `skip … (exists and is not a symlink)` | A real folder or file with that name is already in the project's `.claude/`. Remove or rename it, then re-run the install |
 | Commands stopped working after moving the kit folder | The links pointed to the old path. Re-run `./install.sh --project <dir>` from the new location |
-| A project still shows the kit in `git status` | The two exclude lines are missing in that clone. Add them again (step 3) |
+| A project still shows the kit in `git status` | The exclude entries are missing in that clone. Run `./install.sh --project <dir> --hide` again |
+| `--hide needs --project <dir>` | `--hide` only applies to a project install. Add `--project <dir>` |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) to add a new skill or agent.
