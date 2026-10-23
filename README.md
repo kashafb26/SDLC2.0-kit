@@ -44,7 +44,7 @@ Run the commands in the target project, in this order. Each step reads the previ
 | 1 | Discovery *(optional, for new initiatives)* | `/discovery-brief-generator <notes/emails/tickets>` | `docs/discovery/DISC-<slug>.md` |
 | 1a | Environment intake *(customer engagements; early, alongside discovery)* | `/environment-intake-generator <ref> [inputs]` | `docs/discovery/LAND-<ref>-<slug>.md` (+ questionnaire) |
 | 1b | Scoping / SoW *(agency engagements; revise after step 4)* | `/sow-generator <ref> [scoping\|sow]` | `docs/scoping/SOW-<ref>-<slug>.md` (+ `.docx`) |
-| 2 | Requirements | `/brd-generator <issue \| DISC candidate \| file>` | `docs/requirements/brd/BRD-<ref>-<slug>.md` |
+| 2 | Requirements | `/brd-generator <issue \| DISC path \| file>` | `docs/requirements/brd/BRD-<ref>-<slug>.md` (one BRD per initiative, however many candidates) |
 | 3 | Design | `/design-doc-generator BRD-<ref>` | `docs/design/SDD-<ref>-<slug>.md` |
 | 3b | API design *(when the project exposes an API)* | `/api-design-generator SDD-<ref>` | `docs/api/API-<ref>-<slug>.md` + `docs/api/openapi/<name>.yaml` |
 | 3c | Data mapping *(when data is migrated or synced from another system)* | `/data-mapping-generator <source> SDD-<ref> [csv]` | `docs/data/MAP-<ref>-<slug>.md` (+ `.csv`) |
@@ -74,11 +74,11 @@ Every document has an Approvals table. Once approved, its IDs are permanent: lat
 
 | Phase | Skill | Invoke with | What it does | Consumes → Produces |
 |---|---|---|---|---|
-| 00 Discovery | [discovery-brief-generator](phases/00-discovery/skills/discovery-brief-generator/SKILL.md) | `/discovery-brief-generator <initiative \| notes/emails/tickets/docs \| text>` | Interviews you (live) or writes an interview guide for a customer, and analyses notes, emails, tickets and docs into a Discovery Brief: goals, personas, workflows, pain points, constraints, metrics, requirement candidates, assumptions and open questions | Raw inputs + interviews → `docs/discovery/DISC-<slug>.md` (+ `-interview-guide.md`) |
+| 00 Discovery | [discovery-brief-generator](phases/00-discovery/skills/discovery-brief-generator/SKILL.md) | `/discovery-brief-generator <initiative \| notes/emails/tickets/docs \| text> [detail: brief \| standard \| full]` | Interviews you (live) or writes an interview guide for a customer, and analyses notes, emails, tickets and docs into one crisp Discovery Brief: goals, personas, workflows, pain points, constraints, metrics, requirement candidates, assumptions and open questions | Raw inputs + interviews → `docs/discovery/DISC-<slug>.md` (+ `-interview-guide.md`) |
 | 00 Discovery | [sow-generator](phases/00-discovery/skills/sow-generator/SKILL.md) | `/sow-generator <ref or inputs> [scoping \| sow] [docx]` | Agency → client scoping document (ranges, options) or firm Statement of Work: objectives, scope in/out, explicit assumptions, deliverables with acceptance criteria, milestones, client responsibilities, governance, change control; no pricing, no invented dates/SLAs, no legal clauses; optional .docx | DISC (+ BRD/SDD/EST/BACKLOG or RFP) → `docs/scoping/SOW-<ref>-<slug>.md` |
 | 00 Discovery | [environment-intake-generator](phases/00-discovery/skills/environment-intake-generator/SKILL.md) | `/environment-intake-generator <ref> [inputs] [landscape \| questionnaire \| both]` | Customer technical landscape: systems and owners, data sources, identity and access items with lead times and what they gate, confirmed limits, environments, tooling, conflicts between sources; questionnaire grouped by who answers; never stores credentials or probes systems | Emails + diagrams + policies + interview → `docs/discovery/LAND-<ref>-<slug>.md` (+ questionnaire) |
 | 00 Discovery | [change-request-generator](phases/00-discovery/skills/change-request-generator/SKILL.md) | `/change-request-generator <request> [refs] [docx] [record decision …]` | Classifies each ask against the agreed SoW/BRD (new scope, clarification, defect, scoped option); for new scope, options with effort ranges from the estimate's anchors, affected milestones, client dependencies, risks and documents to revise; stays Proposed until a named decider's decision is recorded; no pricing; change log | Request + SOW + BRD + SDD + EST + BACKLOG → `docs/changes/CHG-<nn>-<slug>.md` (+ `.docx`) |
-| 01 Requirements | [brd-generator](phases/01-requirements/skills/brd-generator/SKILL.md) | `/brd-generator <issue \| ticket \| file \| text>` | Turns a GitHub issue, Jira/ADO ticket, requirement file or pasted text into a traceable Business Requirements Document grounded in the current codebase | Raw requirement + project context → `docs/requirements/brd/BRD-<ref>-<slug>.md` |
+| 01 Requirements | [brd-generator](phases/01-requirements/skills/brd-generator/SKILL.md) | `/brd-generator <issue \| ticket \| file \| DISC path [CAND-xx …] \| text> [detail: brief \| standard \| full] [separate]` | Turns a GitHub issue, Jira/ADO ticket, requirement file, pasted text or a Discovery Brief into **one** traceable BRD (candidates become capabilities; the domain model is written once); implementation detail from the source is parked in a "Design inputs from source" appendix for the design phase | Raw requirement + project context → `docs/requirements/brd/BRD-<ref>-<slug>.md` |
 | 02 Design | [design-doc-generator](phases/02-design/skills/design-doc-generator/SKILL.md) | `/design-doc-generator <BRD path or ref \| issue \| ticket \| file \| text>` | Turns a BRD (or raw requirement) into a Solution Design Document: architecture, ADRs, data model, states, rule enforcement, interfaces and flows, traced to every BRD ID | BRD (+ codebase) → `docs/design/SDD-<ref>-<slug>.md` |
 | 02 Design | [api-design-generator](phases/02-design/skills/api-design-generator/SKILL.md) | `/api-design-generator <SDD ref> [audience] [gateway]` | Publishes the SDD's interfaces as an API: design doc (consumers, auth and key rotation, rate limits, Problem Details error catalogue, versioning/deprecation, idempotency, pagination, webhooks, gateway notes) + valid OpenAPI 3.1 spec; domain names kept, no invented limits | SDD + BRD (+ EST) → `docs/api/API-<ref>-<slug>.md` + `docs/api/openapi/<name>.yaml` |
 | 02 Design | [data-mapping-generator](phases/02-design/skills/data-mapping-generator/SKILL.md) | `/data-mapping-generator <source> <target> [csv]` | Source-to-target field mapping with transform and cleansing rules, complete value maps, sensitivity, lossy flags, unmapped lists, data-quality and reconciliation checks, load order and cutover; undocumented codes and defaults left for the owner; CSV via bundled script | Schemas/samples + SDD/BRD (+ LAND) → `docs/data/MAP-<ref>-<slug>.md` (+ `.csv`) |
@@ -118,6 +118,24 @@ Every document has an Approvals table. Once approved, its IDs are permanent: lat
 | 05 Deployment | [release-manager](phases/05-deployment/agents/release-manager.md) | Ask for it by name, e.g. "use the release-manager agent to check if v1.1.0 is ready" | Read-only evidence gathering, go/no-go reports, runbooks and handover packs; may create a draft GitHub release after go-ahead; never deploys |
 | 06 Maintenance | [maintenance-engineer](phases/06-maintenance/agents/maintenance-engineer.md) | Ask for it by name, e.g. "use the maintenance-engineer agent to write the RCA for yesterday's outage" | Blameless incident reviews and periodic health reviews; read-only, never changes systems or dependencies |
 | 06 Maintenance | [finops-analyst](phases/06-maintenance/agents/finops-analyst.md) | Ask for it by name, e.g. "use the finops-analyst agent to review our AWS costs" | Cloud cost reviews following `cost-review-generator`; read-only, account data only after go-ahead, never changes resources |
+
+## Document size: detail levels
+
+Documents are **complete but crisp**: each fact is stated once, requirements say *what* and *why* (the *how* goes to the design), and sections that don't apply are omitted instead of padded. Skills that write documents take a `detail` option and, if you don't give one, ask and recommend a level for your situation:
+
+| Level | Use it for |
+|---|---|
+| `brief` | A demo, an internal or single-owner project, a small change, a quick first pass |
+| `standard` (default) | Most work |
+| `full` | A contract, a regulated or audited setting, a hand-off to an external team |
+
+```
+/brd-generator docs/discovery/DISC-booking.md detail: brief
+```
+
+- **One document per deliverable.** A Discovery Brief with several ready candidates becomes **one** BRD, with the shared domain model written once and a single ID numbering. Ask for `separate` only if the candidates really need separate BRDs.
+- **Size check.** Skills run `scripts/doc_stats.py` before saving. You can run it yourself on any document: `python3 shared/scripts/doc_stats.py <doc.md> [<more.md>] --source <source.md>` shows words per section, terms defined in more than one document, and the size against the source.
+- The rules are in [shared/templates/concise-writing.md](shared/templates/concise-writing.md). Today `brd-generator` and `discovery-brief-generator` apply them; the other document skills are being brought in line.
 
 ## Explicit-only usage
 

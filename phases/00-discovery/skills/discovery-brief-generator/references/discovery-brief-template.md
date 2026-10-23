@@ -1,21 +1,23 @@
 # Discovery Brief Template and Conventions
 
-Follow this structure and order. Keep headings even when a section is short; write one line saying why if there's nothing to record yet.
+One brief covers one initiative. Follow the section order below. A section with nothing to record is **omitted** (don't write a heading to say so) and the rest are numbered consecutively, with no gaps; end the brief with one line, `Omitted (not applicable): <section names>`. The detail levels (`brief`, `standard`, `full`) and the writing rules are in `concise-writing.md`; read it before writing.
 
 ## Conventions
 
 **IDs** — stable and sequential within the brief:
-- `SRC-01` Source (input document, email, ticket set, interview)
+- `SRC-01` Source (input document, email, ticket set, interview round)
 - `PAIN-01` Pain point, `GOAL-01` Goal, `MET-01` Success metric
-- `PER-01` Persona, `WF-01` Current workflow
+- `PER-01` Persona or stakeholder, `WF-01` Current workflow
 - `CON-01` Constraint, `CAND-01` Requirement candidate
-- `DEC-01` Decision already made, `A-01` Assumption, `Q-01` Open question, `R-01` Risk
+- `DEC-01` Decision, `A-01` Assumption, `Q-01` Open question, `R-01` Risk
 
-**Evidence** — every finding cites `SRC-xx` (with a pointer such as "email 2026-10-03 from Owner" or "notes §2") or `Interview (YYYY-MM-DD, <role>)`. Short verbatim quotes are encouraged for key statements. Strip personal details from them.
+**Evidence** — every finding cites `SRC-xx` with a short pointer ("email 2026-10-03", "notes §2"). Interview rounds are sources: `SRC-03` is "Interview round 2, 2026-10-22, Owner". A short verbatim quote is welcome for a key statement; strip personal details from it.
 
-**Confidence** — `Evidence` (stated directly, or by more than one source), `Single source`, `Assumed` (must have an `A-` entry).
+**Confidence** — the default is `Evidence` (stated directly, or by more than one source). Mark only the exceptions: `Single source`, or `Assumed` (which must have an `A-` entry).
 
 **Attribution** — record whose view a finding is (by role). Conflicting views are kept side by side and linked to an open question.
+
+**Decisions Log** — only decisions that change scope, priority, the solution, a constraint or the approach, with who made them and the evidence. Answers that simply fill a gap are cited as evidence on the finding they support; they are not decisions.
 
 ---
 
@@ -29,27 +31,16 @@ Follow this structure and order. Keep headings even when a section is short; wri
 | Field | Value |
 |---|---|
 | Document ID | DISC-<initiative-slug> |
-| Initiative | <name> |
-| Version | 0.1 (Draft) |
-| Status | Draft — discovery in progress |
-| Date | <YYYY-MM-DD> |
-| Prepared by | <author / "Generated with Claude, to be reviewed"> |
+| Version / status | 0.1 · Draft — discovery in progress |
+| Date / prepared by | <YYYY-MM-DD> · <author / "Generated with Claude, to be reviewed"> |
 | Discovery mode | Live interview / Interview guide issued / Documents only |
+| Detail level | brief / standard / full |
 
-**Change log**
+Change log — add from the second version: `| Version | Date | Change |`.
+Approvals — one row per approver (once approved, IDs are permanent): `| Name / role | Decision | Date |`, `Pending` until decided.
 
-| Version | Date | Author | Change |
-|---|---|---|---|
-| 0.1 | <date> | <author> | Initial brief from SRC-01..SRC-0n |
-
-**Approvals** (fill in at review; once approved, IDs in this brief are permanent)
-
-| Name | Role | Decision (Approved / Changes requested) | Date |
-|---|---|---|---|
-| <TBD> | Sponsor / Product owner | Pending | |
-
-## 2. Executive Summary
-3–5 sentences: the initiative, the core problem, who it affects, what success looks like, and how ready it is for requirements.
+## 2. Summary
+At most 5 lines: the initiative, the core problem, who it affects, what success looks like, and how ready it is for requirements.
 
 ## 3. Sources
 
@@ -58,110 +49,76 @@ Follow this structure and order. Keep headings even when a section is short; wri
 | SRC-01 | Kickoff meeting notes | Meeting notes | ... | Owner, Front-desk lead | `path` / link |
 
 ## 4. Context and Problem
-### 4.1 Current Situation
-How things work today and why the initiative is being considered now.
-### 4.2 Pain Points
+At most 8 lines on how things work today and why the initiative is being considered now.
 
-| ID | Pain point | Who experiences it | Frequency / impact (as stated) | Evidence | Confidence |
-|---|---|---|---|---|---|
-| PAIN-01 | ... | PER-01 | "≈20 calls a day" (SRC-02) / TBD | SRC-01 notes §2 | Evidence |
+| ID | Pain point | Who experiences it | Frequency / impact (as stated) | Evidence |
+|---|---|---|---|---|
+| PAIN-01 | ... | PER-01 | "≈20 calls a day" / TBD | SRC-01 |
 
 ## 5. Goals and Success Metrics
 
-| ID | Goal | Owner (role) | Evidence |
-|---|---|---|---|
-| GOAL-01 | ... | Owner | SRC-03 |
+| ID | Goal | Owner (role) | Metric | Baseline | Target | Evidence |
+|---|---|---|---|---|---|---|
+| GOAL-01 | ... | Owner | MET-01 ... | TBD (Q-02) | TBD (Q-02) | SRC-03 |
 
-| ID | Metric | For goal | Baseline | Target | Evidence |
-|---|---|---|---|---|---|
-| MET-01 | ... | GOAL-01 | TBD (Q-02) | TBD (Q-02) | ... |
+## 6. Stakeholders and Personas
 
-## 6. Stakeholders
-
-| Stakeholder (role) | Interest / what they care about | Influence (High/Med/Low) | Involvement | Evidence |
+| ID | Stakeholder / persona (customer's terms) | Interest, goals and pains | Influence | Evidence / confidence |
 |---|---|---|---|---|
+| PER-01 | ... | Goals ...; pains PAIN-xx; needs ... | High / Med / Low | SRC-01 · Proto-persona (A-04) |
 
-## 7. Personas
-
-### PER-01: <persona name in the customer's terms>
-- **Who:** role, context, how many (if known)
-- **Goals:** …
-- **Pains:** PAIN-xx, …
-- **Behaviours and needs:** channels, skills, constraints (e.g. accessibility)
-- **Confidence:** Evidence / Single source / Proto-persona (assumed, A-xx)
-- **Evidence:** SRC-xx, Interview …
-
-## 8. Current Workflows
+## 7. Current Workflows
+Only the workflows that matter to the initiative.
 
 ### WF-01: <workflow name>
-Actors: … · Trigger: … · Frequency: …
+Actors · trigger · frequency. Numbered steps with the actor and the pain point (PAIN-xx) at each. A Mermaid flowchart only when the flow has more than about six steps. Desired outcome (not solution), in a line.
 
-1. Step (actor) — pain points: PAIN-xx
-2. …
+## 8. Constraints
 
-Optional Mermaid flowchart for longer flows:
-```mermaid
-flowchart LR
-    A[Customer calls] --> B[Front desk checks diary]
-```
-
-Desired outcome (not solution): what should be different for the people in this flow.
-
-## 9. Constraints
-
-| ID | Constraint | Type (Budget / Timeline / Technical / Regulatory / Organisational / Other) | Hard or soft | Evidence |
+| ID | Constraint | Type (budget / timeline / technical / regulatory / organisational) | Hard or soft | Evidence |
 |---|---|---|---|---|
 
-## 10. Scope Statements
-### 10.1 Explicitly In Scope
-Only what stakeholders stated (cite).
-### 10.2 Explicitly Out of Scope
-Only what stakeholders excluded (cite). Undecided items go in §16.
+## 9. Scope Statements
+**In scope** — only what stakeholders stated (cite). **Out of scope** — only what they excluded (cite). Undecided items go in §14.
 
-## 11. Ideas Raised (not decisions)
+## 10. Ideas Raised (not decisions)
 
-| Idea | Raised by (role) | Underlying need | Evidence | Status |
-|---|---|---|---|---|
-| "Build a mobile app" | Owner | Reduce phone load (PAIN-01) | SRC-01 | Idea; to evaluate in requirements/design |
+| Idea | Raised by (role) | Underlying need | Evidence |
+|---|---|---|---|
 
-## 12. Requirement Candidates
+## 11. Requirement Candidates
+A table first, then one short block per candidate. Candidates are coherent problem areas. They all feed **one** BRD as capabilities, so write each so it can be scoped on its own, without restating shared context.
 
-### CAND-01: <short title>
-- **Problem:** … (PAIN-xx)
-- **Personas:** PER-xx · **Goals:** GOAL-xx · **Metrics:** MET-xx
-- **Evidence:** SRC-xx, Interview …
-- **Known constraints:** CON-xx
-- **Blocking questions:** Q-xx
-- **Readiness:** Ready for BRD / Needs discovery (what's missing)
-- **Next step:** `/brd-generator docs/discovery/DISC-<slug>.md` (CAND-01) or interview <role> about Q-xx
+| ID | Candidate | Personas | Goals | Blocking questions | Readiness |
+|---|---|---|---|---|---|
+| CAND-01 | ... | PER-01 | GOAL-01 | Q-03 | Ready for BRD |
 
-## 13. Decisions Log
+Per candidate: the problem (PAIN-xx), the evidence (SRC-xx), the constraints that apply (CON-xx), and, if not ready, what is missing. Readiness is `Ready for BRD` or `Needs discovery`.
+
+## 12. Decisions Log
 
 | ID | Decision | Made by (role) | Date | Evidence |
 |---|---|---|---|---|
 
-## 14. Assumptions Log
+## 13. Assumptions
 
-| ID | Assumption | Confidence | Impact if wrong | How to validate | Related question |
+| ID | Assumption | Confidence | Impact if wrong | Validate by | Question |
 |---|---|---|---|---|---|
-| A-01 | ... | Low/Med/High | ... | Ask <role> / data | Q-01 |
 
-## 15. Risks
+## 14. Open Questions
 
-| ID | Risk | Likelihood | Impact | Mitigation |
-|---|---|---|---|---|
+Say why it matters once: if an assumption covers the question, its *Impact if wrong* (§13) is the reason, so cite it (`A-01`) and don't repeat it here; add a short reason only for a question with no assumption.
 
-## 16. Open Questions
+| ID | Question | Ask (role) | Suggested answer | Assumption meanwhile | Blocks |
+|---|---|---|---|---|---|
 
-| ID | Question | Ask (role) | Why it matters | Suggested answer | Assumption meanwhile | Blocks |
-|---|---|---|---|---|---|---|
-| Q-01 | ... | Owner | ... | ... | A-01 or — | CAND-01 |
+## Optional sections (include only when they apply)
 
-## 17. Glossary (customer's terms)
+**Risks** — only risks that would change a decision: `| ID | Risk | Likelihood / impact | Mitigation |`.
 
-| Term (as the customer uses it) | Meaning | Evidence |
-|---|---|---|
+**Glossary** — only customer terms a reader wouldn't know: `| Term (as the customer uses it) | Meaning | Evidence |`. Downstream documents reuse this vocabulary.
 
-## Appendix A: Interview Record
-For each round, the date, participant (role), and a summary of the questions and answers. Include it only when interviews took place.
+**Appendix A: Interview record** — `full` detail only, or when the user asks: for each round, the date, participant (role) and a summary of the questions and answers. By default the sources, findings and Decisions Log carry this.
+
+Omitted (not applicable): <section names>
 ````
