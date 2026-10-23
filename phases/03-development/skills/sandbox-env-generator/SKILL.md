@@ -1,6 +1,6 @@
 ---
 name: sandbox-env-generator
-description: Generate a short-lived cloud sandbox (Terraform on AWS/Azure/GCP, or AWS CDK — following what the project already uses) and/or a local dev environment (Docker Compose + devcontainer) for demos, PoCs and integration testing, sized from the SDD, estimate and customer landscape. Safe by default — smallest sizes, isolated, no public data stores, mandatory owner/expiry tags, a budget alert, a scheduled teardown, synthetic seed data, secrets by reference only — with one-command up/down and an environment note (owner, expiry, cost per day from a dated source or TBD). Writes files only; runs read-only validate/plan after your go-ahead; never applies, deploys or destroys. Run only when explicitly invoked with /sandbox-env-generator.
+description: Generate a short-lived cloud sandbox (Terraform on AWS/Azure/GCP, or AWS CDK — following what the project already uses) and/or a local dev environment (Docker Compose + devcontainer) for demos, PoCs and integration testing, sized from the SDD, estimate and customer landscape. Safe by default — smallest sizes, isolated, no public data stores, mandatory owner/expiry tags, a budget alert, a scheduled teardown, synthetic seed data, secrets by reference only — with one-command up/down and an environment note (owner, expiry, cost per day from a dated source or TBD). Writes files only; runs read-only validate/plan after your go-ahead; never applies, deploys or destroys. Crisp by default: each fact once, no padding. Run only when explicitly invoked with /sandbox-env-generator.
 disable-model-invocation: true
 argument-hint: "<what for: demo | poc | integration> [cloud | local | both] [aws | azure | gcp] [expires: YYYY-MM-DD] [owner: role] [refs: SDD/EST/LAND]"
 ---
@@ -68,7 +68,7 @@ From the SDD, list each component and decide: included (with the sandbox size), 
 - **Cloud:** provider and default tags; the components at sandbox size; networking with private data stores; secrets generated or referenced; a budget with an alert; outputs (URLs, names, never secrets); the teardown job; a separate state.
 - **Local:** services with pinned images, health checks, named volumes, ports on `127.0.0.1`; the app with live reload; a devcontainer; synthetic seed scripts; `.env.example`.
 - **Scripts:** one command up, one command down, each printing what it will do.
-- **Environment note:** follow `references/sandbox-note-template.md`.
+- **Environment note:** follow `references/sandbox-note-template.md` and `references/concise-writing.md`: a short note, each fact once (what is in it, what differs from production, how to start and destroy it), no padding.
 
 ### 5. Validate
 
@@ -84,6 +84,7 @@ Ask in one batch: account and region, owner, expiry, budget and alert recipient,
 - **Small, isolated, tagged;** budget and teardown present.
 - **No secrets, no real data, no `latest`, no `timestamp()` expiry.**
 - **Validation recorded.**
+- **Concise:** each fact is stated once, sections that don't apply are omitted, narrative is within its caps. Run `python3 scripts/doc_stats.py <the document>` and look at the section sizes and repeated definitions.
 
 ### 8. Report back
 
@@ -94,3 +95,4 @@ Ask in one batch: account and region, owner, expiry, budget and alert recipient,
 - the validation result, and the exact commands to plan, apply and destroy
 - suspicious or sensitive content found
 - open questions
+- the document's word count

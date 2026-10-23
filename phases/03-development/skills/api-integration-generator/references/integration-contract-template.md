@@ -7,9 +7,9 @@
 |---|---|
 | Contract ID | INT-<provider> |
 | Status | Draft — pending approval / Approved (<who>, <date>) / Contract only |
+| Detail level | brief / standard / full |
 | Source | <OpenAPI file/URL + version / docs URL(s) retrieved <date> / description (file, author role, date)> |
 | Serves | SDD API-xx, COMP-xx · TASK-xx · BRD FR-xx |
-| Project | <language/framework>, HTTP client <lib>, tests <runner + mocking lib> |
 | Official SDK | <name/version, maintained? recommended?> / none found |
 
 ## 1. Scope

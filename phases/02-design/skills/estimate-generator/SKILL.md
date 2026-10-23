@@ -1,8 +1,8 @@
 ---
 name: estimate-generator
-description: Estimate a design. Turn a Solution Design Document (HLD/LLD, architecture diagrams) into a story-point work breakdown, a delivery forecast, an infrastructure cost estimate (cloud or on-prem) and a delivery risk assessment, traceable to the design's components and the BRD's requirements. Run only when explicitly invoked with /estimate-generator.
+description: Estimate a design. Turn a Solution Design Document (HLD/LLD, architecture diagrams) into a story-point work breakdown, a delivery forecast, an infrastructure cost estimate (cloud or on-prem) and a delivery risk assessment, traceable to the design's components and the BRD's requirements. Crisp by default: each fact once, no padding, detail level brief, standard (default) or full. Run only when explicitly invoked with /estimate-generator.
 disable-model-invocation: true
-argument-hint: "[SDD path or ref (e.g. SDD-42) | design doc / architecture diagram file]"
+argument-hint: "[SDD path or ref (e.g. SDD-42) | design doc / architecture diagram file] [detail: brief | standard | full]"
 ---
 
 # Estimate Generator
@@ -34,6 +34,7 @@ Estimates fail on hidden assumptions: an unstated velocity, a guessed price, an 
 - **Don't pad silently.** Contingency is a separate, visible line with its reason. It's not hidden inside item estimates.
 - **Don't leave oversized items.** Use the Fibonacci scale `1, 2, 3, 5, 8, 13`. Anything bigger is split. If it can't be split because it's too unknown, add a time-boxed **spike** `WI-` and give the item a provisional range.
 - **Don't change the design or the requirements.** If the estimate reveals that a requirement or design choice is too costly or risky for the budget or deadline, report it as a risk or open question with the numbers. Don't re-scope it yourself.
+- **Don't restate the design.** Work items cite the SDD elements (`COMP-`, `API-`) they cover; don't re-describe them, and keep the basis and assumptions in one place.
 
 ## Workflow
 
@@ -73,6 +74,8 @@ Before writing, ask the user in one batch, most important first. That's usually 
 
 ### 5. Write the estimate
 
+Apply `references/concise-writing.md` throughout: each fact once, tables over prose, no padding; the `detail` level sets how much goes in. If the user didn't give one and you can ask, recommend a level from the context (brief for a demo or small change, standard for most work, full for a contract or hand-off); if you can't ask, use standard and say so.
+
 Read `references/estimate-template.md` and follow its structure and conventions.
 
 - **Totals:** sum points by priority (Must/Should/Could) and give a points range (the sum of low-confidence ranges).
@@ -87,6 +90,7 @@ Read `references/estimate-template.md` and follow its structure and conventions.
 - **Sources:** every velocity, price and unit cost cites its source (user, a document, a pricing page with date) or is `TBD`. Every assumption it rests on is logged.
 - **Sums:** totals add up, and the forecast arithmetic is shown.
 - **Uncertainty:** every `Proposed` ADR and open SDD question that affects scope is reflected in a risk, a confidence level or an open question.
+- **Concise:** each fact is stated once, sections that don't apply are omitted, narrative is within its caps. Run `python3 scripts/doc_stats.py <the document>` and look at the section sizes and repeated definitions.
 
 ### 7. Save
 
@@ -96,4 +100,4 @@ Read `references/estimate-template.md` and follow its structure and conventions.
 
 ### 8. Report back
 
-In chat, keep it short: the file path, the total points (and range), the forecast in sprints against the deadline (or TBD and why), the monthly and annual infrastructure cost (or which parts are TBD), the delivery risk rating with its top 3 drivers, the assumptions not yet confirmed, and the open questions that would most tighten the estimate. Remind the user the points are a draft for team refinement. Don't paste the document.
+In chat, keep it short: the file path, the total points (and range), the forecast in sprints against the deadline (or TBD and why), the monthly and annual infrastructure cost (or which parts are TBD), the delivery risk rating with its top 3 drivers, the assumptions not yet confirmed, and the open questions that would most tighten the estimate. Remind the user the points are a draft for team refinement. Don't paste the document. Include the document's word count.

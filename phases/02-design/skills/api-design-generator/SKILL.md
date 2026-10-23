@@ -1,8 +1,8 @@
 ---
 name: api-design-generator
-description: Design an API that this project exposes — from the SDD's API interfaces and the BRD's domain model — as an API design document (consumers, auth and key-rotation strategy, rate limits and quotas, error model and code catalogue, versioning and deprecation, idempotency, pagination, webhooks/events, security, gateway integration notes) plus a valid OpenAPI 3.1 spec. Uses the domain's exact names, never invents limits/SLAs/numbers, and stays consistent with the SDD and the shared API conventions. Run only when explicitly invoked with /api-design-generator.
+description: Design an API that this project exposes — from the SDD's API interfaces and the BRD's domain model — as an API design document (consumers, auth and key-rotation strategy, rate limits and quotas, error model and code catalogue, versioning and deprecation, idempotency, pagination, webhooks/events, security, gateway integration notes) plus a valid OpenAPI 3.1 spec. Uses the domain's exact names, never invents limits/SLAs/numbers, and stays consistent with the SDD and the shared API conventions. Crisp by default: each fact once, no padding, detail level brief, standard (default) or full. Run only when explicitly invoked with /api-design-generator.
 disable-model-invocation: true
-argument-hint: "<SDD ref or path> [audience: internal | partner | public] [gateway: aws | kong | apigee | azure | none]"
+argument-hint: "<SDD ref or path> [audience: internal | partner | public] [gateway: aws | kong | apigee | azure | none] [detail: brief | standard | full]"
 ---
 
 # API Design Generator
@@ -61,6 +61,7 @@ The SDD says *what* the system's interfaces do. This skill says *how the API is 
 - **Don't pick a gateway product.** Write vendor-neutral gateway notes. Add vendor-specific detail only for the gateway the project actually uses (from the SDD, the estimate or the user).
 - **Don't put secrets or real personal data in the spec.** Examples use `@example.com`, fake IDs and placeholder keys.
 - **Don't ship an invalid spec.** Validate it with an available linter (`npx @redocly/cli lint`, `spectral lint`, `swagger-cli validate`) if one is already installed or allowed. Otherwise at least parse it and check the references resolve. Say which check ran.
+- **Don't restate the SDD or BRD.** Each operation cites its `API-` ID and the rules it enforces; describe only what publishing adds (audience, auth, limits, errors, versioning).
 
 ## Workflow
 
@@ -81,6 +82,8 @@ Gather what you need before designing:
 - every NFR that sets a target (latency, availability, throughput).
 
 ### 3. Design the API
+
+Apply `references/concise-writing.md` throughout: each fact once, tables over prose, no padding; the `detail` level sets how much goes in. If the user didn't give one and you can ask, recommend a level from the context (brief for a demo or small change, standard for most work, full for a contract or hand-off); if you can't ask, use standard and say so.
 
 Follow `references/api-design-template.md`:
 
@@ -135,6 +138,7 @@ Then **wait for the answers**. If you can't ask, record assumptions, keep the nu
 - **Numbers:** none invented. TBDs are listed in Open Questions.
 - **Spec validity:** it parses, references resolve, and a linter ran if available. Examples are synthetic.
 - **Consistency:** it matches `api-conventions.md`, or the deviations are justified in the document.
+- **Concise:** each fact is stated once, sections that don't apply are omitted, narrative is within its caps. Run `python3 scripts/doc_stats.py <the document>` and look at the section sizes and repeated definitions.
 
 ### 7. Save
 
@@ -158,3 +162,4 @@ Give:
 - any design-change questions for the SDD;
 - the assumptions not yet confirmed;
 - the top open questions.
+- the document's word count

@@ -1,8 +1,8 @@
 ---
 name: backlog-generator
-description: Turn a BRD, SDD and estimate into an INVEST backlog — user stories with typed child tasks (Frontend, Backend, Database, E2E/Playwright, Infra, Spike) and enablers, each with 2–4 testable acceptance criteria and sized at half a day or less — plus a wave plan showing dependencies, sequence, parallel work, critical path and wave exit criteria. Optionally creates GitHub Issues after preview and confirmation. Run only when explicitly invoked with /backlog-generator.
+description: Turn a BRD, SDD and estimate into an INVEST backlog — user stories with typed child tasks (Frontend, Backend, Database, E2E/Playwright, Infra, Spike) and enablers, each with 2–4 testable acceptance criteria and sized at half a day or less — plus a wave plan showing dependencies, sequence, parallel work, critical path and wave exit criteria. Optionally creates GitHub Issues after preview and confirmation. Crisp by default: each fact once, no padding, detail level brief, standard (default) or full. Run only when explicitly invoked with /backlog-generator.
 disable-model-invocation: true
-argument-hint: "[BRD/SDD/EST ref (e.g. 42) or paths | 'github' to also create GitHub Issues]"
+argument-hint: "[BRD/SDD/EST ref (e.g. 42) or paths | 'github' to also create GitHub Issues] [detail: brief | standard | full]"
 ---
 
 # Backlog Generator
@@ -58,6 +58,7 @@ Turn agreed requirements, design and estimate into work a developer can pick up:
 - **Don't re-estimate silently.** If the half-day tasks under a `WI-` add up to clearly more or less than its estimate, flag the difference. Don't change the estimate.
 - **Don't create GitHub Issues without an explicit go-ahead** given after the user has seen the preview. It's outward-facing and hard to undo in bulk.
 - **Don't rename domain terms.** Use the BRD and SDD names in titles and ACs (`Booking`, not `Reservation`).
+- **Don't restate upstream documents.** A story cites the BRD requirement, rule and SDD element IDs it implements instead of copying their text; its acceptance criteria add only the checks the cited ones don't already give.
 
 ## Workflow
 
@@ -111,6 +112,8 @@ Ask in one batch: team size and roles, whether to create GitHub Issues (and the 
 
 ### 6. Write the backlog
 
+Apply `references/concise-writing.md` throughout: each fact once, tables over prose, no padding; the `detail` level sets how much goes in. If the user didn't give one and you can ask, recommend a level from the context (brief for a demo or small change, standard for most work, full for a contract or hand-off); if you can't ask, use standard and say so.
+
 Follow `references/backlog-template.md`, with the issue bodies following `references/issue-templates.md`. Include a Mermaid dependency graph colour-coded or grouped by wave.
 
 ### 7. Check before saving
@@ -119,6 +122,7 @@ Follow `references/backlog-template.md`, with the issue bodies following `refere
 - **INVEST:** every issue passes, or its exception is explained. Each has 2–4 ACs and is sized `≤ ½ day` (stories are the sum of their tasks).
 - **Waves:** no issue depends on another issue in the same or a later wave. Every wave has exit criteria. The critical path is stated.
 - **Names:** domain terms match the BRD and SDD.
+- **Concise:** each fact is stated once, sections that don't apply are omitted, narrative is within its caps. Run `python3 scripts/doc_stats.py <the document>` and look at the section sizes and repeated definitions.
 
 ### 8. Save, then optionally create GitHub Issues
 
@@ -133,4 +137,4 @@ Follow `references/backlog-template.md`, with the issue bodies following `refere
 
 ### 9. Report back
 
-The path; the counts (stories, tasks by type, enablers, spikes); the number of waves, with each one's goal; the critical path; coverage gaps; any difference from the estimate's points; blocked tasks; unconfirmed assumptions; the top open questions; and the GitHub result, if issues were created. Don't paste the document.
+The path; the counts (stories, tasks by type, enablers, spikes); the number of waves, with each one's goal; the critical path; coverage gaps; any difference from the estimate's points; blocked tasks; unconfirmed assumptions; the top open questions; and the GitHub result, if issues were created. Don't paste the document. Include the document's word count.

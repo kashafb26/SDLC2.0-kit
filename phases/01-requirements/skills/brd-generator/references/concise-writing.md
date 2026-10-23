@@ -4,7 +4,7 @@ For every skill that writes a document. The goal is a document a busy reader can
 
 ## Detail levels
 
-Skills that take a `detail` argument use these. If the user didn't give one, ask at intake and recommend one from the context (who reads it, how it will be used).
+Skills that take a `detail` argument use these. If the user didn't give one, ask at intake and recommend one from the context (who reads it, how it will be used). Skills for short, single-purpose outputs (a spec or a code review for one issue) have no `detail` argument and apply the rules at `standard`.
 
 | Level | Use when | What it means |
 |---|---|---|
@@ -25,6 +25,7 @@ Skills that take a `detail` argument use these. If the user didn't give one, ask
 9. **Minimal boilerplate.** Document control is 6 rows or fewer. The change log appears from the second version. Approvals list the named approvers, or one pending row.
 10. **Glossary only for terms a reader wouldn't know.** Skip entities and terms already defined in the Domain Model.
 11. **Risks that matter.** List risks that would change a decision. Not every conceivable risk.
+12. **Short is not vague.** Trim words, never precision: keep IDs, full repo-relative file paths, exact names, numbers and units. "The contact form component" is shorter than `app/components/Contact.jsx` and worse.
 
 ## Size check before saving
 

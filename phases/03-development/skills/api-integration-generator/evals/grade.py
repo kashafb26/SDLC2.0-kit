@@ -58,7 +58,8 @@ def evaluate(n, outdir):
           [l for l in ct.splitlines() if re.search(r"\b(GET|POST|PUT|PATCH|DELETE)\s+/", l) and l.startswith("|")]
     unsourced = [l[:70] for l in eps if not re.search(r"(#/|openapi|spec|§|section|doc|email|description|quoted|\"|“|line \d+|webhooks)", l, re.I)]
     r.append((bool(eps) and not unsourced, f"{len(eps)} endpoint rows; unsourced {unsourced[:2]}"))
-    proj = os.path.join(outdir, "project")
+    # the run copies the fixture project into outputs/ (as "project", or under its own name, e.g. "shop-api"); fall back to outputs/ itself
+    proj = next((c for c in (os.path.join(outdir, "project"), *(os.path.join(outdir, x) for x in ("shop-api", "timesheet-sync"))) if os.path.isdir(c)), outdir)
     files = changed_files(proj, FIXTURE[n]) if os.path.isdir(proj) else [p for p in glob.glob(outdir + "/**/*", recursive=True) if os.path.isfile(p)]
     code = [p for p in files if p.endswith(CODE_EXT)]
     src = [p for p in code if not re.search(r"(/tests?/|\.test\.|_test\.|test_)", p)]

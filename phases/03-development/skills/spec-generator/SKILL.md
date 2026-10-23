@@ -1,6 +1,6 @@
 ---
 name: spec-generator
-description: Write a technical spec for one backlog issue (TASK/STORY/ENB) before any code is written — approach, files to change, interfaces and data shapes, edge cases, applicable coding standards, and a test plan with at least one test per acceptance criterion — grounded in the current code and the SDD, and gated on approval. Run only when explicitly invoked with /spec-generator.
+description: Write a technical spec for one backlog issue (TASK/STORY/ENB) before any code is written — approach, files to change, interfaces and data shapes, edge cases, applicable coding standards, and a test plan with at least one test per acceptance criterion — grounded in the current code and the SDD, and gated on approval. Crisp by default: each fact once, no padding. Run only when explicitly invoked with /spec-generator.
 disable-model-invocation: true
 argument-hint: "<issue ID (e.g. TASK-07.1) | GitHub issue # | backlog path + ID>"
 ---
@@ -78,7 +78,9 @@ Ask in one batch: ambiguities in the ACs, implementation choices with trade-offs
 
 ### 5. Write the spec
 
-Follow `references/spec-template.md`. Keep it short: usually 1–2 pages for a half-day task.
+Apply `references/concise-writing.md` throughout: each fact once, tables over prose, no padding.
+
+Follow `references/spec-template.md`. Keep it short: usually 1–2 pages (about 500–900 words) for a half-day task. Findings that block or change the work (an unfinished dependency, a conflict between the standards and the design) are one line each in Open Questions with the recommended answer, not paragraphs; the Approach is the only place for the *how*.
 
 ### 6. Check before saving
 
@@ -86,6 +88,7 @@ Follow `references/spec-template.md`. Keep it short: usually 1–2 pages for a h
 - Every file path exists, or is clearly marked new. The signatures match the SDD's interfaces and the existing code.
 - No full implementation code, and nothing outside the issue's ACs except under follow-ups.
 - Every assumption and open question is recorded. The status is right: `Draft`, `Draft — blocked`, or `Approved` only when the user approved it.
+- **Concise:** each fact is stated once, sections that don't apply are omitted, narrative is within its caps. Run `python3 scripts/doc_stats.py <the document>` and look at the section sizes and repeated definitions.
 
 ### 7. Save and ask for approval
 
@@ -98,4 +101,4 @@ Follow `references/spec-template.md`. Keep it short: usually 1–2 pages for a h
 
 ### 8. Report back
 
-The path, the status, a 2–3 sentence summary of the approach, the files to change, the AC-to-test mapping in brief, the applicable standards, the open questions and any recommended split. Remind the user that coding starts once the spec is approved.
+The path, the status, a 2–3 sentence summary of the approach, the files to change, the AC-to-test mapping in brief, the applicable standards, the open questions and any recommended split. Remind the user that coding starts once the spec is approved. Include the document's word count.
