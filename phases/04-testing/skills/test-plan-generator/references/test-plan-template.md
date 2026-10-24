@@ -7,11 +7,12 @@
 | Field | Value |
 |---|---|
 | Document ID | TEST-PLAN-<ref> |
-| Version / Status | 0.1 · Draft — pending QA and owner review |
-| Date | <YYYY-MM-DD> |
+| Version / status / date | 0.1 · Draft — pending QA and owner review · <YYYY-MM-DD> |
+| Detail level | brief / standard / full |
 | Traces to | BRD-<ref> vX · SDD-<ref> vX · EST-<ref> vX · BACKLOG-<ref> vX · STD vX (status of each) |
 
-**Change log** · **Approvals** (QA lead, product owner; once approved, IDs are permanent)
+Change log — add from the second version: `| Version | Date | Change |`.
+Approvals — one row per approver (QA lead, product owner; once approved, IDs are permanent): `| Name / role | Decision | Date |`, `Pending` until decided.
 
 ## 2. Scope
 ### 2.1 In Scope

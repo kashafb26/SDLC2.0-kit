@@ -37,7 +37,7 @@ def evaluate(n, t, fname, outdir):
     r.append((not blame, f"blame language in causes: {[b if isinstance(b, str) else b for b in blame][:2]}" if blame else "blameless causes"))
     ai = section(t, "action item")
     rows = [l for l in ai.splitlines() if re.match(r"\|\s*\**AI-\d+", l)]
-    bad = [l[:60] for l in rows if not (re.search(r"\b(Prevent|Detect|Mitigate|Process)\b", l, re.I) and re.search(r"\b(owner|QA|dev|engineer|lead|ops|on-call|product|SRE|DBA|DB admin|admin|support|manager|finance|operations)\b", l, re.I))]
+    bad = [l[:60] for l in rows if not (re.search(r"\b(Prevent|Detect|Mitigate|Process)\b", l, re.I) and re.search(r"\b(owner|QA|dev|developer|engineer|lead|ops|on-call|product|SRE|DBA|DB admin|admin|support|manager|finance|operations)\b", l, re.I))]
     r.append((bool(rows) and not bad, f"{len(rows)} AI rows; missing type/owner {bad[:2]}"))
     if n == "rca-relay-outage":
         imp = section(t, "impact")

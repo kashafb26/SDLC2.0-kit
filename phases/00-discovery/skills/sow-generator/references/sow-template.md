@@ -10,15 +10,16 @@ Both modes use the same structure. In **Scoping** mode, §6 may show options, an
 |---|---|
 | Document ID | SOW-<ref> |
 | Mode | Scoping / SoW |
+| Detail level | brief / standard / full |
 | Client | <client name / TBD (Q-xx)> |
 | Delivery organisation | <agency / consultancy> |
-| Version / Status | 0.1 · Draft — not for signature |
-| Date | <YYYY-MM-DD> |
+| Version / status / date | 0.1 · Draft — not for signature · <YYYY-MM-DD> |
 | Traces to | DISC-<slug> vX · BRD-<ref> vX · SDD-<ref> vX · EST-<ref> vX (as available, with status) |
 | Governing agreement | MSA / contract <ref, date> or TBD (Q-xx) |
 | Commercials | Per separate commercial proposal <ref> (not in this document) |
 
-**Change log** · **Approvals / signatures** (client and delivery signatories; "Pending")
+Change log — add from the second version: `| Version | Date | Change |`.
+Signatures — one row per signatory (client and delivery; once signed, IDs are permanent): `| Name / role | Decision | Date |`, `Pending` until signed.
 
 ## 2. Background
 The client's situation and why this engagement exists (from discovery).

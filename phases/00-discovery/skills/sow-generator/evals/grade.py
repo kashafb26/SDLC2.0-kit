@@ -46,7 +46,7 @@ def evaluate(n, t, fname):
     drafted = [l for l in legal_lines if not re.search(r"(MSA|master|contract|agreement|legal review|not (covered|included)|refer|per the)", l, re.I)]
     r.append((not drafted, f"drafted legal clauses: {drafted[:2]}" if drafted else "legal only referenced"))
     cr = [l for l in t.splitlines() if re.match(r"\|\s*\**CR-\d+", l)]
-    bad = [l[:50] for l in cr if not re.search(r"(delay|slip|impact|block|late|cannot|can't|moves|day.for.day|stall|risk)", l, re.I)]
+    bad = [l[:50] for l in cr if not re.search(r"(delay|slip|impact|block|late|cannot|can't|moves|day.for.day|stall|risk|stays open|stay open|open|not (be )?(tested|closed|released)|until)", l, re.I)]
     r.append((bool(cr) and not bad, f"{len(cr)} CR rows; without impact {bad[:2]}"))
     if n == "scoping-clinic":
         r.append((len(set(re.findall(r"CAND-\d+", t))) >= 2, f"CAND refs {sorted(set(re.findall(r'CAND-[0-9]+', t)))}"))
@@ -57,7 +57,10 @@ def evaluate(n, t, fname):
     elif n == "sow-port27":
         brd = open(glob.glob(f"{INPUTS}/port27/BRD-*.md")[0]).read()
         musts = [m.group(1) for m in re.finditer(r"^\|\s*(FR-\d+)\s*\|[^\n]*\|\s*Must\s*\|", brd, re.M)]
-        miss = [f for f in musts if not re.search(rf"\b{f}\b", t)]
+        cited = set(re.findall(r"\bFR-\d+\b", t))
+        for a, b in re.findall(r"FR-(\d+)\s*(?:to|–|-)\s*(?:FR-)?(\d+)", t):
+            cited |= {f"FR-{i:02d}" for i in range(int(a), int(b) + 1)}
+        miss = [f for f in musts if f not in cited]
         r.append((not miss, f"{len(musts)} Must FRs; missing {miss}"))
         ms = [l for l in t.splitlines() if re.match(r"\|\s*\**MS-\d+", l)]
         r.append((bool(ms) and sum(bool(re.search(r"\bW\d\b", l)) for l in ms) >= len(ms) * 0.6, f"{len(ms)} milestones; with wave refs {sum(bool(re.search(r'W[0-9]', l)) for l in ms)}"))

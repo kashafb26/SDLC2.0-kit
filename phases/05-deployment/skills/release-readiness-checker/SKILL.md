@@ -1,6 +1,6 @@
 ---
 name: release-readiness-checker
-description: Decide whether a release is ready to ship — an evidence-based go/no-go report that checks the test plan's exit criteria (or sensible defaults) against actual test results, CI checks, open defects, code reviews, document approvals and the runbook, marks anything without proof "Not evidenced", and includes user-facing and internal release notes. Can create a DRAFT GitHub release only after an explicit go-ahead. Run only when explicitly invoked with /release-readiness-checker.
+description: Decide whether a release is ready to ship — an evidence-based go/no-go report that checks the test plan's exit criteria (or sensible defaults) against actual test results, CI checks, open defects, code reviews, document approvals and the runbook, marks anything without proof "Not evidenced", and includes user-facing and internal release notes. Can create a DRAFT GitHub release only after an explicit go-ahead. Crisp by default: each fact once, no padding. Run only when explicitly invoked with /release-readiness-checker.
 disable-model-invocation: true
 argument-hint: "<version (e.g. v1.1.0)> [ref] [evidence paths: test results, defects, CI]"
 ---
@@ -49,6 +49,7 @@ Answer one question with evidence: **is this release ready to ship?** Release de
 - **Don't let release notes overclaim.** User-facing notes describe what users can now do, in their terms, and never mention unreleased or failing features. Known issues are listed honestly.
 - **Don't publish anything.** A draft GitHub release is the only outward action, and only after you've seen the notes and given an explicit go-ahead. Never publish, tag a final release, merge or deploy.
 - **Don't copy secrets or personal data** from logs, defects or CI output into the report.
+- **Don't repeat evidence.** State each criterion's evidence once in the criteria table; the verdict and release notes cite criterion IDs.
 
 ## Default criteria (when there is no test plan)
 
@@ -135,7 +136,11 @@ Ask in one batch: missing evidence, risk acceptances (waivers), and the scope or
 
 ### 7. Write the report
 
+Apply `references/concise-writing.md` throughout: each fact once, tables over prose, no padding.
+
 Follow `references/readiness-template.md`.
+
+Before saving, run `python3 scripts/doc_stats.py <the report>`; each criterion's evidence is stated once and the release notes don't repeat the criteria table.
 
 ### 8. Save, and optionally draft the GitHub release
 
@@ -158,3 +163,4 @@ Follow `references/readiness-template.md`.
 - **Draft release status.**
 
 Don't paste the whole report.
+- the document's word count

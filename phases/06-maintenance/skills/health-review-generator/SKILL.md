@@ -1,8 +1,8 @@
 ---
 name: health-review-generator
-description: Run a periodic health review of a project and its SDLC documents — documentation drift (BRD/SDD/standards/backlog/tests/runbook vs the code and vs each other: stale statuses, contradictions, broken traces, documented-but-missing or built-but-undocumented behaviour) and dependency/security health (read-only audits for vulnerable, outdated or unmaintained packages and runtimes) — into a prioritised, evidence-cited findings register with backlog-ready recommendations. Optionally creates GitHub issues after preview and go-ahead. Run only when explicitly invoked with /health-review-generator.
+description: Run a periodic health review of a project and its SDLC documents — documentation drift (BRD/SDD/standards/backlog/tests/runbook vs the code and vs each other: stale statuses, contradictions, broken traces, documented-but-missing or built-but-undocumented behaviour) and dependency/security health (read-only audits for vulnerable, outdated or unmaintained packages and runtimes) — into a prioritised, evidence-cited findings register with backlog-ready recommendations. Optionally creates GitHub issues after preview and go-ahead. Crisp by default: each fact once, no padding, detail level brief, standard (default) or full. Run only when explicitly invoked with /health-review-generator.
 disable-model-invocation: true
-argument-hint: "[project path] [scope: 'drift' | 'deps' | both] [ref or docs paths]"
+argument-hint: "[project path] [scope: 'drift' | 'deps' | both] [ref or docs paths] [detail: brief | standard | full]"
 ---
 
 # Health Review Generator
@@ -46,6 +46,7 @@ Drift is the failure mode of document-driven lifecycles. A design that says the 
 - **Don't duplicate the built-in reviews.** For line-level code quality, security or simplification, recommend `/code-review`, `/security-review` or `/simplify` rather than reproducing them.
 - **Don't pad the register.** Merge duplicates, group repeated instances under one finding with a count, and skip trivia. A short list of findings that matter beats a long list nobody acts on.
 - **Don't create GitHub issues without an explicit go-ahead** after you've seen the preview.
+- **One finding per issue.** A drift between two documents, or between a document and the code, is a single finding with both sides, not one per place it shows up.
 
 ## Checks
 
@@ -117,6 +118,8 @@ Ask in one batch: which side is authoritative in each contradiction, whether gap
 
 ### 5. Write the review
 
+Apply `references/concise-writing.md` throughout: each fact once, tables over prose, no padding; the `detail` level sets how much goes in. If the user didn't give one and you can ask, recommend a level from the context (brief for a demo or small change, standard for most work, full for a contract or hand-off); if you can't ask, use standard and say so.
+
 Follow `references/health-template.md`.
 
 ### 6. Check before saving
@@ -126,6 +129,7 @@ Follow `references/health-template.md`.
 - **Planned work:** it isn't reported as drift.
 - **Changes:** nothing was modified.
 - **Duplicates:** they're grouped.
+- **Concise:** each fact is stated once, sections that don't apply are omitted, narrative is within its caps. Run `python3 scripts/doc_stats.py <the document>` and look at the section sizes and repeated definitions.
 
 ### 7. Save, and optionally create issues
 
@@ -145,3 +149,4 @@ Follow `references/health-template.md`.
 - earlier findings or `AI-` items resolved or still open
 - the open questions, with who decides
 - suggested follow-ups (which skill revises which document, plus `/code-review` or `/security-review` for deeper checks)
+- the document's word count

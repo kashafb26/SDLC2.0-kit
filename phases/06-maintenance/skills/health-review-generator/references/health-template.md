@@ -8,6 +8,7 @@
 | Review ID | HEALTH-<YYYY-MM-DD> |
 | Scope | Drift / Dependencies / both · documents reviewed (with versions) · code at <commit> |
 | Previous review | HEALTH-<date> / none |
+| Detail level | brief / standard / full |
 | Checks run | `npm audit --json` (ok / failed: reason) · `npm outdated --json` (…) · … |
 
 ## 1. Summary

@@ -11,6 +11,7 @@
 | Date / duration | <start → end, UTC> · impact duration <…> |
 | Systems | COMP-xx, release <version>, environment |
 | Authors / reviewers | <roles> |
+| Detail level | brief / standard / full |
 
 ## 1. Summary
 3–5 plain-language sentences: what happened, who was affected, how it was fixed, and the main lesson.
