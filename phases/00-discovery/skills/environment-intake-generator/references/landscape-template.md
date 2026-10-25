@@ -7,13 +7,13 @@
 | Field | Value |
 |---|---|
 | Document ID | LAND-<ref> |
-| Version | 0.1 |
-| Status | Draft — pending review |
-| Date | <YYYY-MM-DD> |
+| Version / status / date | 0.1 · Draft — pending review · <YYYY-MM-DD> |
+| Detail level | brief / standard / full |
 | Traces to | DISC-<slug> · SOW-<ref> (if any) |
 | Sources | SRC-01 <document/email/interview, date> … |
 
-**Change log** · **Approvals** (customer IT / security contact, engagement lead)
+Change log — add from the second version: `| Version | Date | Change |`.
+Approvals — one row per approver (customer IT / security contact, engagement lead; once approved, IDs are permanent): `| Name / role | Decision | Date |`, `Pending` until decided.
 
 ## 2. Summary
 3–5 sentences: what's in the environment, the biggest constraint, and the access item that will take longest.

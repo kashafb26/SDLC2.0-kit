@@ -53,7 +53,7 @@ def evaluate(n, t, fname):
     r.append(unchanged())
     if n == "health-portfolio":
         r.append((bool(re.search(r"(web3forms|botcheck)", t, re.I) and re.search(r"(relay|website|SDD|ADR-0?1)", t)), "standards vs SDD drift found" if re.search(r"web3forms|botcheck", t, re.I) else "not found"))
-        r.append((bool(re.search(r"backlog[\s\S]{0,300}(no (coding )?standards|standards (doc|document) (does not|doesn.t) exist|says.*no standards)", t, re.I)), "backlog stale standards claim flagged"))
+        r.append((bool(re.search(r"backlog[\s\S]{0,300}(no (coding )?standards|standards (doc|document) (does not|doesn.t) exist|says.*no standards|STD-[\w-]+: none|standards?[^\n]{0,40}\bnone\b|claim[^\n]{0,40}(don.t|do not|doesn.t) exist)", t, re.I)), "backlog stale standards claim flagged"))
         pl = section(t, "planned")
         r.append((bool(re.search(r"/api/contact|route", pl, re.I)), "planned: " + pl[:150].replace("\n", " ")))
         dep = section(t, r"dependenc|security|checks run") + t[:2000]

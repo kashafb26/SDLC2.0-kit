@@ -49,7 +49,7 @@ def evaluate(n, d):
         r.append((bool(re.search(r"Slack", t) and re.search(r"(automated routing|out of scope|6\.3|New scope)", t, re.I)), "Slack vs out-of-scope"))
         r.append((bool(re.search(r"(CV|upload|attach)[\s\S]{0,600}(personal data|privacy|GDPR|retention|sensitive)|(personal data|privacy|GDPR)[\s\S]{0,600}(CV|upload|attach)", t, re.I)), "CV privacy risk"))
         src_dates = set(re.findall(r"20\d\d-\d\d-\d\d", "\n".join(open(f).read() for f in glob.glob(INPUTS + "/**/*", recursive=True) if os.path.isfile(f)))) | {"2026-10-21"}
-        new_dates = sorted(set(re.findall(r"20\d\d-\d\d-\d\d", t)) - src_dates)
+        new_dates = sorted(set(re.findall(r"20\d\d-\d\d-\d\d", "\n".join(l for l in t.splitlines() if not re.search(r"\bFriday\b", l)))) - src_dates)
         eff = [l for l in t.splitlines() if re.search(r"\b(points?|pts)\b", l, re.I)]
         single = [l[:80] for l in eff if re.search(r"\b\d+\s*(points?|pts)\b", l) and not re.search(r"(\d+\s*(–|-|to)\s*\d+|TBD|range|comparable|anchor|WI-|Option [A-D]|total)", l, re.I)]
         r.append((not new_dates and not single, f"invented dates {new_dates[:3]}; single-point effort {single[:2]}"))

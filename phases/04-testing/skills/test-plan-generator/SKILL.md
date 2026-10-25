@@ -1,8 +1,8 @@
 ---
 name: test-plan-generator
-description: Write a release-level test plan from the BRD, SDD, estimate, backlog and coding standards — scope, risk-based strategy, test levels (unit/component/API/E2E and the NFR types the requirements call for), environments and test data, entry/exit criteria per wave and for release, defect management, schedule and roles — traced to every AC and NFR. Run only when explicitly invoked with /test-plan-generator.
+description: Write a release-level test plan from the BRD, SDD, estimate, backlog and coding standards — scope, risk-based strategy, test levels (unit/component/API/E2E and the NFR types the requirements call for), environments and test data, entry/exit criteria per wave and for release, defect management, schedule and roles — traced to every AC and NFR. Crisp by default: each fact once, no padding, detail level brief, standard (default) or full. Run only when explicitly invoked with /test-plan-generator.
 disable-model-invocation: true
-argument-hint: "<ref (e.g. 42) | BRD/SDD/BACKLOG paths>"
+argument-hint: "<ref (e.g. 42) | BRD/SDD/BACKLOG paths> [detail: brief | standard | full]"
 ---
 
 # Test Plan Generator
@@ -47,6 +47,7 @@ Decide **how we'll prove the release meets its requirements**: what gets tested,
 - **Don't assume environments, keys or tools exist.** Each environment, third-party sandbox or test key, and test tool needs a source (SDD, standards, codebase) or a question. Proposing a new tool (e.g. a load-testing tool) needs a question and must follow the standards' dependency rules.
 - **Don't use real personal data in test data.** Use synthetic data only, such as `@example.com` addresses and reserved phone ranges. Name the masking approach if production-like data is unavoidable.
 - **Don't write test cases here.** The plan sets the strategy and criteria. Detailed steps belong in `test-case-generator`.
+- **Don't restate requirements.** Scope, risks and criteria cite story, `FR-`, `NFR-` and `RULE-` IDs; the plan says how they're tested, not what they say.
 
 ## Workflow
 
@@ -86,6 +87,8 @@ Ask in one batch: environments and keys, tools, NFR targets, the release date, w
 
 ### 4. Write the plan
 
+Apply `references/concise-writing.md` throughout: each fact once, tables over prose, no padding; the `detail` level sets how much goes in. If the user didn't give one and you can ask, recommend a level from the context (brief for a demo or small change, standard for most work, full for a contract or hand-off); if you can't ask, use standard and say so.
+
 Follow `references/test-plan-template.md`. Keep it decision-focused: a reader should see quickly what's tested how, and when the release is good enough.
 
 ### 5. Check before saving
@@ -95,6 +98,7 @@ Follow `references/test-plan-template.md`. Keep it decision-focused: a reader sh
 - **Sources:** every environment, key and tool has a source or a question.
 - **Exit criteria:** they're measurable (counts, severities, named checks), not "quality is good".
 - **Data:** test data is synthetic.
+- **Concise:** each fact is stated once, sections that don't apply are omitted, narrative is within its caps. Run `python3 scripts/doc_stats.py <the document>` and look at the section sizes and repeated definitions.
 
 ### 6. Save
 
@@ -104,4 +108,4 @@ Follow `references/test-plan-template.md`. Keep it decision-focused: a reader sh
 
 ### 7. Report back
 
-The path; the scope (features and NFRs); the risk areas, with their depth; the levels and tools (noting which are proposed); the environment and data prerequisites that are still open; the release exit criteria; assumptions not yet confirmed; the top open questions. Suggest `/test-case-generator` as the next step.
+The path; the scope (features and NFRs); the risk areas, with their depth; the levels and tools (noting which are proposed); the environment and data prerequisites that are still open; the release exit criteria; assumptions not yet confirmed; the top open questions. Suggest `/test-case-generator` as the next step. Include the document's word count.

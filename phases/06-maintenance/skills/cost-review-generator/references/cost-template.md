@@ -12,6 +12,7 @@
 | Account data | <MCP server / CLI, account or subscription, date range — or Not checked (reason)> |
 | Price sources | <URL of pricing page / API / calculator, region, retrieved YYYY-MM-DD> — or **Price lookup: Not checked** (reason; savings stay TBD) |
 | Previous review | COST-<date> / none |
+| Detail level | brief / standard / full |
 
 ## 1. Summary
 | Area | Findings | Sized saving (per month) | Confidence |

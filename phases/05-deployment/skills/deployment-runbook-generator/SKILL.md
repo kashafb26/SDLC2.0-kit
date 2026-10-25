@@ -1,6 +1,6 @@
 ---
 name: deployment-runbook-generator
-description: Write a deployment runbook for a release, sized to the project — from a one-page checklist for auto-deploy-on-merge apps to a full runbook for releases with migrations, infrastructure, integrations or on-prem steps — with pre-deploy checks, ordered steps each with verification and rollback, config/env vars by name only, rollback triggers and plan, post-deploy smoke checks traced to test cases, monitoring/hypercare and communication, plus an optional change-request block. Never executes anything. Run only when explicitly invoked with /deployment-runbook-generator.
+description: Write a deployment runbook for a release, sized to the project — from a one-page checklist for auto-deploy-on-merge apps to a full runbook for releases with migrations, infrastructure, integrations or on-prem steps — with pre-deploy checks, ordered steps each with verification and rollback, config/env vars by name only, rollback triggers and plan, post-deploy smoke checks traced to test cases, monitoring/hypercare and communication, plus an optional change-request block. Never executes anything. Crisp by default: each fact once, no padding. Run only when explicitly invoked with /deployment-runbook-generator.
 disable-model-invocation: true
 argument-hint: "<version or ref> [target env] ['change request']"
 ---
@@ -62,6 +62,7 @@ State the chosen size and why at the top. Don't pad a Lite release with Full sec
 - **Don't copy secrets.** Name environment variables and secrets (e.g. `TURNSTILE_SECRET_KEY`), say where they're set, and never include values.
 - **Don't change the design.** If the SDD's rollout or rollback approach is missing or unsafe, raise it as a question or risk. Don't silently redesign it.
 - **Don't add change-management bureaucracy unless asked.** Include the change-request block only when the user asks for it or the organisation requires it.
+- **Don't repeat steps per environment.** Write the steps once and put environment differences in a small table or in the step's note.
 
 ## Workflow
 
@@ -119,6 +120,8 @@ Then **wait for the answers**. If you can't ask, use placeholders and assumption
 
 ### 5. Write the runbook
 
+Apply `references/concise-writing.md` throughout: each fact once, tables over prose, no padding.
+
 Follow `references/runbook-template.md`, using only the sections the chosen size needs.
 
 ### 6. Check before saving
@@ -129,6 +132,7 @@ Follow `references/runbook-template.md`, using only the sections the chosen size
 - **Smoke checks:** they trace to TCs or ACs where these exist.
 - **Size:** the size matches the release, and nothing is padded.
 - **Change request:** included only if asked.
+- **Concise:** each fact is stated once, sections that don't apply are omitted, narrative is within its caps. Run `python3 scripts/doc_stats.py <the document>` and look at the section sizes and repeated definitions.
 
 ### 7. Save
 
@@ -147,3 +151,4 @@ Include:
 - blocked steps and their questions;
 - prerequisites still open (access, keys, firewall, backups);
 - the suggestion to run `/release-readiness-checker` before deploying.
+- the document's word count

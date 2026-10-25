@@ -1,6 +1,6 @@
 # Handover Pack Template
 
-Write only the files whose audience exists. Each file starts with a short control block: title, version, date, release, status (`Draft — pending handover sign-off` until signed).
+**Default: one document, `HANDOVER-<ref>.md`.** Use the headings below as its numbered sections, in this order, writing only the parts whose audience exists; the control block appears once, at the top. **Split into files** (a folder with the index as `README.md`) only when the user asks or the audiences must receive different documents; then each file starts with a short control block: title, version, date, release, status (`Draft — pending handover sign-off` until signed). Either way the control block is a few rows: title, version and status, release, handed over by and to, support terms, sources.
 
 ## README.md (index, scope, checklist, sign-off)
 

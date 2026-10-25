@@ -1,8 +1,8 @@
 ---
 name: incident-rca-generator
-description: Write a blameless incident post-mortem / root-cause analysis from incident evidence (timeline notes, alerts, logs, chat, deploy history, runbook) — impact, evidence-cited timeline, detection and response, causal chain with each link proven or labelled a hypothesis, contributing factors, where the SDLC let it through, and action items traced back into the lifecycle (new test cases, ADR/BRD changes, runbook/monitoring fixes). Optionally creates GitHub issues for action items after preview and go-ahead. Run only when explicitly invoked with /incident-rca-generator.
+description: Write a blameless incident post-mortem / root-cause analysis from incident evidence (timeline notes, alerts, logs, chat, deploy history, runbook) — impact, evidence-cited timeline, detection and response, causal chain with each link proven or labelled a hypothesis, contributing factors, where the SDLC let it through, and action items traced back into the lifecycle (new test cases, ADR/BRD changes, runbook/monitoring fixes). Optionally creates GitHub issues for action items after preview and go-ahead. Crisp by default: each fact once, no padding, detail level brief, standard (default) or full. Run only when explicitly invoked with /incident-rca-generator.
 disable-model-invocation: true
-argument-hint: "<incident name/date> [evidence paths: notes, logs, chat, alerts]"
+argument-hint: "<incident name/date> [evidence paths: notes, logs, chat, alerts] [detail: brief | standard | full]"
 ---
 
 # Incident RCA Generator
@@ -44,6 +44,7 @@ Turn a production incident into learning that changes the system, not a document
 - **Don't copy secrets or personal data** from logs or chat. Redact emails, names of members of the public, tokens and keys (`a***@example.com`, `<secret redacted>`).
 - **Don't change systems.** No restarts, config changes or reruns. If it's useful, propose read-only queries that would gather more evidence.
 - **Don't create GitHub issues without an explicit go-ahead** given after you've seen the preview.
+- **List each event once.** The timeline is the only place events are narrated; the causal chain, contributing factors and actions cite timeline (`T-`) IDs.
 
 ## Workflow
 
@@ -104,6 +105,8 @@ Ask in one batch: missing impact numbers, unconfirmed hypotheses (and who can co
 
 ### 7. Write the RCA
 
+Apply `references/concise-writing.md` throughout: each fact once, tables over prose, no padding; the `detail` level sets how much goes in. If the user didn't give one and you can ask, recommend a level from the context (brief for a demo or small change, standard for most work, full for a contract or hand-off); if you can't ask, use standard and say so.
+
 Follow `references/rca-template.md`. Keep the summary readable by a non-technical stakeholder.
 
 ### 8. Check before saving
@@ -114,6 +117,7 @@ Follow `references/rca-template.md`. Keep the summary readable by a non-technica
 - No blame language. Roles, not people, appear in causes.
 - Every action item is specific, typed, owned and traced.
 - No secrets or personal data remain.
+- **Concise:** each fact is stated once, sections that don't apply are omitted, narrative is within its caps. Run `python3 scripts/doc_stats.py <the document>` and look at the section sizes and repeated definitions.
 
 ### 9. Save, and optionally create issues
 
@@ -137,3 +141,4 @@ Give:
 - the action items by type;
 - the open questions, with who should answer each;
 - the GitHub result, if any.
+- the document's word count

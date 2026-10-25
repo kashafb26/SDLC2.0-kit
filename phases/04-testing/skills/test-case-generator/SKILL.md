@@ -1,6 +1,6 @@
 ---
 name: test-case-generator
-description: Write detailed, traceable test cases (TC-) from BRD acceptance criteria, business rules, state transitions and NFRs plus backlog/task ACs and SDD error cases — positive, negative, boundary, state-transition and NFR cases with preconditions, synthetic test data, steps, specific expected results, priority, level and automation candidacy — with a coverage matrix and a CSV export for TestRail/Xray/Zephyr/Azure Test Plans. Run only when explicitly invoked with /test-case-generator.
+description: Write detailed, traceable test cases (TC-) from BRD acceptance criteria, business rules, state transitions and NFRs plus backlog/task ACs and SDD error cases — positive, negative, boundary, state-transition and NFR cases with preconditions, synthetic test data, steps, specific expected results, priority, level and automation candidacy — with a coverage matrix and a CSV export for TestRail/Xray/Zephyr/Azure Test Plans. Crisp by default: each fact once, no padding. Run only when explicitly invoked with /test-case-generator.
 disable-model-invocation: true
 argument-hint: "<ref | BRD/SDD/plan paths> [scope: STORY-/FR-/AC- IDs, 'rules', 'lifecycle'] [csv]"
 ---
@@ -67,6 +67,7 @@ Use the risk depth, from the test plan or derived as above. High-risk areas get 
 - **Don't rename the domain.** Use the BRD names (`Booking`, `Provisional`, `Waitlist Entry`).
 - **Don't use real personal data.** Use synthetic data only: `@example.com` or `.test` addresses, reserved phone numbers, and obviously fake names.
 - **Don't write automation code here.** Mark automation candidates and note the level; the code comes later.
+- **Don't restate requirements or repeat setup.** Cases cite the AC, rule or transition they check; shared preconditions and data are defined once and cited.
 
 ## Test case format
 
@@ -130,7 +131,7 @@ Give a recommendation for each. Then **wait for the answers**. If you can't ask,
 
 ### 4. Write the cases
 
-Structure the document per `references/test-cases-template.md`, and write each case in the format above, grouped by story, rule or lifecycle. Each case should:
+Structure the document per `references/test-cases-template.md` and apply `references/concise-writing.md`: each fact once, no padding. Write each case in the format above, grouped by story, rule or lifecycle. Test cases are long by nature because coverage sets their number, so the saving is in the wording: shared preconditions and data are defined once (as `ENV-`/`TD-` entries) and cited, steps are short, and no case restates a requirement. Each case should:
 
 - cover one condition;
 - give concrete, synthetic data;
@@ -146,8 +147,9 @@ Map every condition and requirement ID to its cases. Check:
 - **Coverage:** every AC in scope, every `RULE-` outcome and every `TR-` (valid ones, plus an invalid one where relevant) has at least one case.
 - **Boundaries:** each boundary has its below, on and above cases.
 - **Expected results:** none are vague; every one traces to a source or an assumption.
-- **Duplicates:** none.
+- **Duplicates:** none, and no precondition or data set is written out twice.
 - **Data:** all test data is synthetic.
+- **Concise:** run `python3 scripts/doc_stats.py <the document>` and look at repeated definitions and the section sizes.
 
 ### 6. Save, and export the CSV
 
@@ -157,4 +159,4 @@ Map every condition and requirement ID to its cases. Check:
 
 ### 7. Report back
 
-The path(s), the number of cases by level, type and priority, the coverage summary (ACs, rules and transitions covered, plus any gaps), the blocked cases and their questions, the automation candidates count, and the top open questions.
+The path(s), the number of cases by level, type and priority, the coverage summary (ACs, rules and transitions covered, plus any gaps), the blocked cases and their questions, the automation candidates count, and the top open questions. Include the document's word count.

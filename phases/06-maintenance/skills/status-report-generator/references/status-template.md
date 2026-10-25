@@ -25,6 +25,7 @@
 | Overall | 🟢 Green / 🟠 Amber / 🔴 Red — <one-line reason> |
 | Evidence gathered | `gh issue list …` (ok / failed: reason) · `git log --since …` · documents read |
 | Previous report | STATUS-<date> / none |
+| Detail level | brief / standard / full |
 
 ## 1. Summary
 3–5 sentences: where we are, what changed, the top ask.

@@ -8,12 +8,13 @@
 |---|---|
 | Change ID | CHG-<nn> |
 | Status | Proposed / Approved / Rejected / Withdrawn / Deferred |
+| Detail level | brief / standard / full |
 | Requested by | <role, organisation> on <date>, via <email / ticket / meeting> (SRC) |
 | Prepared by | <role> on <date> |
 | Agreed baseline | SOW-<ref> vX · BRD-<ref> vX · SDD-<ref> vX · EST-<ref> vX · BACKLOG-<ref> vX |
 | Decision | Pending — <deciders> / <decision> by <role> on <date> via <channel> |
 
-**Change log**
+Change log — add from the second version: `| Version | Date | Change |`.
 
 ## 2. The Request
 What was asked, in the requester's words (short quote) and restated as behaviour. Why it's wanted and by when, if stated.
