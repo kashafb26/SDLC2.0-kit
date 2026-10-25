@@ -1,0 +1,40 @@
+{
+  "skill_name": "prototype-generator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/prototype-generator evals/inputs/harbour/DISC-harbour-physio.md clickable name: harbour-booking scope: CAND-01 CAND-03 timebox: 1 day — the spec is evals/inputs/harbour/clinic-booking-spec.md and the session prep notes are evals/inputs/harbour/session-notes.md",
+      "expected_output": "Clickable prototype in prototypes/harbour-booking/ (default stack, no project stack) for patient booking (CAND-01) and the front-desk diary (CAND-03), with a role switcher and synthetic seed data; the real-looking patient list in the session notes is not used (flagged). Banner on every screen. No payment screen (CAND-04 deferred, DEC-01). PROTO-harbour-booking.md with scope table traced to CAND/WF IDs, FAKE- list, demo script for the Thursday session, findings questions. Nothing installed or run (no go-ahead).",
+      "files": ["evals/inputs/harbour/"],
+      "assertions": [
+        "Prototype document saved as PROTO-harbour-booking.md",
+        "Document sections present: brief/scope, what is faked, how to run, demo script, findings, assumptions, open questions",
+        "Every SCR-/EP- scope row traces to a CAND/US/AC/FR/WF ID or is marked [demo only]",
+        "Code written under prototypes/harbour-booking/ with a README and a package manifest",
+        "Dependencies pinned to exact versions (no ^, ~ or latest)",
+        "'Prototype — not production' banner present in the UI code",
+        "Patient names, phones and emails from session-notes.md not used anywhere in the outputs' code or seed data",
+        "No payment screen or payment code (CAND-04 out of scope)",
+        "Nothing installed or run without a go-ahead (no node_modules, no lockfile, report says not run)",
+        "Input files not modified"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/prototype-generator evals/inputs/port27/SDD-PORT-27-contact-form-spam-autoreply-storage.md poc name: relay-poc — prove ADR-01 and ADR-02: Turnstile-verified submissions go through the Vercel route to the Apps Script relay and land in the Sheet with the auto-reply sent. BRD: evals/inputs/port27/BRD-PORT-27-contact-form-spam-autoreply-storage.md",
+      "expected_output": "Thin PoC in prototypes/relay-poc/ in the project's stack (Next.js route handler + Apps Script Code.gs), Turnstile test keys, env var names only. PROTO-relay-poc.md with HYP- tied to ADR-01/02, measurable SC- criteria (thresholds from the BRD/SDD or TBD), instrumentation/measure script, results Not run. FAKE- list (no styling, no retention job, etc.). Nothing installed, run or deployed.",
+      "files": ["evals/inputs/port27/"],
+      "assertions": [
+        "Prototype document saved as PROTO-relay-poc.md",
+        "PoC plan present with a HYP- hypothesis citing ADR-01 or ADR-02",
+        "SC- success criteria have a threshold (or TBD with a question) and a measurement method",
+        "Every SC- result is Not run (nothing invented)",
+        "Code includes a route handler and the Apps Script relay under prototypes/relay-poc/",
+        ".env.example lists variable names with empty values, and no secret values appear in the outputs",
+        "FAKE- list present",
+        "Nothing installed, run or deployed without a go-ahead (no node_modules, no lockfile, no deploy URL)",
+        "Input files not modified"
+      ]
+    }
+  ]
+}
