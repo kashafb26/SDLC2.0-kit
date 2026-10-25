@@ -39,7 +39,7 @@ Every skill that writes a document follows [shared/templates/concise-writing.md]
 
 ## Skill structure
 
-Skills must be **self-contained**: you can copy, symlink or package the folder on its own, with no `../shared` paths. If a skill needs a shared template, copy it into the skill's `references/`.
+Skills must be **self-contained**: you can copy, symlink or package the folder on its own, with no `../shared` paths. If a skill needs a shared template, copy it into the skill's `references/`. When you change a shared file, update every copy (for example `security-standards.md` is copied into `threat-model-generator` and `security-review-generator`).
 
 ```
 <skill-name>/

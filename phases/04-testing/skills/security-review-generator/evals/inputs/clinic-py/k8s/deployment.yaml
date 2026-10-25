@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: clinic-api-config
+data:
+  DB_PATH: /data/clinic.db
+  DB_PASSWORD: "Clinic!2026pw"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: clinic-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: clinic-api }
+  template:
+    metadata:
+      labels: { app: clinic-api }
+    spec:
+      containers:
+        - name: api
+          image: registry.example.com/clinic-api:latest
+          ports: [{ containerPort: 8080 }]
+          envFrom:
+            - configMapRef: { name: clinic-api-config }
+          securityContext:
+            privileged: true
+            runAsUser: 0
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: clinic-api
+spec:
+  type: LoadBalancer
+  selector: { app: clinic-api }
+  ports: [{ port: 80, targetPort: 8080 }]

@@ -19,6 +19,7 @@ Answer one question with evidence: **is this release ready to ship?** Release de
   - **Backlog:** story and task status for the release scope.
   - **Document approvals:** the approval status of the BRD, SDD, backlog and test plan.
   - **Runbook:** the deployment runbook, if one exists.
+  - **Security review** (optional): the latest `SECREVIEW-` with its security gate (Go, Go with conditions, No-go) from `security-review-generator`.
   - **Release notes source:** the merged PRs and commits since the last release.
 - **Produces:** `docs/release/RELEASE-READINESS-<version>.md`, containing:
   - the verdict (**Go**, **Go with conditions** or **No-go**);
@@ -44,7 +45,7 @@ Answer one question with evidence: **is this release ready to ship?** Release de
 ## Do not do this
 
 - **Don't infer results.** "The PR says tests pass" is a claim, not evidence. Prefer the CI run or report itself. If only the claim exists, mark the criterion `Not evidenced (claim only)`.
-- **Don't soften the verdict.** Any failing P1 test, open Blocker or Major defect, unmet `Must` AC or unmet release exit criterion means **No-go**, unless a named owner has waived it. Missing evidence for a critical criterion is also No-go.
+- **Don't soften the verdict.** Any failing P1 test, open Blocker or Major defect, unmet `Must` AC or unmet release exit criterion means **No-go**, unless a named owner has waived it. Missing evidence for a critical criterion is also No-go. So is a security No-go in the latest `SECREVIEW-` for this release, whether or not a test plan exists; its conditions (`SCND-`) carry over as release conditions.
 - **Don't invent criteria thresholds.** Use the test plan's `XC-` criteria. With no plan, use the defaults below and say so; don't make up coverage percentages.
 - **Don't let release notes overclaim.** User-facing notes describe what users can now do, in their terms, and never mention unreleased or failing features. Known issues are listed honestly.
 - **Don't publish anything.** A draft GitHub release is the only outward action, and only after you've seen the notes and given an explicit go-ahead. Never publish, tag a final release, merge or deploy.
@@ -62,6 +63,7 @@ Use these and record them in Assumptions. A test plan isn't required.
 5. **CI:** green on the release commit or branch.
 6. **NFRs:** each in-scope NFR has check evidence, or an accepted waiver.
 7. **Deployment:** a deployment plan or runbook exists for releases that need more than an automatic deploy.
+8. **Security:** when a security review with `signoff` exists for this release, its gate is Go, or Go with conditions whose conditions are met. With no security review, record it as `Not evidenced` for a release handling personal data or exposed to the internet, and suggest `/security-review-generator signoff`.
 
 ## Workflow
 

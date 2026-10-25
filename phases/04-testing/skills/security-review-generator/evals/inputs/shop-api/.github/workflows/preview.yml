@@ -1,0 +1,19 @@
+name: preview
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+
+jobs:
+  test-and-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - run: npm install && npm test
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      - uses: shopco/deploy-preview-action@main
+        with:
+          aws-key: ${{ secrets.AWS_ACCESS_KEY_ID }}
