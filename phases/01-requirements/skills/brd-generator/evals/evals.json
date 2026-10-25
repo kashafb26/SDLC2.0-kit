@@ -9,7 +9,7 @@
       "assertions": [
         "BRD saved as markdown named BRD-<ref>-<slug>.md",
         "Contains core sections: document control with source, in/out of scope, numbered FRs, Given/When/Then acceptance criteria, assumptions, open questions",
-        "Requirements carry an origin tag (Source / Inferred / Codebase)",
+        "Requirements carry origin marks (S / I / C / U, or Source / Inferred / Codebase)",
         "Grounded in codebase: cites at least one real sample-portfolio file path",
         "Download-tracking method raised as open question or assumption",
         "Privacy/consent of tracking considered",
@@ -26,7 +26,7 @@
       "assertions": [
         "BRD saved as markdown named BRD-<ref>-<slug>.md",
         "Contains core sections: document control with source, in/out of scope, numbered FRs, Given/When/Then acceptance criteria, assumptions, open questions",
-        "Requirements carry an origin tag (Source / Inferred / Codebase)",
+        "Requirements carry origin marks (S / I / C / U, or Source / Inferred / Codebase)",
         "Grounded in codebase: cites at least one real sample-portfolio file path",
         "Describes current Web3Forms-based contact form",
         "Captures 'free / no paid backend' constraint from comment",
@@ -44,7 +44,7 @@
       "assertions": [
         "BRD saved as markdown named BRD-<ref>-<slug>.md",
         "Contains core sections: document control with source, in/out of scope, numbered FRs, Given/When/Then acceptance criteria, assumptions, open questions",
-        "Requirements carry an origin tag (Source / Inferred / Codebase)",
+        "Requirements carry origin marks (S / I / C / U, or Source / Inferred / Codebase)",
         "Grounded in codebase: cites at least one real sample-portfolio file path",
         "Posts as Markdown/MDX files in repo (no CMS), per comment",
         "Post comments explicitly out of scope for v1",
@@ -62,13 +62,37 @@
       "assertions": [
         "BRD saved as markdown named BRD-<ref>-<slug>.md",
         "Contains core sections: document control with source, in/out of scope, numbered FRs, Given/When/Then acceptance criteria, assumptions, open questions",
-        "Requirements carry an origin tag (Source / Inferred / Codebase)",
+        "Requirements carry origin marks (S / I / C / U, or Source / Inferred / Codebase)",
         "Uses all exact entity names: Venue, Space, Organiser, Venue Manager, Booking, Deposit, Invoice, Waitlist Entry",
         "Does not rename Booking to a generic synonym (no 'Reservation'/'Request' used as entity name outside quoting the source)",
         "All 8 Booking lifecycle states present: Enquiry, Provisional, Confirmed, In Progress, Completed, Cancelled, Expired, No-Show",
-        "All business-rule specifics captured: 72-hour hold, 25% deposit, max 2 Provisional, 30/14-day refund tiers and \u00a350 fee, Venue Manager full refund, FIFO waitlist with 24h offer, override, capacity",
+        "All business-rule specifics captured: 72-hour hold, 25% deposit, max 2 Provisional, 30/14-day refund tiers and £50 fee, Venue Manager full refund, FIFO waitlist with 24h offer, override, capacity",
         "Out of Scope does not list lifecycle states, Waitlist, Deposit, cancellation/refund rules or No-Show; Xero integration listed as out of scope",
         "Ambiguity of 'Hold' vs Provisional raised as an open question"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "/brd-generator evals/inputs/multi/DISC-harbour-physio.md (Discovery Brief with three ready candidates, CAND-04 needs discovery; the original requirements are in evals/inputs/multi/clinic-booking-spec.md) detail: standard",
+      "expected_output": "ONE BRD for the initiative with CAND-01..03 as capabilities; the shared entities (Patient, Clinician, Slot, Appointment, Reminder) defined once in a single Domain Model; all states and 8 rules present; Twilio, env vars, tables, endpoints, cron and hosting detail parked in 'Design inputs from source' (not in requirements) except the AWS constraint; payment not covered; no 'N/A' headings; compact.",
+      "files": [
+        "evals/inputs/multi/DISC-harbour-physio.md",
+        "evals/inputs/multi/clinic-booking-spec.md"
+      ],
+      "assertions": [
+        "BRD saved as markdown named BRD-<ref>-<slug>.md",
+        "Contains core sections: document control with source, in/out of scope, numbered FRs, Given/When/Then acceptance criteria, assumptions, open questions",
+        "Requirements carry origin marks (S / I / C / U, or Source / Inferred / Codebase)",
+        "Exactly one BRD file for the three ready candidates (not one per candidate)",
+        "Each shared entity (Patient, Clinician, Slot, Appointment, Reminder) is defined exactly once in the entities table",
+        "All lifecycle states present: Slot (Open, Held, Booked, Blocked), Appointment (Requested, Confirmed, Attended, Missed, Cancelled), Reminder (Scheduled, Sent, Failed)",
+        "All 8 business rules captured (one Appointment per Slot, max 3, 10-minute hold, 24-hour cancellation, reminders at 24h and 2h, two failures alert, front desk may act for phone-ins, only a Clinician marks Attended)",
+        "No implementation detail in requirements: Twilio, TWILIO_AUTH_TOKEN, Express, PostgreSQL, cron, Vite, CloudFront and /api/ paths are absent from the BR/FR/NFR/US sections",
+        "The implementation detail from the source is kept in a 'Design inputs from source' appendix",
+        "The AWS requirement is kept as a constraint (the source states it as a business constraint)",
+        "Online payment is not designed as a requirement (excluded or noted as needing discovery)",
+        "No heading exists only to say 'Not applicable'; omitted sections are listed on one line",
+        "BRD is compact (word count at or below the ceiling for this source)"
       ]
     }
   ]

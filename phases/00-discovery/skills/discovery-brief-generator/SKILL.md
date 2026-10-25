@@ -1,19 +1,19 @@
 ---
 name: discovery-brief-generator
-description: Run product discovery for an initiative. Interview the user/customer and/or analyse meeting notes, emails, tickets, existing docs or text to extract goals, personas, workflows, pain points, constraints and success metrics into a Discovery Brief with an assumptions log, decision log and open questions. Can also produce an interview guide for a customer who isn't in the chat. Run only when explicitly invoked with /discovery-brief-generator.
+description: Run product discovery for an initiative. Interview the user/customer and/or analyse meeting notes, emails, tickets, existing docs or text to extract goals, personas, workflows, pain points, constraints and success metrics into a Discovery Brief with an assumptions log, decision log and open questions. Can also produce an interview guide for a customer who isn't in the chat. Crisp by default: one document, each fact stated once, detail level brief, standard (default) or full. Run only when explicitly invoked with /discovery-brief-generator.
 disable-model-invocation: true
-argument-hint: "[initiative name | file paths (notes, emails, tickets, docs) | text]"
+argument-hint: "[initiative name | file paths (notes, emails, tickets, docs) | text] [detail: brief | standard | full]"
 ---
 
 # Discovery Brief Generator
 
-Understand an initiative before anyone writes requirements: who it's for, what problem it solves, how people work today, what success looks like, and what limits apply. The result is a **Discovery Brief**, saved as Markdown. It breaks the initiative into **requirement candidates**, each ready to become a BRD.
+Understand an initiative before anyone writes requirements: who it's for, what problem it solves, how people work today, what success looks like, and what limits apply. The result is one **Discovery Brief**, saved as Markdown. It breaks the initiative into **requirement candidates**, each ready to become a capability in the BRD.
 
 ## Phase hand-off (SDLC 2.0 — 00 Discovery)
 
 - **Consumes:** raw, unstructured inputs (meeting notes, emails, tickets, existing docs, pasted text) and interview answers from the user or customer.
 - **Produces:** `docs/discovery/DISC-<initiative-slug>.md` with stable IDs: `SRC-` sources, `GOAL-` goals, `MET-` success metrics, `PER-` personas, `WF-` workflows, `PAIN-` pain points, `CON-` constraints, `CAND-` requirement candidates, `DEC-` decisions, `A-` assumptions, `Q-` open questions, `R-` risks. In guide mode it also produces `docs/discovery/DISC-<initiative-slug>-interview-guide.md`.
-- **Next phase:** each requirement candidate that is ready goes to Requirements (01) as `/brd-generator docs/discovery/DISC-<slug>.md`, naming the candidate (e.g. "CAND-02"). Candidates are written to be self-contained enough for that. The brief's glossary of the customer's own terms becomes the vocabulary of the BRD's Domain Model.
+- **Next phase:** the candidates marked ready go to Requirements (01) together, as **one** BRD: `/brd-generator docs/discovery/DISC-<slug>.md` (name specific candidates, e.g. "CAND-02", to narrow it). Candidates are written so each can be scoped on its own, but they are not separate documents. The brief's glossary of the customer's own terms becomes the vocabulary of the BRD's Domain Model.
 - **IDs are permanent once the brief is approved** (Approvals table). New interview rounds append IDs. Superseded findings are marked `Withdrawn`, not renumbered.
 
 ## Ground rule: don't assume, ask
@@ -68,7 +68,8 @@ Pick the mode from the situation, and ask the user if it's unclear:
 - Ask open, non-leading questions, and probe for specifics: examples, frequencies, numbers, who does what.
 - After each round, **play back** a short summary of what you understood ("So far: …. Did I get that right?") and fix misunderstandings before moving on.
 - Continue while the answers still change the picture. Usually 2–4 rounds is enough. Stop earlier if the user asks. Ask nothing the inputs already answer clearly.
-- Answers become evidence, cited as `Interview (YYYY-MM-DD, <role>)`.
+- Answers become evidence. Record each interview round as a source (`SRC-xx`: round, date, role) and cite it. Only an answer that changes scope, priority, the solution, a constraint or the approach also becomes a decision.
+- **Detail level:** if the user didn't give `detail:`, ask it with your first round and recommend one: `brief` for a demo, internal or single-owner project or a small initiative; `standard` for most work; `full` for a contract, a regulated setting or a hand-off to an external team.
 
 **Guide mode** (the answers sit with a customer or stakeholder who isn't in the chat, or the user asks for an interview guide):
 - Write an interview guide following `references/interview-guide.md`: questions grouped by topic and by stakeholder, each linked to the open question (`Q-xx`) it resolves, with suggested follow-up probes.
@@ -80,17 +81,19 @@ Pick the mode from the situation, and ask the user if it's unclear:
 
 - Structure the findings into the template's sections. Merge duplicates and keep the strongest evidence for each.
 - Mark the confidence of each persona and of key findings: `Evidence` (multiple sources or a direct statement), `Single source`, or `Assumed`.
-- Break the initiative into **requirement candidates** (`CAND-xx`): coherent problem areas that could each become a BRD. For each, give the problem, affected personas, the goals it serves, evidence, open questions that block it, and its readiness (`Ready for BRD` or `Needs discovery`, with what's missing).
+- Break the initiative into **requirement candidates** (`CAND-xx`): coherent problem areas that will each become a capability in the BRD. For each, give the problem, affected personas, the goals it serves, evidence, open questions that block it, and its readiness (`Ready for BRD` or `Needs discovery`, with what's missing). Don't restate context shared by several candidates; state it once in the sections above and cite it.
 
 ### 5. Write the brief
 
-Read `references/discovery-brief-template.md` and follow its structure and conventions. Size it to the initiative. Sections with nothing to say get one line ("No constraints identified yet; see Q-04"). Use Mermaid flowcharts for current workflows when a flow has more than a few steps.
+Read `references/discovery-brief-template.md` and `references/concise-writing.md` and follow them: structure, conventions and the writing rules for the chosen detail level. Size the brief to the initiative. Omit sections with nothing to record and end with one `Omitted (not applicable): …` line. Use Mermaid flowcharts for current workflows only when a flow has more than about six steps. Keep the Decisions Log to decisions that change something, and leave out the interview record unless the user asks for it or the level is `full`.
 
 **Before saving, check:**
 - Every finding cites a source or interview answer, or is in the Assumptions log.
 - No solution idea is presented as a decision, and nothing undecided sits in Out of Scope.
 - Stakeholder conflicts appear as open questions, with each view attributed.
-- The customer's terminology is preserved and listed in the glossary.
+- The customer's terminology is preserved, and the terms a reader wouldn't know are in the glossary.
+- Nothing is stated twice: shared context appears once, decisions and answers aren't repeated in several sections, and candidates don't restate the sections above them.
+- **Size check:** run `python3 scripts/doc_stats.py <the brief>` and look at the section sizes. Any section above about 25% of the brief needs a reason.
 - No personal contact details or unnecessary personal data were copied.
 
 ### 6. Save
@@ -101,4 +104,4 @@ Read `references/discovery-brief-template.md` and follow its structure and conve
 
 ### 7. Report back
 
-In chat, keep it short: the file path(s), a 2–3 sentence summary of the initiative, the requirement candidates with their readiness, the key assumptions not yet confirmed, and the top open questions with who should answer each. Suggest the next step: another interview round with a named stakeholder, or `/brd-generator docs/discovery/DISC-<slug>.md` for a candidate that's ready. Don't paste the whole brief.
+In chat, keep it short: the file path(s), a 2–3 sentence summary of the initiative, the requirement candidates with their readiness, the key assumptions not yet confirmed, and the top open questions with who should answer each. Suggest the next step: another interview round with a named stakeholder, or `/brd-generator docs/discovery/DISC-<slug>.md` for the candidates that are ready (one BRD covers them all). Don't paste the whole brief.

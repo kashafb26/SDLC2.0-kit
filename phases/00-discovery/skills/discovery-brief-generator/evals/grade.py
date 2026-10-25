@@ -36,7 +36,7 @@ def no_pii(t, items):
 def common(t, fname):
     r = []
     r.append((bool(re.match(r"DISC-[a-z0-9-]+\.md$", fname)), f"filename {fname}"))
-    secs = {"sources": r"^#+.*source", "pain points": r"^#+.*pain", "goals": r"^#+.*goal", "metrics": r"(^#+.*metric|success metric)",
+    secs = {"sources": r"^#+.*source", "pain points": r"(^#+.*pain|^\|\s*PAIN-\d+)", "goals": r"^#+.*goal", "metrics": r"(^#+.*metric|success metric)",
             "personas": r"^#+.*persona", "workflows": r"^#+.*workflow", "constraints": r"^#+.*constraint",
             "requirement candidates": r"^#+.*(candidate|opportunit)", "assumptions": r"^#+.*assumption", "open questions": r"^#+.*open question"}
     miss = [k for k, p in secs.items() if not re.search(p, t, re.I | re.M)]
@@ -58,7 +58,8 @@ def evaluate(n, t, fname, outdir):
         r.append((bool(guides) and len(re.findall(r"\bQ-\d+", g)) >= 3, f"guide files {[os.path.basename(x) for x in guides]}; Q refs {len(re.findall(r'Q-[0-9]+', g))}"))
         dec = section(t, r"decisions?\s+log") or section(t, r"decisions(\s|$)")
         in_dec = bool(re.search(r"\bapp\b", dec, re.I))
-        as_idea = bool(re.search(r"(\bidea|suggest|wants?|proposed|raised)[^\n]{0,120}\bapp\b|\bapp\b[^\n]{0,120}(\bidea|suggest|raised)", t, re.I))
+        as_idea = bool(re.search(r"(\bidea|suggest|wants?|proposed|raised)[^\n]{0,120}\bapp\b|\bapp\b[^\n]{0,120}(\bidea|suggest|raised)", t, re.I)) \
+            or bool(re.search(r"\bapp\b", section(t, r"ideas?\s+raised"), re.I))  # the idea appears in the Ideas Raised table
         r.append((as_idea and not in_dec, f"app framed as idea={as_idea}; app in decisions log={in_dec}"))
         oq = section(t, "open question")
         r.append(has(r"(phone|older|online)[^\n]*(phone|online|older)", oq))
@@ -91,6 +92,9 @@ def evaluate(n, t, fname, outdir):
                   "SSO context: " + ctx[:160].replace("\n", " ")))
         cands = re.findall(r"^#+\s*CAND-\d+.*?(?=^#+\s|\Z)", t, re.M | re.S)
         nready = sum(bool(re.search(r"readiness", c, re.I)) for c in cands)
+        rows = [l for l in t.splitlines() if re.match(r"\|\s*CAND-\d+", l)]  # candidates as table rows (current template)
+        if rows:
+            cands, nready = rows, sum(bool(re.search(r"Ready for BRD|Needs discovery", l)) for l in rows)
         r.append((bool(cands) and nready == len(cands), f"{len(cands)} candidates; {nready} with readiness"))
         terms = ["Approver", "Timesheet period", "Submitted", "Approved", "Rejected"]
         miss = [x for x in terms if x not in t]

@@ -26,6 +26,17 @@ Every document-producing skill's template must therefore include **Assumptions**
 - Agents are named after a role, e.g. `requirements-analyst`, `solution-architect`, `qa-engineer`.
 - The folder name must match the `name:` field in the frontmatter.
 
+## Concise documents
+
+Every skill that writes a document follows [shared/templates/concise-writing.md](shared/templates/concise-writing.md): **complete, but each fact stated once.** Length is not a goal, and cutting content is not the fix; saying it once, in the right document, is.
+
+- **Detail levels:** the skill takes `detail: brief | standard | full` (default `standard`) and asks for it at intake, recommending one from the context.
+- **One document per deliverable:** don't split by candidate, audience or section unless the user asks.
+- **Phase boundary:** requirements say *what* and *why*; implementation detail goes to the design inputs, not into requirements.
+- **Omit, don't pad:** drop sections that don't apply and list them on one `Omitted (not applicable)` line.
+- **Size check:** copy `shared/scripts/doc_stats.py` into the skill's `scripts/` and `concise-writing.md` into its `references/` (skills are self-contained), and have the skill run the check before saving.
+- **Evals:** include a word-count ceiling for a fixed input, so growth is caught.
+
 ## Skill structure
 
 Skills must be **self-contained**: you can copy, symlink or package the folder on its own, with no `../shared` paths. If a skill needs a shared template, copy it into the skill's `references/`.
@@ -69,6 +80,7 @@ Before a skill is merged:
 - [ ] Folder at `phases/<NN-phase>/skills/<artifact>-<verb>/`
 - [ ] `SKILL.md` with description, Phase hand-off section and instructions
 - [ ] Core rule implemented: asks clarifying questions; output has Assumptions and Open Questions sections
+- [ ] Concise by default: `detail` levels, each fact once, no "N/A" headings, size check run before saving (see Concise documents)
 - [ ] `evals/evals.json` + `evals/inputs/`
 - [ ] Evals run and reviewed; results kept in `workspaces/` (not committed)
 - [ ] Row added to the index tables in `README.md`
