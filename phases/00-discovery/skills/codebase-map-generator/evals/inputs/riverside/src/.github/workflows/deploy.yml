@@ -1,0 +1,14 @@
+name: deploy
+on:
+  push:
+    branches: [main]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci && npm test
+      - run: ./scripts/deploy-ecs.sh api worker
+        env:
+          AWS_ROLE_ARN: ${{ secrets.AWS_DEPLOY_ROLE }}
+      - run: npx vite build --root apps/web && aws s3 sync apps/web/dist s3://riverside-web --delete
