@@ -1,6 +1,6 @@
 # Estimate Template and Conventions
 
-Follow this structure and order. Keep headings even when a section is short; write one line saying why if it doesn't apply.
+Follow this structure and order. A section that doesn't apply is **omitted** and the rest are numbered consecutively, with no gaps; end the document with one line, `Omitted (not applicable): <section names>`. The detail levels and writing rules are in `concise-writing.md`; read it before writing.
 
 ## Conventions
 
@@ -31,24 +31,14 @@ Design IDs (`COMP-`, `API-`, `FLOW-`, `ADR-`) and BRD IDs (`FR-`, `NFR-`, `RULE-
 | Field | Value |
 |---|---|
 | Document ID | EST-<ref> |
-| Project | <project name> |
-| Version | 0.1 (Draft) |
-| Status | Draft — for team refinement |
-| Date | <YYYY-MM-DD> |
-| Prepared by | <author / "Generated with Claude, to be reviewed"> |
+| Version / status | 0.1 · Draft — for team refinement |
+| Date / prepared by | <YYYY-MM-DD> · <author / "Generated with Claude, to be reviewed"> |
+| Detail level | brief / standard / full |
 | Traces to | SDD-<ref> vX (status), BRD-<ref> vX (status) |
 
-**Change log**
+Change log — add from the second version, with the reason for any re-estimate: `| Version | Date | Change |`.
 
-| Version | Date | Author | Change (and reason for any re-estimate) |
-|---|---|---|---|
-| 0.1 | <date> | <author> | Initial estimate from SDD-<ref> vX |
-
-**Approvals** (once approved, IDs are permanent)
-
-| Name | Role | Decision | Date |
-|---|---|---|---|
-| <TBD> | Delivery lead / Product owner | Pending | |
+Approvals — one row per approver (e.g. Delivery lead / Product owner; once approved, IDs are permanent): `| Name / role | Decision | Date |`, `Pending` until decided.
 
 ## 2. Summary
 

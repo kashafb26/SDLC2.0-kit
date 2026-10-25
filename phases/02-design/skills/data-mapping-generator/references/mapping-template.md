@@ -7,13 +7,13 @@
 | Field | Value |
 |---|---|
 | Document ID | MAP-<ref> |
-| Version | 0.1 |
-| Status | Draft — pending review |
-| Date | <YYYY-MM-DD> |
+| Version / status / date | 0.1 · Draft — pending review · <YYYY-MM-DD> |
+| Detail level | brief / standard / full |
 | Traces to | SDD-<ref> §7.1 · BRD-<ref> (Domain Model) · LAND-<ref> SYS-xx · INT-xx |
 | Source | <schema/DDL/sample files, with dates> |
 
-**Change log** · **Approvals** (data owner, target owner, business owner)
+Change log — add from the second version: `| Version | Date | Change |`.
+Approvals — one row per approver (data owner, target owner, business owner; once approved, IDs are permanent): `| Name / role | Decision | Date |`, `Pending` until decided.
 
 ## 2. Summary
 3–5 sentences: what's moving, the riskiest mappings, and what is blocked on a decision.

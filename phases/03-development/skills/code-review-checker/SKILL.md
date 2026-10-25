@@ -1,6 +1,6 @@
 ---
 name: code-review-checker
-description: Review a pull request / branch / diff for one backlog issue against its acceptance criteria, its approved spec, the project's coding standards and its scope — mapping every AC to code and tests, citing STD- rule IDs, and ranking findings Blocker/Major/Minor/Nit with a verdict. Complements the built-in /code-review (bug hunting). Never edits code or posts to the PR without a go-ahead. Run only when explicitly invoked with /code-review-checker.
+description: Review a pull request / branch / diff for one backlog issue against its acceptance criteria, its approved spec, the project's coding standards and its scope — mapping every AC to code and tests, citing STD- rule IDs, and ranking findings Blocker/Major/Minor/Nit with a verdict. Complements the built-in /code-review (bug hunting). Never edits code or posts to the PR without a go-ahead. Crisp by default: each fact once, no padding. Run only when explicitly invoked with /code-review-checker.
 disable-model-invocation: true
 argument-hint: "<PR # | branch | diff path> [issue ID] [spec path]"
 ---
@@ -81,6 +81,8 @@ If the project has them and the user allows it, run the linter, type-check and t
 
 ### 5. Write the review
 
+Apply `references/concise-writing.md` throughout: each fact once, tables over prose, no padding.
+
 Follow `references/review-template.md`. Order the findings by severity. Keep each one specific and short.
 
 ### 6. Save, and optionally post
@@ -93,4 +95,4 @@ Follow `references/review-template.md`. Order the findings by severity. Keep eac
 
 ### 7. Report back
 
-The verdict, the AC table in brief, the findings count by severity with the top three, the spec deviations, scope creep, whether tests and lint were run, and the suggestion to run `/code-review` for deep bug-hunting if it hasn't been run. Don't paste the whole report.
+The verdict, the AC table in brief, the findings count by severity with the top three, the spec deviations, scope creep, whether tests and lint were run, and the suggestion to run `/code-review` for deep bug-hunting if it hasn't been run. Don't paste the whole report. Include the document's word count.

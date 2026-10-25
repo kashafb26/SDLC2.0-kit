@@ -1,8 +1,8 @@
 ---
 name: design-doc-generator
-description: Turn a BRD (or, if none exists, an issue, ticket, file or requirement text) into a Solution Design Document (SDD) covering high-level architecture and low-level design, grounded in the current codebase and traceable to the BRD's requirement IDs. Run only when explicitly invoked with /design-doc-generator.
+description: Turn a BRD (or, if none exists, an issue, ticket, file or requirement text) into a Solution Design Document (SDD) covering high-level architecture and low-level design, grounded in the current codebase and traceable to the BRD's requirement IDs. Crisp by default: each fact once, no padding, detail level brief, standard (default) or full. Run only when explicitly invoked with /design-doc-generator.
 disable-model-invocation: true
-argument-hint: "[BRD path or ref (e.g. BRD-42) | issue URL/#number | ticket key | file path | requirement text]"
+argument-hint: "[BRD path or ref (e.g. BRD-42) | issue URL/#number | ticket key | file path | requirement text] [detail: brief | standard | full]"
 ---
 
 # Design Doc Generator
@@ -33,6 +33,7 @@ A design document turns guesses into code. An assumed constraint or silently cho
 - **Don't design beyond scope.** No features, entities or integrations the BRD doesn't call for, and nothing from its Out of Scope.
 - **Don't introduce technology silently.** A new framework, service, data store, paid product or infrastructure pattern not already in the codebase or required by the BRD needs an ADR with alternatives, and a question to the user if it's a real trade-off. Prefer the project's existing stack and patterns. Size the architecture to the problem; a portfolio site doesn't need microservices.
 - **Don't put unresolved items under Non-goals or Out of Scope.** Only what the BRD or the user excluded goes there. Undecided items go in Open Questions.
+- **Don't restate the BRD.** Cite its IDs and Domain Model names; the design adds only what the BRD doesn't say. Keep the traceability matrix as the one place requirements are mapped to design elements.
 
 ## Workflow
 
@@ -77,6 +78,8 @@ Then **wait for the answers**.
 
 ### 5. Write the SDD
 
+Apply `references/concise-writing.md` throughout: each fact once, tables over prose, no padding; the `detail` level sets how much goes in. If the user didn't give one and you can ask, recommend a level from the context (brief for a demo or small change, standard for most work, full for a contract or hand-off); if you can't ask, use standard and say so.
+
 Read `references/sdd-template.md` and follow its structure and conventions.
 
 - Write the high-level design first (components and key decisions), then the low-level design derived from the BRD's Domain Model and requirements.
@@ -91,6 +94,7 @@ Read `references/sdd-template.md` and follow its structure and conventions.
 - **Names:** BRD entity, state and role names are used exactly. Search for synonyms.
 - **Decisions:** every new technology or pattern has an ADR, and every ADR's status is right (`Accepted` only when the user decided it or it's an existing project convention).
 - **Scope:** nothing is designed outside the requirements, and nothing unresolved is marked out of scope.
+- **Concise:** each fact is stated once, sections that don't apply are omitted, narrative is within its caps. Run `python3 scripts/doc_stats.py <the document>` and look at the section sizes and repeated definitions.
 
 ### 7. Save
 
@@ -101,4 +105,4 @@ Read `references/sdd-template.md` and follow its structure and conventions.
 
 ### 8. Report back
 
-In chat, keep it short: the file path, a 2–3 sentence summary of the architecture, whether it was designed against an approved BRD, a draft BRD or no BRD (if none, recommend `/brd-generator`), the key decisions (ADRs and their status), any requirements not fully covered, the assumptions not yet confirmed, and the top open questions. Don't paste the document.
+In chat, keep it short: the file path, a 2–3 sentence summary of the architecture, whether it was designed against an approved BRD, a draft BRD or no BRD (if none, recommend `/brd-generator`), the key decisions (ADRs and their status), any requirements not fully covered, the assumptions not yet confirmed, and the top open questions. Don't paste the document. Include the document's word count.

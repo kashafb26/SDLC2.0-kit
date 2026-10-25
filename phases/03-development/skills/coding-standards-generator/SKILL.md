@@ -1,8 +1,8 @@
 ---
 name: coding-standards-generator
-description: Create or update a project's coding standards document (naming conventions, structure, error handling, logging, security, testing, Git/PR workflow, Definition of Ready/Done, code review checklist) derived from the project's existing code and tool configs, filling gaps from the language/framework's mainstream conventions. Run only when explicitly invoked with /coding-standards-generator.
+description: Create or update a project's coding standards document (naming conventions, structure, error handling, logging, security, testing, Git/PR workflow, Definition of Ready/Done, code review checklist) derived from the project's existing code and tool configs, filling gaps from the language/framework's mainstream conventions. Crisp by default: each fact once, no padding, detail level brief, standard (default) or full. Run only when explicitly invoked with /coding-standards-generator.
 disable-model-invocation: true
-argument-hint: "[project path (default: current) | focus area, e.g. 'naming' | 'update']"
+argument-hint: "[project path (default: current) | focus area, e.g. 'naming' | 'update'] [detail: brief | standard | full]"
 ---
 
 # Coding Standards Generator
@@ -35,6 +35,7 @@ Write down how code is written in this project: specific, checkable rules that d
 - **Don't claim something exists when it doesn't.** If there are no tests, no CI or no linter, say so. Standards for them are `Proposed` and listed as open questions or recommendations.
 - **Don't pad.** Cover what matters for this stack and team. A long list nobody reads protects nothing. Leave out sections that don't apply (e.g. database naming in a project with no database), with one line saying why.
 - **Don't copy secrets** you find in code or configs into the document. Refer to them by name.
+- **Don't restate tool configuration.** A rule enforced by a linter or formatter cites the config rule; explain it only where the config can't (the why, or an example).
 
 ## Workflow
 
@@ -68,6 +69,8 @@ Ask in one batch, most impactful first: inconsistencies to resolve, real choices
 
 ### 4. Write the document
 
+Apply `references/concise-writing.md` throughout: each fact once, tables over prose, no padding; the `detail` level sets how much goes in. If the user didn't give one and you can ask, recommend a level from the context (brief for a demo or small change, standard for most work, full for a contract or hand-off); if you can't ask, use standard and say so.
+
 Follow `references/standards-template.md`. Keep each rule to one or two lines plus an example where it helps.
 
 ### 5. Check before saving
@@ -76,6 +79,7 @@ Follow `references/standards-template.md`. Keep each rule to one or two lines pl
 - No rule contradicts an `Enforced` config or `Observed` convention without a question.
 - Things that don't exist yet (tests, CI, a database) are `Proposed`, not described as present.
 - The DoR, DoD and review checklist refer to rule IDs rather than restating them.
+- **Concise:** each fact is stated once, sections that don't apply are omitted, narrative is within its caps. Run `python3 scripts/doc_stats.py <the document>` and look at the section sizes and repeated definitions.
 
 ### 6. Save
 
@@ -85,4 +89,4 @@ Follow `references/standards-template.md`. Keep each rule to one or two lines pl
 
 ### 7. Report back
 
-The path, the stack detected, the rule counts by origin (Enforced, Observed, Baseline, Proposed), the inconsistencies found and how they were resolved (or that they're open), suggested tool config changes, and the top open questions. Don't paste the document.
+The path, the stack detected, the rule counts by origin (Enforced, Observed, Baseline, Proposed), the inconsistencies found and how they were resolved (or that they're open), suggested tool config changes, and the top open questions. Don't paste the document. Include the document's word count.

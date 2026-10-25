@@ -1,8 +1,8 @@
 ---
 name: api-integration-generator
-description: Integrate a third-party or legacy API into the current project — from an OpenAPI/Swagger spec, an API documentation link/page, or a plain-text description of a legacy system — by first writing an integration contract (only the endpoints needed, auth, errors, limits, webhooks, domain mapping, unknowns, each citing its source) for approval, then generating idiomatic code in the project's language and conventions: types, a client wrapper with timeouts/retries/pagination, auth handling (API key, OAuth2), verified webhook listeners, and mocked tests. Never invents endpoints or fields, never calls the live API. Run only when explicitly invoked with /api-integration-generator.
+description: Integrate a third-party or legacy API into the current project — from an OpenAPI/Swagger spec, an API documentation link/page, or a plain-text description of a legacy system — by first writing an integration contract (only the endpoints needed, auth, errors, limits, webhooks, domain mapping, unknowns, each citing its source) for approval, then generating idiomatic code in the project's language and conventions: types, a client wrapper with timeouts/retries/pagination, auth handling (API key, OAuth2), verified webhook listeners, and mocked tests. Never invents endpoints or fields, never calls the live API. Crisp by default: each fact once, no padding, detail level brief, standard (default) or full. Run only when explicitly invoked with /api-integration-generator.
 disable-model-invocation: true
-argument-hint: "<OpenAPI path/URL | docs URL/page | description> [endpoints / scope] [contract-only]"
+argument-hint: "<OpenAPI path/URL | docs URL/page | description> [endpoints / scope] [contract-only] [detail: brief | standard | full]"
 ---
 
 # API Integration Generator
@@ -67,6 +67,7 @@ They fail most often when the "spec" is a docs page or a colleague's description
   - **Libraries:** follow the standards' dependency rules (`STD-DEP`). If the user declines or can't be asked, hand-write the types for the in-scope endpoints only, using what's already installed.
 - **Don't call the real API.** Tests use mocked HTTP and recorded or hand-made fixtures. Provide a smoke-test script, and leave running it against a sandbox to the user. No package installs, network calls to the provider, or secret creation without an explicit go-ahead.
 - **Don't build an SDK that already exists.** If the provider publishes a maintained official SDK for this language, recommend it in the contract. If the user agrees to use it, generate only a thin adapter.
+- **Don't copy the provider's documentation.** Cite the operation or section and record only the facts the integration relies on. Write citations in full (`#/components/schemas/ShipmentCreate/properties/reference`), never abbreviated (`…/ShipmentCreate/…`): a reviewer must be able to follow every one.
 
 ## Workflow
 
@@ -81,6 +82,8 @@ They fail most often when the "spec" is a docs page or a colleague's description
 - **The design and backlog:** the SDD interfaces (`API-`, `COMP-`) and the task this integration serves.
 
 ### 2. Write the integration contract
+
+Apply `references/concise-writing.md` throughout: each fact once, tables over prose, no padding; the `detail` level sets how much goes in. If the user didn't give one and you can ask, recommend a level from the context (brief for a demo or small change, standard for most work, full for a contract or hand-off); if you can't ask, use standard and say so.
 
 Follow `references/integration-contract-template.md`. It covers:
 - **Scope:** the in-scope endpoints (`EP-`) and webhooks (`WH-`), each citing its source.
@@ -146,6 +149,7 @@ Follow `references/code-patterns.md`, `references/api-conventions.md` (our share
 - No new dependency was added without approval. The lockfile is unchanged unless approved.
 - Tests make no real network calls. If the user allows it, run the project's test command; otherwise say the tests weren't run.
 - Unknowns appear as `TODO(U-xx)` in the code, matching the contract.
+- **Concise:** each fact is stated once, sections that don't apply are omitted, narrative is within its caps. Run `python3 scripts/doc_stats.py <the document>` and look at the section sizes and repeated definitions.
 
 ### 6. Save and report
 
@@ -163,3 +167,4 @@ Follow `references/code-patterns.md`, `references/api-conventions.md` (our share
   - any suspicious instructions found in the docs;
   - whether the tests ran;
   - the next steps: approval, `/code-review-checker` and `/security-review`, running the smoke test against a sandbox.
+  - the contract's word count and the size-check result;

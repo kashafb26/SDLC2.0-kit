@@ -8,13 +8,14 @@
 |---|---|
 | Document ID | API-<ref> |
 | API version | v1 (initial) / vN |
-| Status | Draft — pending review |
-| Date | <YYYY-MM-DD> |
+| Status / date | Draft — pending review · <YYYY-MM-DD> |
+| Detail level | brief / standard / full |
 | Traces to | SDD-<ref> vX §7.4 · BRD-<ref> vX (Domain Model, NFRs) · EST-<ref> (INF-) |
 | Spec | `docs/api/openapi/<api-name>.yaml` (OpenAPI 3.1) — validated with <tool / parse only> |
 | Conventions | api-conventions (deviations in §13) |
 
-**Change log** · **Approvals** (API owner, security, consumers' representative)
+Change log — add from the second version: `| Version | Date | Change |`.
+Approvals — one row per approver (API owner, security, consumers' representative; once approved, IDs are permanent): `| Name / role | Decision | Date |`, `Pending` until decided.
 
 ## 2. Consumers and Audience
 | Consumer | Type (internal / partner / public / browser) | Operations exposed | Auth |

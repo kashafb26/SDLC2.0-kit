@@ -1,6 +1,6 @@
 # SDD Template and Conventions
 
-Follow this structure and order. Keep headings even when a section is short; write "Not applicable — <reason>" if it truly doesn't apply.
+Follow this structure and order. A section that doesn't apply is **omitted** and the rest are numbered consecutively, with no gaps; end the document with one line, `Omitted (not applicable): <section names>`. The detail levels and writing rules are in `concise-writing.md`; read it before writing.
 
 ## Conventions
 
@@ -18,6 +18,8 @@ BRD IDs (`FR-`, `NFR-`, `TR-`, `RULE-`, `AC-`) are referenced as-is, never renum
 
 **Origin tag** — for design elements not directly required: `BRD` (cite ID), `Codebase` (existing pattern; cite the file), `Inferred` (your design choice; assumption listed in §14).
 
+**Don't restate the BRD.** Cite its IDs and Domain Model names; the design adds only what the BRD doesn't say (structure, technology, decisions). Implementation detail the BRD parked in its "Design inputs from source" appendix is decided here, as an ADR or a design element.
+
 **Names** — entity, state and role names come from the BRD's Domain Model exactly. Technical casing and pluralisation are fine (`Booking` → `bookings` table, `BookingStatus` enum). Synonyms are not.
 
 **Diagrams** — Mermaid (`flowchart`, `sequenceDiagram`, `erDiagram`, `stateDiagram-v2`). Label every element with the component, entity or state name used in the text.
@@ -34,24 +36,14 @@ BRD IDs (`FR-`, `NFR-`, `TR-`, `RULE-`, `AC-`) are referenced as-is, never renum
 | Field | Value |
 |---|---|
 | Document ID | SDD-<ref> |
-| Project | <project name> |
-| Version | 0.1 (Draft) |
-| Status | Draft — pending review |
-| Date | <YYYY-MM-DD> |
-| Prepared by | <author / "Generated with Claude, to be reviewed"> |
+| Version / status | 0.1 · Draft — pending review |
+| Date / prepared by | <YYYY-MM-DD> · <author / "Generated with Claude, to be reviewed"> |
+| Detail level | brief / standard / full |
 | Traces to | <BRD-<ref> vX (status) / "No BRD — see §3"> |
 
-**Change log**
+Change log — add from the second version: `| Version | Date | Change |`.
 
-| Version | Date | Author | Change |
-|---|---|---|---|
-| 0.1 | <date> | <author> | Initial draft from <BRD-ref / source> |
-
-**Approvals** (fill in at review; once approved, IDs in this SDD are permanent)
-
-| Name | Role | Decision (Approved / Changes requested) | Date |
-|---|---|---|---|
-| <TBD> | Tech lead / Architect | Pending | |
+Approvals — one row per approver (e.g. Tech lead / Architect; once approved, IDs are permanent): `| Name / role | Decision | Date |`, `Pending` until decided.
 
 ## 2. Overview
 ### 2.1 Summary
@@ -160,6 +152,7 @@ How each relevant NFR is met (cite IDs). One line where a concern isn't affected
 Environment variables (names only), infrastructure changes, migrations, rollout (feature flags, order of steps), and rollback.
 
 ## 10. Impact on Existing System
+Brownfield only; omit for a new system.
 
 | File / Module | Change | Notes |
 |---|---|---|
@@ -190,10 +183,10 @@ New libraries and services (with version or tier), and other teams or systems th
 
 ## 15. Open Questions
 
-| ID | Question | Why it matters | Recommended answer | Assumption used meanwhile | Owner |
-|---|---|---|---|---|---|
-| Q-01 | ... | ... | ... | A-01 or — | Tech lead / Product owner |
+| ID | Question | Recommended answer | Assumption used meanwhile | Owner |
+|---|---|---|---|
+| Q-01 | ... | ... | A-01 or — | Tech lead / Product owner |
 
 ## 16. Glossary
-Technical terms and acronyms introduced by this design. Domain terms are defined in the BRD; don't repeat them.
+Only technical terms and acronyms a reader wouldn't know; omit the section if there are none. Domain terms are defined in the BRD; don't repeat them.
 ````

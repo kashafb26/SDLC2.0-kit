@@ -7,13 +7,14 @@
 | Field | Value |
 |---|---|
 | Document ID | BACKLOG-<ref> |
-| Version | 0.1 (Draft) |
-| Status | Draft — for team refinement |
+| Version / status | 0.1 · Draft — for team refinement |
 | Date | <YYYY-MM-DD> |
+| Detail level | brief / standard / full |
 | Traces to | BRD-<ref> vX · SDD-<ref> vX · EST-<ref> vX · STD-<project> vX (status of each) |
 | GitHub | Not created / <repo>, milestones W1…Wn |
 
-**Change log** · **Approvals** (same tables as other SDLC 2.0 documents)
+Change log — add from the second version: `| Version | Date | Change |`.
+Approvals — one row per approver (once approved, IDs are permanent): `| Name / role | Decision | Date |`, `Pending` until decided.
 
 ## 2. Summary
 - Stories: <n> · Tasks: <n> (FE <n>, BE <n>, DB <n>, E2E <n>, INFRA <n>, SPIKE <n>) · Enablers: <n>

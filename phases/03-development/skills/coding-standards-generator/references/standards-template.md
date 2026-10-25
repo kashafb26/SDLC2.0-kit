@@ -23,13 +23,13 @@ Give a short do/don't example where the rule isn't obvious.
 | Field | Value |
 |---|---|
 | Document ID | STD-<project-slug> |
-| Version | 0.1 (Draft) |
-| Status | Draft — pending team review |
-| Date | <YYYY-MM-DD> |
-| Prepared by | <author / "Generated with Claude, to be reviewed"> |
+| Version / status | 0.1 · Draft — pending team review |
+| Date / prepared by | <YYYY-MM-DD> · <author / "Generated with Claude, to be reviewed"> |
+| Detail level | brief / standard / full |
 | Applies to | <repo / paths> |
 
-**Change log** · **Approvals** (same tables as other SDLC 2.0 documents)
+Change log — add from the second version: `| Version | Date | Change |`.
+Approvals — one row per approver (once approved, IDs are permanent): `| Name / role | Decision | Date |`, `Pending` until decided.
 
 ## 2. Stack and Scope
 Languages, frameworks and versions, package manager, runtime, test tools, linters and formatters, CI. Mark anything absent as "none (see Q-xx)".
