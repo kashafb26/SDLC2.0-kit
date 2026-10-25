@@ -1,0 +1,11 @@
+{
+  "name": "riverside",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "concurrently \"npm -w apps/api run dev\" \"npm -w apps/web run dev\" \"npm -w apps/worker run dev\"",
+    "test": "npm -w apps/api test"
+  },
+  "devDependencies": { "concurrently": "8.2.2" },
+  "engines": { "node": "16.x" }
+}

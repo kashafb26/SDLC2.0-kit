@@ -1,0 +1,10 @@
+services:
+  db:
+    image: postgres:13
+    environment:
+      POSTGRES_DB: riverside
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports: ["5432:5432"]
+  redis:
+    image: redis:6
+    ports: ["6379:6379"]
